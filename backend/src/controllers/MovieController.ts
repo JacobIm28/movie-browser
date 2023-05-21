@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import axios from require('axios');
+import axios from 'axios';
 const authCode = 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ';
 
-class BaseController {
+export default class MovieController {
     //GET /movies
     async getMovies(req: Request, res: Response): Promise<void> {
         try {
