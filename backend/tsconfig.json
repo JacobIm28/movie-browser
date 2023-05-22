@@ -13,7 +13,6 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
-    "module": "commonjs",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": false,
