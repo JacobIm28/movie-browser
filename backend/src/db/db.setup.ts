@@ -4,10 +4,10 @@ import MovieController from '../controllers/MovieController';
 export const createMovieTable = async () => {
   try {
     let results = await db.query(
-      `CREATE TABLE IF NOT EXISTS movies (id SERIAL PRIMARY KEY, adult BOOLEAN, backdrop_path VARCHAR(255), 
-                            genre_ids VARCHAR(255), original_language VARCHAR(255), original_title VARCHAR(255), 
-                            overview VARCHAR(255), popularity FLOAT, poster_path VARCHAR(255), release_date DATE, 
-                            title VARCHAR(255), video BOOLEAN, vote_average FLOAT, vote_count INT)`
+      `CREATE TABLE movies (id integer CONSTRAINT firstkey PRIMARY KEY, adult boolean, backdrop_path varchar(255), 
+                            genre_ids integer[], original_language varchar(255), original_title varchar(255), 
+                            overview varchar(255), popularity float, poster_path varchar(255), release_date varchar(255), 
+                            title varchar(255), video boolean, vote_average float, vote_count integer);`
     );
     // let rasdasd = await db.query(`INSERT INTO movies (id, adult , backdrop_path, 
     //                                     genre_ids, original_language, original_title, 
