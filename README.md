@@ -57,7 +57,7 @@ Some of the functionalities we would like our app to support is: search for movi
       movie.genre_ids,
       movie.original_language,
       movie.original_title,
-      movie.overview.substring(0, 20),
+      movie.overview,
       movie.popularity,
       movie.poster_path,
       movie.release_date,
