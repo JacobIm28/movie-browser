@@ -1,0 +1,29 @@
+@use "./styles//mixins/page_horizontal_width.scss" as page-horizontal-width;
+
+.column__div {
+	display: flex;
+	flex-direction: column;
+}
+
+.top-bar-container__div {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	width: 100%;
+	border-bottom: gray solid 2px;
+}
+
+.page-content-container__div {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	width: 100%;
+}
+
+.footer-container__div {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	width: 100%;
+	border-top: gray solid 2px;
+}

@@ -1,0 +1,13 @@
+@use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+
+.top-bar__div {
+	@include page-horizontal-width.set;
+}
+
+.title-text__button {
+	padding: 2%;
+	font-size: xx-large;
+	font-weight: bolder;
+	border: none;
+	background-color: transparent;
+}

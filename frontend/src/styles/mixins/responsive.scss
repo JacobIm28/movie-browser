@@ -1,0 +1,19 @@
+@use "sass:map";
+
+$widths: (
+	small: 700px,
+	medium: 1000px,
+	large: 1400px,
+);
+
+@mixin width-is($breakpoint) {
+	@if map-has-key($map: $widths, $key: $breakpoint) {
+		@media (min-width: map-get($widths, $breakpoint)) {
+			@content;
+		}
+	}
+
+ @else {
+		@error "Property #{breakpoint} must be small, medium, or large";
+	}
+}

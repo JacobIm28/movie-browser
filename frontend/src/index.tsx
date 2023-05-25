@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { HelloWorld } from "./components/hello_world/HelloWorld";
-import "./index.css";
+import { App } from "./App";
+import "./index.scss";
 
 const root = ReactDOM.createRoot(
 	document.getElementById("root") as HTMLElement
@@ -9,6 +9,6 @@ const root = ReactDOM.createRoot(
 
 root.render(
 	<React.StrictMode>
-		<HelloWorld />
+		<App></App>
 	</React.StrictMode>
 );
