@@ -50,7 +50,8 @@ export async function getMovieById(id: int): Promise<any> {
 export async function getMovieByIdFromDB(id: int): Promise<any> {
   try {
     const query = `SELECT * FROM movies WHERE id = ${id}`;
-    return await db.query(query);
+    const result = await db.query(query)
+    return result.rows;
   } catch (err) {
     return err;
   }
