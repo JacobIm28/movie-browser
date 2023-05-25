@@ -48,7 +48,7 @@ Some of the functionalities we would like our app to support is: search for movi
 5. Insert movies into db:
   ```
   movies.forEach(async (movie: IMovie) => {
-    let qu = `INSERT INTO movies (id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) ON CONFLICT DO NOTHING;`;
+    let query = `INSERT INTO movies (id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) ON CONFLICT DO NOTHING;`;
 
     let values = [
       movie.id,
@@ -67,6 +67,6 @@ Some of the functionalities we would like our app to support is: search for movi
       movie.vote_count
     ];
 
-    await db.query(qu, values);
+    await db.query(query, values);
   });
   ```
