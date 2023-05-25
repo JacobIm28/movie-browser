@@ -1,5 +1,5 @@
 import db from './db.config';
-import MovieController from '../controllers/MovieController';
+import movieUtils from '../utils/movieUtils';
 
 export const createMovieTable = async () => {
   try {
@@ -14,9 +14,7 @@ export const createMovieTable = async () => {
     //                                     overview , popularity , poster_path , release_date , 
     //                                     title , video , vote_average , vote_count ) VALUES (8, false, 'asd', '[1,2]', 'en', 'original_title', 'overview', 1.0, 'poster_path', '2020-01-01', 'title', false, 1.0, 1);`);
     await db.query(`DELETE FROM movies`);
-    // console.log(rasdasd);
-    let resukt = await MovieController['/movies'].get();
-    // console.log(resukt);
+    let result = await movieUtils.getMovies();
     let all = await db.query(`SELECT * FROM movies`);
     return results.rows;
   } catch (err) {

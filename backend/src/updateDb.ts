@@ -1,10 +1,11 @@
-import MovieController from "./controllers/MovieController";
+import movieUtils from "./utils/movieUtils";
 import db from "./db/db.config";
 import { IMovie } from "./types";
 
 export const updateDb = async () => {
   try {
-    let movies = await MovieController["/movies"].get();
+    console.log("Updating database...");
+    let movies = await movieUtils.getMovies();
 
     if (movies) {
       movies.forEach(async (movie: IMovie) => {
@@ -17,7 +18,7 @@ export const updateDb = async () => {
           movie.genre_ids,
           movie.original_language,
           movie.original_title,
-          movie.overview.substring(0, 20),
+          movie.overview,
           movie.popularity,
           movie.poster_path,
           movie.release_date,
