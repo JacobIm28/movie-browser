@@ -4,6 +4,7 @@ import { HomePage } from "./components/home_page/HomePage";
 import { LoginPage } from "./components/login_page/LoginPage";
 import { TopBar } from "./components/top_bar/TopBar";
 import { Footer } from "./components/footer/Footer";
+import { CreateAccountPage } from "./components/create_account_page/CreateAccountPage";
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
@@ -18,6 +19,10 @@ const App: FunctionComponent = (): ReactElement => {
 						<Route
 							path="/"
 							element={<HomePage />}
+						/>
+						<Route
+							path="/createaccount"
+							element={<CreateAccountPage />}
 						/>
 						<Route
 							path="/login"

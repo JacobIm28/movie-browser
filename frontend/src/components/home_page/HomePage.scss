@@ -1,0 +1,5 @@
+@use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+
+.home-page__div {
+    @include page-horizontal-width.set;
+}

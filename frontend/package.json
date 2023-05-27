@@ -3,6 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"dependencies": {
+		"@reduxjs/toolkit": "^1.9.5",
 		"@testing-library/jest-dom": "^5.16.5",
 		"@testing-library/react": "^13.4.0",
 		"@testing-library/user-event": "^13.5.0",
@@ -11,9 +12,11 @@
 		"axios": "^1.4.0",
 		"react": "^18.2.0",
 		"react-dom": "^18.2.0",
+		"react-redux": "^8.0.5",
 		"react-router-dom": "^6.11.2",
 		"react-scripts": "5.0.1",
-		"web-vitals": "^2.1.4"
+		"web-vitals": "^2.1.4",
+		"cs-348-project-shared": "../shared"
 	},
 	"scripts": {
 		"start": "webpack-dev-server --open",
@@ -21,7 +24,8 @@
 		"lint": "npm run prettier && npm run lint-code && npm run lint-style",
 		"prettier": "prettier --write .",
 		"lint-code": "eslint src/**/*.{ts,tsx} --fix",
-		"lint-style": "stylelint \"**/*.{css,scss}\" --fix"
+		"lint-style": "stylelint \"**/*.{css,scss}\" --fix",
+		"link": "npm link ../shared"
 	},
 	"eslintConfig": {
 		"extends": [
@@ -60,6 +64,7 @@
 		"image-minimizer-webpack-plugin": "^3.8.2",
 		"imagemin": "^8.0.1",
 		"node-sass": "^9.0.0",
+		"postcss-scss": "^4.0.6",
 		"prettier": "^2.8.8",
 		"sass": "^1.62.1",
 		"sass-loader": "^13.3.0",

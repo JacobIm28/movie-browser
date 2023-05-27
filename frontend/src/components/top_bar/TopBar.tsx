@@ -7,13 +7,42 @@ const TopBar: FunctionComponent = (): ReactElement => {
 
 	return (
 		<div className="top-bar__div">
-			<button
-				className="title-text__button"
-				onClick={(): void => {
-					navigate("/");
-				}}>
-				Test
-			</button>
+			<div className="left-right-container__div">
+				<button
+					className="title-text__button"
+					onClick={(): void => {
+						navigate("/");
+					}}>
+					Test
+				</button>
+			</div>
+			<div className="left-right-container__div">
+				<div className="dropdown__div">
+					<button className="dropdown-text__button">
+						My Account
+					</button>
+					<div className="dropdown-content__div">
+						<div className="dropdown-item-container__div">
+							<button
+								onClick={() => {
+									navigate("/createaccount");
+								}}
+								className="dropdown-text__button">
+								Create Account
+							</button>
+						</div>
+						<div className="dropdown-item-container__div">
+							<button
+								onClick={() => {
+									navigate("/login");
+								}}
+								className="dropdown-text__button">
+								Login
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
 	);
 };

@@ -1,0 +1,11 @@
+@use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+
+.footer__div {
+	@include page-horizontal-width.set;
+
+	margin: 1%;
+
+	.main-text__p {
+		font-size: small;
+	}
+}

@@ -1,0 +1,14 @@
+{
+    "name": "cs-348-project-shared",
+    "version": "0.1.0",
+    "description": "Shared resources for the CS 348 project",
+    "private": true,
+    "scripts": {
+        "build": "tsc"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.4"
+    },
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts"
+}
