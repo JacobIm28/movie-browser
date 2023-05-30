@@ -1,0 +1,24 @@
+.pagination-bar__div {
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	justify-content: center;
+
+	@mixin item-button-common {
+		background-color: lightblue;
+		border-radius: 10px;
+		font-size: medium;
+		min-width: 10%;
+		padding: 5px;
+	}
+
+	.item__button {
+		@include item-button-common;
+	}
+
+	.selected-item__button {
+		@include item-button-common;
+
+		font-weight: bolder;
+	}
+}

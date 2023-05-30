@@ -27,5 +27,6 @@ module.exports = {
 		quotes: ["error", "double"],
 		semi: ["error", "always"],
 		"prettier/prettier": ["error", {}, {}],
+		"@typescript-eslint/no-inferrable-types": "off",
 	},
 };

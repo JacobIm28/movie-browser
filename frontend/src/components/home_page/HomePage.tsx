@@ -7,6 +7,7 @@ import React, {
 import { GetMovieResponse } from "cs-348-project-shared";
 import { GetMovieResponseItem } from "cs-348-project-shared";
 import { genreToStringMap } from "../../functions/genre_to_string_map";
+import { PaginationBar } from "../pagination_bar/PaginationBar";
 import "./HomePage.scss";
 
 const HomePage: FunctionComponent = (): ReactElement => {
@@ -121,6 +122,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					}
 				)}
 			</div>
+			<PaginationBar></PaginationBar>
 		</div>
 	);
 };
