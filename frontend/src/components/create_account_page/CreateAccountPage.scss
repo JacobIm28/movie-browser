@@ -46,6 +46,11 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
+
+			.description-text__p {
+				color: rgb(70, 70, 70);
+				align-self: start;
+			}
 		}
 	}
 }

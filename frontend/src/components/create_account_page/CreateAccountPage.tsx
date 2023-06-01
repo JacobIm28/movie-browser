@@ -21,7 +21,7 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 				</div>
 
 				<div className="container-item__div">
-					<p>Username:</p>
+					<p className="description-text__p">Username:</p>
 					<input
 						className="main-text__input"
 						type="text"
@@ -33,7 +33,7 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 					/>
 				</div>
 				<div className="container-item__div">
-					<p>Password:</p>
+					<p className="description-text__p">Password:</p>
 					<input
 						className="main-text__input"
 						type="password"
@@ -45,7 +45,7 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 					/>
 				</div>
 				<div className="container-item__div">
-					<p>Confirm Password:</p>
+					<p className="description-text__p">Confirm Password:</p>
 					<input
 						className="main-text__input"
 						type="password"

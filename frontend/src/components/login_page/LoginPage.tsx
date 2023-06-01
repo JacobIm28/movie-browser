@@ -21,7 +21,7 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 				</div>
 
 				<div className="container-item__div">
-					<p>Username:</p>
+					<p className="description-text__p">Username:</p>
 					<input
 						className="main-text__input"
 						type="text"
@@ -34,7 +34,7 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 				</div>
 
 				<div className="container-item__div">
-					<p>Password:</p>
+					<p className="description-text__p">Password:</p>
 					<input
 						className="main-text__input"
 						type="password"

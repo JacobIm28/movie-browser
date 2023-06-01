@@ -122,7 +122,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					}
 				)}
 			</div>
-			<PaginationBar></PaginationBar>
+			<PaginationBar numOfPages={10}></PaginationBar>
 		</div>
 	);
 };

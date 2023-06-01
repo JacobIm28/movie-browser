@@ -1,11 +1,20 @@
-import React, { FunctionComponent, ReactElement, useState } from "react";
+import React, {
+	FunctionComponent,
+	ReactElement,
+	useEffect,
+	useState,
+} from "react";
 import "./PaginationBar.scss";
+import { PaginationBarProps } from "./PaginationBarProps";
 
-const PaginationBar: FunctionComponent = (): ReactElement => {
+const PaginationBar: FunctionComponent<PaginationBarProps> = (
+	props: PaginationBarProps
+): ReactElement => {
+	const { numOfPages, onIndexChange } = props;
+
 	const paginationBarLength: number = 5;
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [numOfPages, setNumOfPages] = useState<number>(10);
 	const [baseIndex, setBaseIndex] = useState<number>(0);
 	const [indexOffset, setIndexOffset] = useState<number>(0);
 
@@ -31,6 +40,12 @@ const PaginationBar: FunctionComponent = (): ReactElement => {
 			setBaseIndex(newIndex - indexOffset);
 		}
 	};
+
+	useEffect((): void => {
+		if (onIndexChange !== undefined) {
+			onIndexChange(getSelectedIndex());
+		}
+	}, [baseIndex, indexOffset]);
 
 	return (
 		<div className="pagination-bar__div">
