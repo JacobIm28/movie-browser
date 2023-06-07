@@ -13,7 +13,7 @@ const TopBar: FunctionComponent = (): ReactElement => {
 					onClick={(): void => {
 						navigate("/");
 					}}>
-					Test
+					My Movies
 				</button>
 			</div>
 			<div className="left-right-container__div">

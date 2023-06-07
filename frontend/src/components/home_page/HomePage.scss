@@ -11,8 +11,17 @@
 
 	min-height: 85vh;
 
+	.show-filters__button {
+		border-radius: 10px;
+		font-size: medium;
+		min-width: 10%;
+		padding: 5px;
+		margin-top: 2%;
+	}
+
 	.movie-items-container__div {
 		display: grid;
+		margin: 3% 0%;
 
 		@include responsive.width-is(small) {
 			grid-template-columns: 1fr;
@@ -36,7 +45,6 @@
 			border: solid 1px colors.$border-color;
 			border-radius: 5px;
 			padding: 10px;
-
 			.descriptor__p {
 				font-size: medium;
 				color: rgb(105 105 105);
@@ -79,5 +87,10 @@
 				font-size: medium;
 			}
 		}
+	}
+
+	.pagination-bar__div {
+		width: 100%;
+		margin: 0% 0% 5% 0%;
 	}
 }

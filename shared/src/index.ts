@@ -1,3 +1,4 @@
+import { FiltersModel } from './models/FiltersModel';
 import { GetMovieResponse, GetMovieResponseItem } from './responses/GetMovieResponse';
 import { CreateAccountRequest } from './requests/CreateAccountRequest';
 import { LoginRequest } from './requests/LoginRequest';
@@ -7,3 +8,5 @@ export type { LoginRequest };
 
 export type { GetMovieResponse };
 export type { GetMovieResponseItem };
+
+export type { FiltersModel };

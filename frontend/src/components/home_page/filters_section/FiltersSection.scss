@@ -1,0 +1,56 @@
+@use "../../../styles/constants/colors.scss" as colors;
+
+.filters-section__div {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1%;
+    border: colors.$border-color solid 1px;
+    border-radius: 5px;
+    align-items: center;
+    margin: 3% 0% 0% 0%;
+
+    .title__p {
+        font-size: x-large;
+        font-weight: bold;
+        align-self: flex-start;
+        padding: 1%;
+    }
+
+    .descriptor__p {
+        font-size: medium;
+        color: rgb(105 105 105);
+    }
+
+    .textbox__input {
+        font-size: medium;
+        padding: 5px;
+    }
+
+    .outer-container__div {
+        display: flex;
+        flex-direction: column;
+        width: 98%;
+        padding: 1% 0 0 0;
+    }
+
+    .checkbox-outer-container__div {
+        display: flex;
+        flex-direction: row;
+        width: 98%;
+        padding: 1% 0 0 0;
+
+        .checkbox-inner-container__div {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .checkbox__input {
+            height: 20px;
+            width: 20px;
+        }
+    }
+}

@@ -4,14 +4,23 @@ import React, {
 	useEffect,
 	useState,
 } from "react";
-import { GetMovieResponse } from "cs-348-project-shared";
+import { FiltersModel, GetMovieResponse } from "cs-348-project-shared";
 import { GetMovieResponseItem } from "cs-348-project-shared";
 import { genreToStringMap } from "../../functions/genre_to_string_map";
-import { PaginationBar } from "../pagination_bar/PaginationBar";
+import { PaginationBar } from "./pagination_bar/PaginationBar";
+import { FiltersSection } from "./filters_section/FiltersSection";
 import "./HomePage.scss";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [movieList, setMovieList] = useState<GetMovieResponse>([]);
+	const [filters, setFilters] = useState<FiltersModel>({
+		searchText: "",
+		adultContent: false,
+		minimumPopularity: 0,
+		genres: [],
+	});
+	const [showFiltersSection, setShowFiltersSection] =
+		useState<boolean>(false);
 
 	useEffect((): void => {
 		/**
@@ -71,6 +80,19 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	return (
 		<div className="home-page__div">
+			<button
+				className="show-filters__button"
+				onClick={(): void => {
+					setShowFiltersSection(!showFiltersSection);
+				}}>
+				{showFiltersSection ? "Hide" : "Show"} Filters
+			</button>
+			{showFiltersSection && (
+				<FiltersSection
+					filters={filters}
+					setFilters={setFilters}
+				/>
+			)}
 			<div className="movie-items-container__div">
 				{movieList.map(
 					(movieElement: GetMovieResponseItem): ReactElement => {
