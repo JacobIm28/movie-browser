@@ -9,9 +9,12 @@ export type GetMovieResponseItem = {
     posterUrl: string,
     originalTitle: string,
     title: string,
+    // Using ISO-639-1
+    originalLanguage: string,
     adult: boolean,
     genreIds: number[],
     popularity: number,
     overview: string,
-    watched: boolean,
+    averageRating: number,
+    personalRating: number,
 }

@@ -8,6 +8,14 @@
 	border-radius: 5px;
 	padding: 10px;
 
+	.row-container__div {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		align-items: center;
+		justify-content: center;
+	}
+
 	.descriptor__p {
 		align-self: flex-start;
 		font-size: medium;

@@ -1,7 +1,7 @@
 /**
- * PUT /movie/updatewatched
+ * PUT /movie/updateRating
  */
-export type UpdateWatchedMovieRequest = {
+export type UpdateMovieRatingRequest = {
     id: number,
-    watched: boolean,
+    rating: number,
 };

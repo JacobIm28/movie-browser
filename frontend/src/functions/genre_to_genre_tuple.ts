@@ -1,12 +1,12 @@
 import { GenreTuple } from "../types/GenreTuple";
 import { genreToStringMap } from "./genre_to_string_map";
 
-export const genreToStringTuple = (genre: number) => {
+export const genreToGenreTuple = (genre: number) => {
 	return { value: genre, label: genreToStringMap.get(genre) };
 };
 
-export const genreListToStringTuple = (genreList: number[]) => {
+export const genreListToGenreTupleList = (genreList: number[]) => {
 	return genreList.map((genreItem: number): GenreTuple => {
-		return genreToStringTuple(genreItem);
+		return genreToGenreTuple(genreItem);
 	});
 };

@@ -1,12 +1,29 @@
-import React, { FunctionComponent, ReactElement } from "react";
+import React, { ChangeEvent, FunctionComponent, ReactElement } from "react";
 import { MovieItemProps } from "./MovieItemProps";
 import { genreToStringMap } from "../../../functions/genre_to_string_map";
 import "./MovieItem.scss";
+import { languageCodeToNameMap } from "../../../functions/language_code_to_name_map";
+import { StarSolidYellow } from "../../../assets/logos";
 
 export const MovieItem: FunctionComponent<MovieItemProps> = (
 	props: MovieItemProps
 ): ReactElement => {
 	const { movieElement, setMovieElement, key } = props;
+	const validRating = (candidateRating: string): boolean => {
+		if (candidateRating === "") {
+			return true;
+		}
+
+		const candidateRatingAsNumber = parseInt(candidateRating);
+		if (
+			/^\d+$/.test(candidateRating) &&
+			candidateRatingAsNumber >= 0 &&
+			candidateRatingAsNumber <= 10
+		) {
+			return true;
+		}
+		return false;
+	};
 
 	return (
 		<div
@@ -19,6 +36,8 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<p className="movie-original-title__p">
 				{movieElement.originalTitle}
 			</p>
+			<p className="descriptor__p">Original Language:</p>
+			<p>{languageCodeToNameMap.get(movieElement.originalLanguage)}</p>
 			<img
 				className="movie-poster__img"
 				src={movieElement.posterUrl}
@@ -39,23 +58,39 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				)}
 			</div>
 
+			<p className="descriptor__p">Average Rating:</p>
+			<div className="row-container__div">
+				<p>{movieElement.averageRating}</p>
+				<img
+					className="icon__img"
+					src={StarSolidYellow}></img>
+			</div>
+			<p className="descriptor__p">Personal Rating:</p>
+			<div className="row-container__div">
+				<input
+					type="number"
+					value={movieElement.personalRating}
+					onChange={(e: ChangeEvent<HTMLInputElement>): void => {
+						if (validRating(e.target.value)) {
+							setMovieElement({
+								...movieElement,
+								personalRating: Number.isNaN(
+									e.target.valueAsNumber
+								)
+									? 0
+									: e.target.valueAsNumber,
+							});
+						}
+					}}
+				/>
+				<img
+					className="icon__img"
+					src={StarSolidYellow}></img>
+			</div>
 			<p className="descriptor__p">Popularity:</p>
 			<p>{movieElement.popularity}</p>
 			<p className="descriptor__p">Overview:</p>
 			<p className="movie-overview__p">{movieElement.overview}</p>
-
-			<button
-				className="movie__button"
-				onClick={(): void => {
-					setMovieElement({
-						...movieElement,
-						watched: !movieElement.watched,
-					});
-				}}>
-				{movieElement.watched
-					? "I haven't watched this movie yet"
-					: "I've already watched this movie"}
-			</button>
 		</div>
 	);
 };

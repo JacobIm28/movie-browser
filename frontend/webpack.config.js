@@ -10,7 +10,7 @@ module.exports = {
 	},
 	mode: "development",
 	resolve: {
-		extensions: [".js", ".ts", ".tsx"],
+		extensions: [".js", ".ts", ".tsx", ".svg"],
 	},
 	devServer: {
 		static: {
