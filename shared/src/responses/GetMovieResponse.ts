@@ -1,5 +1,5 @@
 /**
- * GET /movies?pageNumber={number}&pageSize={number}&searchText={string}&adult={true|false}&genreIds={number},{number}&minimumpopularity={number}
+ * GET /movies?pageNumber={number}&pageSize={number}&sortBy={string}&searchText={string}&adult={true|false}&genreIds={number},{number}&minimumpopularity={number}
  */
 export type GetMovieResponse = GetMovieResponseItem[];
 
@@ -13,4 +13,5 @@ export type GetMovieResponseItem = {
     genreIds: number[],
     popularity: number,
     overview: string,
+    watched: boolean,
 }

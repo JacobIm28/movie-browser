@@ -7,6 +7,7 @@ import { GenreTuple } from "../../../types/GenreTuple";
 import { genreListToStringTuple } from "../../../functions/genre_to_string_tuple";
 import { genreTupleListToGenre } from "../../../functions/genre_tuple_to_genre";
 import "./FiltersSection.scss";
+import { SortType } from "cs-348-project-shared";
 
 const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	props: FiltersSectionProps
@@ -19,7 +20,34 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	return (
 		<div className="filters-section__div">
 			<p className="title__p">Filters:</p>
-
+			<div className="outer-container__div">
+				<p className="descriptor__p">Sort By:</p>
+				<div className="row-container__div">
+					{[
+						SortType.Title,
+						SortType.Popularity,
+						SortType.NumberWatched,
+					].map((sortTypeItem: SortType) => {
+						return (
+							<button
+								key={sortTypeItem}
+								className={
+									props.filters.sortBy === sortTypeItem
+										? "selection-selected__button"
+										: "selection-unselected__button"
+								}
+								onClick={(): void => {
+									props.setFilters({
+										...props.filters,
+										sortBy: sortTypeItem,
+									});
+								}}>
+								{sortTypeItem}
+							</button>
+						);
+					})}
+				</div>
+			</div>
 			<div className="outer-container__div">
 				<p className="descriptor__p">Search:</p>
 				<input
@@ -34,20 +62,37 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					}
 				/>
 			</div>
-			<div className="checkbox-outer-container__div">
-				<p className="descriptor__p">Show Adult Content:</p>
-				<div className="checkbox-inner-container__div">
-					<input
-						className="checkbox__input"
-						type="checkbox"
-						checked={props.filters.adultContent}
-						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+			<div className="outer-container__div">
+				<p className="descriptor__p">Adult Content:</p>
+				<div className="row-container__div">
+					<button
+						className={
+							props.filters.adultContent
+								? "selection-unselected__button"
+								: "selection-selected__button"
+						}
+						onClick={(): void => {
 							props.setFilters({
 								...props.filters,
-								adultContent: e.target.checked,
-							})
+								adultContent: false,
+							});
+						}}>
+						Hide Adult Content
+					</button>
+					<button
+						className={
+							props.filters.adultContent
+								? "selection-selected__button"
+								: "selection-unselected__button"
 						}
-					/>
+						onClick={(): void => {
+							props.setFilters({
+								...props.filters,
+								adultContent: true,
+							});
+						}}>
+						Show Adult Content
+					</button>
 				</div>
 			</div>
 			<div className="outer-container__div">

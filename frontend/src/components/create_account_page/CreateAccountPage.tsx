@@ -13,8 +13,8 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 	const [subtext, setSubtext] = useState("");
 
 	return (
-		<div className="login-page__div">
-			<div className="login-container__div">
+		<div className="create-account-page__div">
+			<div className="create-account-container__div">
 				<div className="container-item__div">
 					<p className="main-title__p">Create Account</p>
 					<p className="main-subtext__p">{subtext}</p>

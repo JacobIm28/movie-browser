@@ -12,7 +12,7 @@
 	min-height: 85vh;
 
 	.show-filters__button {
-		border-radius: 10px;
+		border-radius: 20px;
 		font-size: medium;
 		min-width: 10%;
 		padding: 5px;
@@ -37,60 +37,10 @@
 
 		gap: 10px;
 		width: 100%;
-
-		.movie-item-container__div {
-			display: flex;
-			flex-direction: column;
-			align-items: start;
-			border: solid 1px colors.$border-color;
-			border-radius: 5px;
-			padding: 10px;
-			.descriptor__p {
-				font-size: medium;
-				color: rgb(105 105 105);
-			}
-
-			.movie-title__p {
-				align-self: center;
-				font-weight: bolder;
-				font-size: larger;
-			}
-
-			.movie-original-title__p {
-				align-self: center;
-				font-weight: bolder;
-				font-size: large;
-			}
-
-			.movie-poster__img {
-				align-self: center;
-				width: 100%;
-			}
-
-			.genres-container__div {
-				display: flex;
-				flex-direction: row;
-
-				.genre-id-element__div {
-					background-color: lightgray;
-					border-radius: 100px;
-					padding: 5px;
-					margin: 3px;
-				}
-			}
-
-			.movie-popularity__p {
-				font-size: medium;
-			}
-
-			.movie-overview__p {
-				font-size: medium;
-			}
-		}
 	}
 
 	.pagination-bar__div {
 		width: 100%;
-		margin: 0% 0% 5% 0%;
+		margin: 0% 0% 5%;
 	}
 }

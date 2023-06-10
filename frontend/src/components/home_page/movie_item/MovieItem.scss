@@ -1,0 +1,59 @@
+@use "../../../styles/constants/colors.scss" as colors;
+
+.movie-item__div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	border: solid 1px colors.$border-color;
+	border-radius: 5px;
+	padding: 10px;
+
+	.descriptor__p {
+		align-self: flex-start;
+		font-size: medium;
+		color: rgb(105 105 105);
+	}
+
+	.movie-title__p {
+		align-self: center;
+		font-weight: bolder;
+		font-size: larger;
+	}
+
+	.movie-original-title__p {
+		align-self: center;
+		font-weight: bolder;
+		font-size: large;
+	}
+
+	.movie-poster__img {
+		align-self: center;
+		width: 100%;
+	}
+
+	.genres-container__div {
+		display: flex;
+		flex-direction: row;
+
+		.genre-id-element__div {
+			background-color: lightgray;
+			border-radius: 100px;
+			padding: 5px;
+			margin: 3px;
+		}
+	}
+
+	.movie-popularity__p {
+		font-size: medium;
+	}
+
+	.movie-overview__p {
+		align-self: flex-start;
+		font-size: medium;
+	}
+
+	.movie__button {
+		border-radius: 20px;
+		padding: 5px;
+	}
+}

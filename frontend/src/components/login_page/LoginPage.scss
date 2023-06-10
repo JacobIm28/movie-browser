@@ -31,6 +31,8 @@
 		.main-text__input {
 			font-size: large;
 			border: 1px solid colors.$border-color;
+			padding: 5px;
+			border-radius: 5px;
 
 			&:focus {
 				border: 2px solid colors.$border-color;
@@ -48,7 +50,7 @@
 			align-items: center;
 
 			.description-text__p {
-				color: rgb(70, 70, 70);
+				color: rgb(70 70 70);
 				align-self: start;
 			}
 		}
