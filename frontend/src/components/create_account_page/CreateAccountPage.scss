@@ -1,4 +1,5 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+@use "../../styles/mixins/responsive.scss" as responsive;
 @use "../../styles/constants/colors.scss" as colors;
 
 .create-account-page__div {
@@ -16,8 +17,20 @@
 		justify-content: space-evenly;
 		align-items: center;
 		border: 2px solid colors.$border-color;
-		width: 50%;
 		height: 60%;
+		width: 95%;
+
+		@include responsive.width-is(small) {
+			width: 90%;
+		}
+
+		@include responsive.width-is(medium) {
+			width: 75%;
+		}
+
+		@include responsive.width-is(large) {
+			width: 50%;
+		}
 
 		.main-title__p {
 			font-size: xx-large;
@@ -33,6 +46,7 @@
 			border: 1px solid colors.$border-color;
 			padding: 5px;
 			border-radius: 5px;
+			width: 90%;
 
 			&:focus {
 				border: 2px solid colors.$border-color;
@@ -48,6 +62,19 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
+			width: 95%;
+
+			@include responsive.width-is(small) {
+				width: 90%;
+			}
+
+			@include responsive.width-is(medium) {
+				width: 75%;
+			}
+
+			@include responsive.width-is(large) {
+				width: 50%;
+			}
 
 			.description-text__p {
 				color: rgb(70 70 70);

@@ -10,6 +10,7 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
 	const [confirmPassword, setConfirmPassword] = useState("");
+	const [dateOfBirth, setDateOfBirth] = useState("2000-01-01");
 	const [subtext, setSubtext] = useState("");
 
 	return (
@@ -53,6 +54,17 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 						placeholder="Confirm Password"
 						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 							setConfirmPassword(e.target.value)
+						}
+					/>
+				</div>
+				<div className="container-item__div">
+					<p className="description-text__p">Date of Birth:</p>
+					<input
+						className="main-text__input"
+						type="date"
+						value={dateOfBirth}
+						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+							setDateOfBirth(e.target.value)
 						}
 					/>
 				</div>

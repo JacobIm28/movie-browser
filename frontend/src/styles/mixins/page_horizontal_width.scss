@@ -1,8 +1,10 @@
 @use "./responsive.scss" as responsive;
 
 @mixin set() {
+	width: 95vw;
+
 	@include responsive.width-is(small) {
-		width: 95vw;
+		width: 90vw;
 	}
 
 	@include responsive.width-is(medium) {
