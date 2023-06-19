@@ -8,4 +8,4 @@ export interface FiltersModel {
     minimumRating: number;
     minimumPopularity: number;
     genres: number[];
-};
+}
