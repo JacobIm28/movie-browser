@@ -16,11 +16,11 @@ jobs:
           node-version: '14'
           cache: 'npm'
       - name: Install Node.js dependencies
-        run: npm ci
+        run: npm install
 
       - name: Run linters
         uses: wearerequired/lint-action@v2
         with:
           eslint: true
           eslint-args: --ext .ts,.tsx
-          
+
