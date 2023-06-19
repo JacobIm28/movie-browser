@@ -1,6 +1,8 @@
 import axios from 'axios';
 const authCode = process.env.MOVIE_DB_AUTH_CODE;
-import db from '../db/db.config.ts'
+import db from '../db/db.config.ts';
+
+import * as types from '../types';
 
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
@@ -16,7 +18,7 @@ export async function getMovies(): Promise<any> {
       }
     };
     const response = await axios(options);
-    let movies = [...response.data.results];
+    const movies = [...response.data.results];
     for (let i = 2; i <= 499; i++) {
       options.url = `https://api.themoviedb.org/3/discover/movie?include_adult=true&include_video=false&language=en-US&page=${i}&sort_by=popularity.desc`;
       const resp = await axios(options);
@@ -29,28 +31,62 @@ export async function getMovies(): Promise<any> {
 }
 
 //Returns a movie with id from the movie database
-export async function getMovieById(id: int): Promise<any> {
+// export async function getMovieById(id: int): Promise<any> {
+//   try {
+//     console.log('Fetching movie...');
+//     const options = {
+//       method: 'GET',
+//       url: `https://api.themoviedb.org/3/movie/${id}?language=en-US`,
+//       headers: {
+//         accept: 'application/json',
+//         Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ'
+//       }
+//     }
+//     return await axios(options);
+//   } catch (err) {
+//     return err;
+//   }
+// }
+
+//Returns a movie with id from our dataset
+export async function getMovieByIdFromDB(id: number): Promise<any> {
   try {
-    console.log('Fetching movie...');
-    const options = {
-      method: 'GET',
-      url: `https://api.themoviedb.org/3/movie/${id}?language=en-US`,
-      headers: {
-        accept: 'application/json',
-        Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ'
-      }
-    }
-    return await axios(options);
+    const query = `SELECT * FROM movies WHERE id = ${id}`;
+    const result = await db.query(query);
+    return result.rows;
   } catch (err) {
     return err;
   }
 }
 
-//Returns a movie with id from our dataset
-export async function getMovieByIdFromDB(id: int): Promise<any> {
+export async function getRecommendedMovies(user: types.IUser): Promise<any> {
   try {
-    const query = `SELECT * FROM movies WHERE id = ${id}`;
-    const result = await db.query(query)
+    //Need to user from User table by using user.username and then need to find all the reviews in review table that has username = user.username and check the movie id and then find all the movies that have the same genre as the movie id and then return the top 100 movies
+    const query = `
+    WITH user_reviews AS (
+      SELECT r.user, r.mID, r.rating, m.genre_ids
+      FROM User u
+      JOIN Review AS r ON u.username = r.user
+      JOIN Movies AS m ON r.mID = m.id
+      WHERE u.username = '${user.username}'
+    ),
+    genre_movie_ids AS (
+      SELECT DISTINCT unnest(ur.genre_ids) AS genre_id
+      FROM user_reviews AS ur
+    ),
+    same_genre_movies AS (
+      SELECT DISTINCT m.*
+      FROM genre_movie_ids AS gmi
+      JOIN Movies AS m ON gmi.genre_id = ANY(m.genre_ids)
+      WHERE NOT EXISTS (
+        SELECT 1
+        FROM user_reviews ur
+        WHERE ur.mID = m.id
+      )
+    )
+    SELECT * FROM same_genre_movies;
+    `;
+    const result = await db.query(query);
     return result.rows;
   } catch (err) {
     return err;
@@ -59,7 +95,7 @@ export async function getMovieByIdFromDB(id: int): Promise<any> {
 
 export default {
   getMovies,
-  getMovieById,
+  // getMovieById,
   getMovieByIdFromDB,
-  
+  getRecommendedMovies
 };
