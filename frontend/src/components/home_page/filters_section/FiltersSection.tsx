@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
 import { genreToStringMap } from "../../../functions/genre_to_string_map";
 import { MultiSelect } from "react-multi-select-component";
@@ -24,6 +24,9 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	genreToStringMap.forEach((value: string, key: number) => {
 		genreOptions.push({ value: key, label: value });
 	});
+
+	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
+		useState<boolean>(false);
 
 	return (
 		<div className="filters-section__div">
@@ -66,8 +69,74 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 							searchText: e.target.value,
 						})
 					}
+					disabled={useAdvancedTextSearch}
 				/>
 			</div>
+
+			<button
+				className="toggle__button"
+				onClick={(): void => {
+					if (!useAdvancedTextSearch) {
+						props.setFilters({
+							...props.filters,
+							searchByTitleText: undefined,
+							searchByOriginalTitleText: undefined,
+							searchByOverview: undefined,
+						});
+					} else {
+						props.setFilters({
+							...props.filters,
+							searchText: undefined,
+						});
+					}
+					setUseAdvancedTextSearch(!useAdvancedTextSearch);
+				}}>
+				{useAdvancedTextSearch
+					? "Don't Use Advanced Text Search"
+					: "Use Advanced Text Search"}
+			</button>
+
+			{useAdvancedTextSearch && (
+				<div className="subsection-container__div">
+					<p className="descriptor__p">Search by title:</p>
+					<input
+						className="textbox__input"
+						type="text"
+						value={props.filters.searchByTitleText}
+						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+							props.setFilters({
+								...props.filters,
+								searchByTitleText: e.target.value,
+							})
+						}
+					/>
+					<p className="descriptor__p">Search by original title:</p>
+					<input
+						className="textbox__input"
+						type="text"
+						value={props.filters.searchByOriginalTitleText}
+						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+							props.setFilters({
+								...props.filters,
+								searchByOriginalTitleText: e.target.value,
+							})
+						}
+					/>
+					<p className="descriptor__p">Search by overview:</p>
+					<input
+						className="textbox__input"
+						type="text"
+						value={props.filters.searchByOverview}
+						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+							props.setFilters({
+								...props.filters,
+								searchByOverview: e.target.value,
+							})
+						}
+					/>
+				</div>
+			)}
+
 			<div className="outer-container__div">
 				<p className="descriptor__p">Original Languages:</p>
 				<MultiSelect

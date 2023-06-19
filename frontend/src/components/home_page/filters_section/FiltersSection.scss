@@ -56,4 +56,19 @@
 		text-decoration: underline;
 		background-color: lightgreen;
 	}
+
+	.toggle__button {
+		margin: 1% 0;
+		border-radius: 20px;
+		width: 98%;
+	}
+
+	.subsection-container__div {
+		display: flex;
+		flex-direction: column;
+		width: 94%;
+		border-radius: 5px;
+		padding: 2%;
+		border: colors.$border-color 1px solid;
+	}
 }
