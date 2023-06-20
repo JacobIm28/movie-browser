@@ -30,9 +30,7 @@ Some of the functionalities we would like our app to support is: search for movi
     host: 'ep-fancy-credit-802269.us-east-2.aws.neon.tech',
     database: 'cs348',
     password: 'y0eIPc5FDOVE',
-    ssl: {
-      require: true
-    }
+    ssl: true
   });
   ```
 
