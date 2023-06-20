@@ -1,6 +1,8 @@
 import axios from "axios";
 const authCode = process.env.MOVIE_DB_AUTH_CODE;
 import db from "../db/db.config";
+import { FiltersModel } from "cs-348-project-shared";
+import { columnNames } from "src/db/models/filter.model";
 
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
@@ -58,8 +60,50 @@ export async function getMovieByIdFromDB(id: number): Promise<any> {
   }
 }
 
+//Searches for movies based on filter parameters
+export async function searchMovies(filters: FiltersModel): Promise<any> {
+  try {
+    const filterCondition = Object.keys(filters)
+      .map((key) => {
+        return toQueryString(key, filters[key as keyof typeof filters]);
+      })
+      .join(" AND ");
+    const query = `SELECT * FROM movies WHERE` + filterCondition + ";";
+    const result = await db.query(query);
+    return result.rows;
+  } catch (err) {
+    return err;
+  }
+}
+
+const toQueryString = (
+  filter: string,
+  value: number | string | boolean | number[] | string[]
+): string => {
+  if (filter == "searchByTitleText" || filter == "searchByOriginalTitleText") {
+    return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
+  } else if (filter == "searchByOverview") {
+    return `('${value}' LIKE '%' || LOWER(Movie.overview) || '%')`
+  } else if (filter == "adultContent") {
+    return `${columnNames[filter]} = '${value}'`;
+  } else if (filter == "originalLanguages") {
+    return `(SELECT Movie.original_language = ANY('{${value}}'))`;
+  } else if (
+    filter == "minimumRating" ||
+    filter == "minimumVoteCount" ||
+    filter == "minimumPopularity"
+  ) {
+    return `${columnNames[filter]} >= ${value}`;
+  } else if (filter == "genres" && typeof value == "object") {
+    return `Movie.genre_ids && ARRAY[${value}]`;
+  }
+  
+  return "";
+};
+
 export default {
   getMovies,
   getMovieById,
-  getMovieByIdFromDB
+  getMovieByIdFromDB,
+  searchMovies
 };

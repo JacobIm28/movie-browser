@@ -9,9 +9,9 @@ export const createMovieTable = async () => {
                             overview varchar(255), popularity float, poster_path varchar(255), release_date varchar(255), 
                             title varchar(255), video boolean, vote_average float, vote_count integer);`
     );
-    // let rasdasd = await db.query(`INSERT INTO movies (id, adult , backdrop_path, 
-    //                                     genre_ids, original_language, original_title, 
-    //                                     overview , popularity , poster_path , release_date , 
+    // let rasdasd = await db.query(`INSERT INTO movies (id, adult , backdrop_path,
+    //                                     genre_ids, original_language, original_title,
+    //                                     overview , popularity , poster_path , release_date ,
     //                                     title , video , vote_average , vote_count ) VALUES (8, false, 'asd', '[1,2]', 'en', 'original_title', 'overview', 1.0, 'poster_path', '2020-01-01', 'title', false, 1.0, 1);`);
     await db.query(`DELETE FROM movies`);
     let result = await movieUtils.getMovies();
