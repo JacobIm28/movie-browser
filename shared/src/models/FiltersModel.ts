@@ -1,4 +1,4 @@
-import { SortType } from "../enums/SortTypeEnum";
+import { SortType } from '../enums/SortTypeEnum';
 
 export interface FiltersModel {
   sortBy: SortType;
@@ -12,4 +12,4 @@ export interface FiltersModel {
   minimumPopularity: number;
   minimumVoteCount: number;
   genres: number[];
-};
+}
