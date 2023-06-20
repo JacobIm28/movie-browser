@@ -37,7 +37,9 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				{movieElement.originalTitle}
 			</p>
 			<p className="descriptor__p">Original Language:</p>
-			<p>{languageCodeToNameMap.get(movieElement.originalLanguage)}</p>
+			<p className="movie-original-language__p">
+				{languageCodeToNameMap.get(movieElement.originalLanguage)}
+			</p>
 			<img
 				className="movie-poster__img"
 				src={movieElement.posterUrl}
@@ -60,7 +62,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 
 			<p className="descriptor__p">Average Rating:</p>
 			<div className="row-container__div">
-				<p>{movieElement.averageRating}</p>
+				<p className="movie-rating__p">{movieElement.averageRating}</p>
 				<img
 					className="icon__img"
 					src={StarSolidYellow}></img>
@@ -68,6 +70,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<p className="descriptor__p">Personal Rating:</p>
 			<div className="row-container__div">
 				<input
+					className="movie-rating__input"
 					type="number"
 					value={movieElement.personalRating}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void => {
@@ -88,7 +91,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					src={StarSolidYellow}></img>
 			</div>
 			<p className="descriptor__p">Popularity:</p>
-			<p>{movieElement.popularity}</p>
+			<p className="movie-popularity__p">{movieElement.popularity}</p>
 			<p className="descriptor__p">Overview:</p>
 			<p className="movie-overview__p">{movieElement.overview}</p>
 		</div>

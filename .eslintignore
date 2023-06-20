@@ -1,0 +1,4 @@
+node_modules
+report
+# Ignoring frontend because it has its own linting configs which intefere
+frontend

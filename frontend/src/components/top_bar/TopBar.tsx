@@ -24,7 +24,7 @@ const TopBar: FunctionComponent = (): ReactElement => {
 					<div className="dropdown-content__div">
 						<div className="dropdown-item-container__div">
 							<button
-								onClick={() => {
+								onClick={(): void => {
 									navigate("/createaccount");
 								}}
 								className="dropdown-text__button">
@@ -33,7 +33,7 @@ const TopBar: FunctionComponent = (): ReactElement => {
 						</div>
 						<div className="dropdown-item-container__div">
 							<button
-								onClick={() => {
+								onClick={(): void => {
 									navigate("/login");
 								}}
 								className="dropdown-text__button">
