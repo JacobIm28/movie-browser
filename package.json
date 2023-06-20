@@ -3,10 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "ts-node ./src/server.ts",
-    "dev": "nodemon ./src/server.ts",
-    "build": "tsc",
-    "link": "npm link ../shared",
     "lint": "eslint . --ext .ts",
     "prettier-format": "prettier --write ."
   },
