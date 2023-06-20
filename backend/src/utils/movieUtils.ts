@@ -1,6 +1,6 @@
 import axios from 'axios';
 const authCode = process.env.MOVIE_DB_AUTH_CODE;
-import db from '../db/db.config.ts';
+import db from '../db/db.config';
 
 import * as types from '../types';
 

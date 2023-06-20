@@ -13,7 +13,7 @@ export const createMovieTable = async () => {
     //                                     genre_ids, original_language, original_title,
     //                                     overview , popularity , poster_path , release_date ,
     //                                     title , video , vote_average , vote_count ) VALUES (8, false, 'asd', '[1,2]', 'en', 'original_title', 'overview', 1.0, 'poster_path', '2020-01-01', 'title', false, 1.0, 1);`);
-    await db.query(`DELETE FROM movies`);
+    // await db.query(`DELETE FROM movies`);
     return results.rows;
   } catch (err) {
     console.log(err);
@@ -21,6 +21,43 @@ export const createMovieTable = async () => {
   }
 };
 
+export const createUserTable = async () => {
+  try {
+    const results = await db.query(
+      `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255), password varchar(255));`
+    );
+    return results.rows;
+  } catch (err) {
+    console.log(err);
+    return err;
+  }
+}
+
+export const createReviewTable = async () => {
+  try {
+    const results = await db.query(
+      `CREATE TABLE reviews (uid integer REFERENCES users(uid), rid integer, rating float, description text, PRIMARY KEY(uid, rid));`
+    )
+  } catch (err) {
+    console.log(err);
+    return err;
+  }
+}
+
+export const createFavouriteTable = async () => {
+  try {
+    const results = await db.query(
+      `CREATE TABLE favourites (uid integer REFERENCES users(uid), fid integer, PRIMARY KEY(uid, fid));`
+    );
+  } catch (err) {
+    console.log(err);
+    return err;
+  }
+}
+
 export default {
-  createMovieTable
+  createMovieTable,
+  createUserTable,
+  createReviewTable,
+  createFavouriteTable
 };
