@@ -1,4 +1,5 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+@use "../../styles/constants/colors.scss" as colors;
 
 .top-bar__div {
 	@include page-horizontal-width.set;
@@ -14,6 +15,7 @@
 	}
 
 	.title-text__button {
+		color: colors.$primary-text-on-light-color;
 		padding: 2vh;
 		font-size: xx-large;
 		font-weight: bolder;
@@ -27,6 +29,7 @@
 		min-width: 150px;
 
 		.dropdown-text__button {
+			color: colors.$primary-text-on-light-color;
 			font-size: medium;
 			border: none;
 			background-color: transparent;
@@ -43,14 +46,14 @@
 				flex-direction: column;
 				justify-items: center;
 				min-width: 150px;
-				border: gray solid 2px;
+				border: colors.$border-color solid 2px;
 			}
 		}
 
 		&:hover {
 			.dropdown-content__div {
 				display: block;
-				background-color: white;
+				background-color: colors.$primary-background-color;
 			}
 		}
 	}

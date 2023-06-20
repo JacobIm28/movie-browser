@@ -15,16 +15,18 @@
 		font-weight: bold;
 		align-self: flex-start;
 		padding: 1%;
+		color: colors.$primary-text-on-light-color;
 	}
 
 	.descriptor__p {
 		font-size: medium;
-		color: rgb(105 105 105);
+		color: colors.$secondary-text-on-light-color;
 	}
 
 	.textbox__input {
 		font-size: medium;
 		padding: 5px;
+		color: colors.$primary-text-on-light-color;
 	}
 
 	.outer-container__div {
@@ -44,6 +46,7 @@
 		flex-grow: 1;
 		border-radius: 20px;
 		margin: 0 10px;
+		color: colors.$primary-text-on-light-color;
 	}
 
 	.selection-unselected__button {
@@ -54,13 +57,14 @@
 		@include selection-button-common;
 
 		text-decoration: underline;
-		background-color: lightgreen;
+		background-color: colors.$primary-light-color;
 	}
 
 	.toggle__button {
 		margin: 1% 0;
 		border-radius: 20px;
 		width: 98%;
+		color: colors.$primary-text-on-light-color;
 	}
 
 	.subsection-container__div {
