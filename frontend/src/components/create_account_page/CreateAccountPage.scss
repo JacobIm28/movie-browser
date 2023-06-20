@@ -38,7 +38,7 @@
 
 		.main-subtext__p {
 			font-size: small;
-			color: gray;
+			color: colors.$secondary-text-on-light-color;
 		}
 
 		.main-text__input {
@@ -77,7 +77,7 @@
 			}
 
 			.description-text__p {
-				color: rgb(70 70 70);
+				color: colors.$secondary-text-on-light-color;
 				align-self: start;
 			}
 		}

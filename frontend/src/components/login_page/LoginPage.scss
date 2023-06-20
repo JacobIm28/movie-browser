@@ -33,15 +33,17 @@
 		}
 
 		.main-title__p {
+			color: colors.$primary-text-on-light-color;
 			font-size: xx-large;
 		}
 
 		.main-subtext__p {
+			color: colors.$secondary-text-on-light-color;
 			font-size: small;
-			color: gray;
 		}
 
 		.main-text__input {
+			color: colors.$primary-text-on-light-color;
 			font-size: large;
 			border: 1px solid colors.$border-color;
 			padding: 5px;
@@ -54,6 +56,7 @@
 		}
 
 		.main__button {
+			color: colors.$primary-text-on-light-color;
 			font-size: large;
 			padding: 2%;
 		}
@@ -77,7 +80,7 @@
 			}
 
 			.description-text__p {
-				color: rgb(70 70 70);
+				color: colors.$secondary-text-on-light-color;
 				align-self: start;
 			}
 		}
