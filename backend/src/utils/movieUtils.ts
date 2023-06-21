@@ -120,7 +120,7 @@ const toQueryString = (
     return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
   } else if (filter == 'searchByOverview') {
     return `('${value}' LIKE '%' || LOWER(Movie.overview) || '%')`;
-  } else if (filter == 'adultContent') {
+  } else if (filter == 'adultContent' && value == false) {
     return `${columnNames[filter]} = '${value}'`;
   } else if (filter == 'originalLanguages') {
     return `(SELECT Movie.original_language = ANY('{${value}}'))`;
