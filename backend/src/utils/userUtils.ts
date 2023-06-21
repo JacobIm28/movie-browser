@@ -4,17 +4,17 @@ import bcrypt from 'bcrypt'
 const SALT_ROUNDS = 10
 
 // Allows a user to create an account
-export async function registerUser(username: string, password: string, dateOfBirth: string): Promise<any> {
+export async function registerUser(username: string, email: string, password: string, dateOfBirth: string): Promise<any> {
   try {
-    const findUserQuery = 'SELECT * FROM users WHERE username = $1'
-    let result = await db.query(findUserQuery, [username])
+    const findUserQuery = 'SELECT * FROM users WHERE username = $1 OR email = $2'
+    let result = await db.query(findUserQuery, [username, email])
     if (result.rows.length > 0) {
-      return 'Username already exists'
+      return 'User already exists'
     }
   
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS)
-    const registerUserQuery = 'INSERT INTO users (username, password, dateOfBirth) VALUES($1, $2, $3)'
-    await db.query(registerUserQuery, [username, passwordHash, dateOfBirth])
+    const registerUserQuery = 'INSERT INTO users (username, password, email, dateOfBirth) VALUES($1, $2, $3, $4)'
+    await db.query(registerUserQuery, [username, passwordHash, email, dateOfBirth])
     return null
   } catch (err) {
     console.error(err)
@@ -26,16 +26,13 @@ export async function registerUser(username: string, password: string, dateOfBir
 // Returns [user, error]
 export async function loginUser(username: string, password: string): Promise<[any, any]> {
   try {
-    const findUserQuery = 'SELECT * FROM users WHERE username = $1'
-    const result = await db.query(findUserQuery, [username])
+    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS)
+    const findUserQuery = 'SELECT * FROM users WHERE username = $1 AND password = $2'
+    const result = await db.query(findUserQuery, [username, passwordHash])
     if (result.rows.length === 0) {
-      return [null, 'Username doe not exist']
+      return [null, 'Incorrect username or password']
     }
 
-    const passwordMatch = await bcrypt.compare(password, result.rows[0].password)
-    if (!passwordMatch) {
-      return [null, 'Incorrect password']
-    }
     return [result.rows[0], null]
   } catch (err) {
     console.error(err)
@@ -44,11 +41,11 @@ export async function loginUser(username: string, password: string): Promise<[an
 }
 
 // Allows a user to update their password
-export async function updatePassword(username: string, newPassword: string): Promise<any> {
+export async function updatePassword(email: string, newPassword: string): Promise<any> {
   try {
     const passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS)
-    const updateUserQuery = 'UPDATE users SET password = $1 WHERE username = $2'
-    const result = await db.query(updateUserQuery, [passwordHash, username])
+    const updateUserQuery = 'UPDATE users SET password = $1 WHERE email = $2'
+    const result = await db.query(updateUserQuery, [passwordHash, email])
 
     if (result.rows.length === 0) {
       return 'Unable to update user'
