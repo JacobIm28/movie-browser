@@ -140,6 +140,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 			<div className="outer-container__div">
 				<p className="descriptor__p">Original Languages:</p>
 				<MultiSelect
+					className="multiselect"
 					options={languageOptions}
 					value={languageCodeListToLanguageTupleList(
 						props.filters.originalLanguages
@@ -220,6 +221,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 			<div className="outer-container__div">
 				<p className="descriptor__p">Genres</p>
 				<MultiSelect
+					className="multiselect"
 					options={genreOptions}
 					value={genreListToGenreTupleList(props.filters.genres)}
 					onChange={(genreTupleList: GenreTuple[]): void => {

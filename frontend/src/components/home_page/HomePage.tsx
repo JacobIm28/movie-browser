@@ -140,7 +140,9 @@ const HomePage: FunctionComponent = (): ReactElement => {
 							<MovieItem
 								movieElement={movieElement}
 								setMovieElement={setMovieElement}
-								key={movieElement.id}></MovieItem>
+								inputtedKey={movieElement.id}
+								key={movieElement.id}
+							/>
 						);
 					}
 				)}
