@@ -61,7 +61,7 @@ const createMovieTable = async () => {
 const createUserTable = async () => {
   try {
     const results = await db.query(
-      `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255), email varchar(255), date_of_birth varchar(255), password varchar(255));`
+      `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255) UNIQUE, email varchar(255) UNIQUE, date_of_birth char(10), password varchar(255));`
     );
     return results.rows;
   } catch (err) {

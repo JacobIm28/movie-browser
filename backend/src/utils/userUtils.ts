@@ -13,8 +13,8 @@ export async function registerUser(username: string, password: string, dateOfBir
     }
   
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS)
-    const registerUserQuery = 'INSERT INTO users (username, password) VALUES($1, $2)'
-    await db.query(registerUserQuery, [username, passwordHash])
+    const registerUserQuery = 'INSERT INTO users (username, password, dateOfBirth) VALUES($1, $2, $3)'
+    await db.query(registerUserQuery, [username, passwordHash, dateOfBirth])
     return null
   } catch (err) {
     console.error(err)

@@ -23,6 +23,7 @@ export interface IMovie {
 
 export interface IUser {
   username: string;
+  dateOfBirth: string;
   /*
   Can think about including password if needed otherwise
   we shouldn't be passing around sensitive information anyways
