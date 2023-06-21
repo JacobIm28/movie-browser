@@ -47,7 +47,7 @@ export const createReviewTable = async () => {
 export const createFavouriteTable = async () => {
   try {
     const results = await db.query(
-      `CREATE TABLE favourites (uid integer REFERENCES users(uid), fid integer, PRIMARY KEY(uid, fid));`
+      `CREATE TABLE favourites (uid integer REFERENCES users(uid), id integer, PRIMARY KEY(uid, id));`
     );
   } catch (err) {
     console.log(err);
