@@ -7,7 +7,7 @@ export const createMovieTable = async () => {
       `CREATE TABLE movies (id integer CONSTRAINT firstkey PRIMARY KEY, adult boolean, backdrop_path varchar(255), 
                             genre_ids integer[], original_language varchar(255), original_title varchar(255), 
                             overview varchar(255), popularity float, poster_path varchar(255), release_date varchar(255), 
-                            title varchar(255), video boolean, vote_average float, vote_count integer);`
+                            title varchar(255), video boolean, vote_average float, vote_count integer);`,
     );
     // let rasdasd = await db.query(`INSERT INTO movies (id, adult , backdrop_path,
     //                                     genre_ids, original_language, original_title,

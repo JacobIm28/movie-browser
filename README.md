@@ -26,7 +26,6 @@ const options = {
 ```
 
 3. Configure and connect to PostgreSQL database:
-
 ```
 const Pool = require('pg').Pool
 const db = new Pool({
@@ -34,9 +33,7 @@ const db = new Pool({
   host: 'ep-fancy-credit-802269.us-east-2.aws.neon.tech',
   database: 'cs348',
   password: 'y0eIPc5FDOVE',
-  ssl: {
-    require: true
-  }
+  ssl: true
 });
 ```
 
