@@ -1,0 +1,30 @@
+import express from 'express';
+import userUtils from '../utils/userUtils';
+
+const userRouter = express.Router();
+
+userRouter.post('/register', async (req, res) => {
+  const { username, dateOfBirth, password } = req.body;
+  const err = await userUtils.registerUser(username, password, dateOfBirth);
+
+  if (err) {
+    res.status(400).send(err)
+  } else {
+    res.status(200).send('User registered successfully')
+  }
+});
+
+userRouter.post('/login', async (req, res) => {
+  const { username, password } = req.body;
+  const [user, err] = await userUtils.loginUser(username, password);
+
+  if (err) {
+    res.status(400).send(err)
+  } else {
+    res.status(200).send(user)
+  }
+});
+
+export {
+  userRouter
+}
