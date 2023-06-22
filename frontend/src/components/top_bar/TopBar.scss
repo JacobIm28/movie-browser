@@ -5,32 +5,31 @@
 .light-mode {
 	.top-bar__div {
 		@include page-horizontal-width.set;
-	
+
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
-	
+
 		.left-right-container__div {
 			display: flex;
 			flex-direction: row;
 			align-items: center;
 		}
-	
+
 		.title-text__button {
 			color: light-mode-colors.$primary-text-on-light-color;
-			background-color: light-mode-colors.$secondary-background-color;
 			padding: 2vh;
 			font-size: xx-large;
 			font-weight: bolder;
 			border: none;
 			background-color: transparent;
 		}
-	
+
 		.dropdown__div {
 			position: relative;
 			display: inline-block;
 			min-width: 150px;
-	
+
 			.dropdown-text__button {
 				color: light-mode-colors.$primary-text-on-light-color;
 				background-color: transparent;
@@ -38,12 +37,12 @@
 				border: none;
 				padding: 10%;
 			}
-	
+
 			.dropdown-content__div {
 				display: none;
 				position: absolute;
 				z-index: 1;
-	
+
 				.dropdown-item-container__div {
 					display: flex;
 					flex-direction: column;
@@ -52,7 +51,7 @@
 					border: light-mode-colors.$border-color solid 2px;
 				}
 			}
-	
+
 			&:hover {
 				.dropdown-content__div {
 					display: block;
@@ -66,32 +65,31 @@
 .dark-mode {
 	.top-bar__div {
 		@include page-horizontal-width.set;
-	
+
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
-	
+
 		.left-right-container__div {
 			display: flex;
 			flex-direction: row;
 			align-items: center;
 		}
-	
+
 		.title-text__button {
 			color: dark-mode-colors.$primary-text-on-light-color;
-			background-color: dark-mode-colors.$secondary-background-color;
 			padding: 2vh;
 			font-size: xx-large;
 			font-weight: bolder;
 			border: none;
 			background-color: transparent;
 		}
-	
+
 		.dropdown__div {
 			position: relative;
 			display: inline-block;
 			min-width: 150px;
-	
+
 			.dropdown-text__button {
 				color: dark-mode-colors.$primary-text-on-light-color;
 				background-color: transparent;
@@ -99,12 +97,12 @@
 				border: none;
 				padding: 10%;
 			}
-	
+
 			.dropdown-content__div {
 				display: none;
 				position: absolute;
 				z-index: 1;
-	
+
 				.dropdown-item-container__div {
 					display: flex;
 					flex-direction: column;
@@ -113,7 +111,7 @@
 					border: dark-mode-colors.$border-color solid 2px;
 				}
 			}
-	
+
 			&:hover {
 				.dropdown-content__div {
 					display: block;

@@ -5,12 +5,27 @@ import { LoginPage } from "./components/login_page/LoginPage";
 import { TopBar } from "./components/top_bar/TopBar";
 import { Footer } from "./components/footer/Footer";
 import { CreateAccountPage } from "./components/create_account_page/CreateAccountPage";
+import { useAppSelector } from "./store/hooks";
+import { SettingsSliceState } from "./store/settings_slice/settingsSliceTypes";
+import { RootState } from "./store";
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
+	const settingsState: SettingsSliceState = useAppSelector(
+		(storeState: RootState) => {
+			return storeState.settings;
+		}
+	);
+
 	useEffect(() => {
-		document.body.classList.add("dark-mode");
-	}, []);
+		if (settingsState.darkmode) {
+			document.body.classList.remove("light-mode");
+			document.body.classList.add("dark-mode");
+		} else {
+			document.body.classList.remove("dark-mode");
+			document.body.classList.add("light-mode");
+		}
+	}, [settingsState]);
 
 	return (
 		<BrowserRouter>

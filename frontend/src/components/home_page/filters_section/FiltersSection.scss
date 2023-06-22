@@ -11,7 +11,7 @@
 		border-radius: 5px;
 		align-items: center;
 		margin: 3% 0% 0%;
-	
+
 		.title__p {
 			font-size: x-large;
 			font-weight: bold;
@@ -19,51 +19,52 @@
 			padding: 1%;
 			color: light-mode-colors.$primary-text-on-light-color;
 		}
-	
+
 		.descriptor__p {
 			font-size: medium;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-	
+
 		.textbox__input {
 			font-size: medium;
 			padding: 5px;
 			color: light-mode-colors.$primary-text-on-light-color;
 			background-color: light-mode-colors.$secondary-background-color;
 		}
-	
+
 		.outer-container__div {
 			display: flex;
 			flex-direction: column;
 			width: 98%;
 			padding: 1% 0 0;
 		}
-	
+
 		.row-container__div {
 			display: flex;
 			flex-direction: row;
 			justify-content: space-evenly;
 		}
-	
+
 		@mixin selection-button-common {
 			color: light-mode-colors.$primary-text-on-light-color;
 			flex-grow: 1;
 			border-radius: 20px;
 			margin: 0 10px;
 		}
-	
+
 		.selection-unselected__button {
 			@include selection-button-common;
+
 			background-color: light-mode-colors.$secondary-background-color;
 		}
-	
+
 		.selection-selected__button {
 			@include selection-button-common;
-	
+
 			text-decoration: underline;
 			background-color: light-mode-colors.$primary-light-color;
 		}
-	
+
 		.toggle__button {
 			margin: 1% 0;
 			border-radius: 20px;
@@ -71,7 +72,7 @@
 			color: light-mode-colors.$primary-text-on-light-color;
 			background-color: light-mode-colors.$secondary-background-color;
 		}
-	
+
 		.subsection-container__div {
 			display: flex;
 			flex-direction: column;
@@ -84,17 +85,20 @@
 		.multiselect {
 			color: light-mode-colors.$primary-text-on-light-color;
 			background-color: light-mode-colors.$secondary-background-color;
+
 			--rmsc-bg: light-mode-colors.$secondary-background-color;
 			--rmsc-hover: light-mode-colors.$tertiary-background-color;
 			--rmsc-selected: light-mode-colors.$tertiary-background-color;
-			
+
 			.dropdown-container {
 				.dropdown-heading {
 					color: light-mode-colors.$primary-text-on-light-color;
 					background-color: light-mode-colors.$secondary-background-color;
 				}
+
 				.dropdown-content {
 					background-color: light-mode-colors.$secondary-background-color;
+
 					.panel-content {
 						.select-panel {
 							.search {
@@ -107,7 +111,7 @@
 						}
 					}
 				}
-			}	
+			}
 		}
 	}
 }
@@ -122,7 +126,7 @@
 		border-radius: 5px;
 		align-items: center;
 		margin: 3% 0% 0%;
-	
+
 		.title__p {
 			font-size: x-large;
 			font-weight: bold;
@@ -130,51 +134,52 @@
 			padding: 1%;
 			color: dark-mode-colors.$primary-text-on-light-color;
 		}
-	
+
 		.descriptor__p {
 			font-size: medium;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-	
+
 		.textbox__input {
 			font-size: medium;
 			padding: 5px;
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;
 		}
-	
+
 		.outer-container__div {
 			display: flex;
 			flex-direction: column;
 			width: 98%;
 			padding: 1% 0 0;
 		}
-	
+
 		.row-container__div {
 			display: flex;
 			flex-direction: row;
 			justify-content: space-evenly;
 		}
-	
+
 		@mixin selection-button-common {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			flex-grow: 1;
 			border-radius: 20px;
 			margin: 0 10px;
 		}
-		
+
 		.selection-unselected__button {
 			@include selection-button-common;
+
 			background-color: dark-mode-colors.$secondary-background-color;
 		}
-	
+
 		.selection-selected__button {
 			@include selection-button-common;
-	
+
 			text-decoration: underline;
 			background-color: dark-mode-colors.$primary-light-color;
 		}
-	
+
 		.toggle__button {
 			margin: 1% 0;
 			border-radius: 20px;
@@ -182,7 +187,7 @@
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;
 		}
-	
+
 		.subsection-container__div {
 			display: flex;
 			flex-direction: column;
@@ -195,17 +200,20 @@
 		.multiselect {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;
+
 			--rmsc-bg: dark-mode-colors.$secondary-background-color;
 			--rmsc-hover: dark-mode-colors.$tertiary-background-color;
 			--rmsc-selected: dark-mode-colors.$tertiary-background-color;
-			
+
 			.dropdown-container {
 				.dropdown-heading {
 					color: dark-mode-colors.$primary-text-on-light-color;
 					background-color: dark-mode-colors.$secondary-background-color;
 				}
+
 				.dropdown-content {
 					background-color: dark-mode-colors.$secondary-background-color;
+
 					.panel-content {
 						.select-panel {
 							.search {
@@ -218,7 +226,7 @@
 						}
 					}
 				}
-			}	
+			}
 		}
 	}
 }

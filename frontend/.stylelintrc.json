@@ -1,5 +1,5 @@
 {
-	"plugins": ["stylelint-scss"],
+	"plugins": ["stylelint-scss", "stylelint-prettier"],
 	"extends": ["stylelint-config-standard"],
 	"overrides": [
 		{
@@ -7,6 +7,8 @@
 			"customSyntax": "postcss-scss",
 			"rules": {
 				"scss/at-rule-no-unknown": true,
+				"no-descending-specificity": null,
+				"prettier/prettier": true,
 				"selector-class-pattern": [
 					"^[a-z]([-]?[a-z0-9]+)*(__[a-z0-9]([-]?[a-z0-9]+)*)?(--[a-z0-9]([-]?[a-z0-9]+)*)?$",
 					{

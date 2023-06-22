@@ -5,9 +5,9 @@
 .light-mode {
 	.footer__div {
 		@include page-horizontal-width.set;
-	
+
 		margin: 1%;
-	
+
 		.main-text__p {
 			font-size: small;
 			color: light-mode-colors.$primary-text-on-light-color;
@@ -18,9 +18,9 @@
 .dark-mode {
 	.footer__div {
 		@include page-horizontal-width.set;
-	
+
 		margin: 1%;
-	
+
 		.main-text__p {
 			font-size: small;
 			color: dark-mode-colors.$primary-text-on-light-color;

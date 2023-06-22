@@ -23,7 +23,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		originalLanguages: [],
 		adultContent: false,
 		minimumRating: 0,
-    minimumVoteCount: 0,
+		minimumVoteCount: 0,
 		minimumPopularity: 0,
 		genres: [],
 	});

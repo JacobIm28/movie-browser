@@ -1,11 +1,11 @@
+import { settingsSliceReducer } from "./settings_slice/settingsSlice";
 import { configureStore } from "@reduxjs/toolkit";
-import { ToolkitStore } from "@reduxjs/toolkit/dist/configureStore";
 import { helloSliceReducer } from "./hello_slice/helloSlice";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const store: ToolkitStore = configureStore({
+const store = configureStore({
 	reducer: {
-		helloSliceReducer,
+		hello: helloSliceReducer,
+		settings: settingsSliceReducer,
 	},
 });
 

@@ -1,9 +1,20 @@
 import React, { FunctionComponent, ReactElement } from "react";
 import { NavigateFunction, useNavigate } from "react-router-dom";
 import "./TopBar.scss";
+import { DarkModeFill400, LightModeFill400 } from "../../assets/logos";
+import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { RootState } from "../../store";
+import { settingsSliceActions } from "../../store/settings_slice/settingsSlice";
 
 const TopBar: FunctionComponent = (): ReactElement => {
 	const navigate: NavigateFunction = useNavigate();
+	const settingsState: SettingsSliceState = useAppSelector(
+		(storeState: RootState) => {
+			return storeState.settings;
+		}
+	);
+	const dispatch = useAppDispatch();
 
 	return (
 		<div className="top-bar__div">
@@ -17,6 +28,23 @@ const TopBar: FunctionComponent = (): ReactElement => {
 				</button>
 			</div>
 			<div className="left-right-container__div">
+				<button
+					className="icon__button"
+					onClick={(): void => {
+						dispatch(
+							settingsSliceActions.toggleDarkMode(undefined)
+						);
+					}}>
+					{settingsState.darkmode ? (
+						<img
+							className="button-icon__img"
+							src={LightModeFill400}></img>
+					) : (
+						<img
+							className="button-icon__img"
+							src={DarkModeFill400}></img>
+					)}
+				</button>
 				<div className="dropdown__div">
 					<button className="dropdown-text__button">
 						My Account

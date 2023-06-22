@@ -9,7 +9,7 @@
 		border: solid 1px light-mode-colors.$border-color;
 		border-radius: 5px;
 		padding: 10px;
-	
+
 		.row-container__div {
 			display: flex;
 			flex-direction: row;
@@ -17,41 +17,41 @@
 			align-items: center;
 			justify-content: center;
 		}
-	
+
 		.descriptor__p {
 			align-self: flex-start;
 			font-size: medium;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-	
+
 		.movie-title__p {
 			align-self: center;
 			font-weight: bolder;
 			font-size: larger;
 			color: light-mode-colors.$primary-text-on-light-color;
 		}
-	
+
 		.movie-original-title__p {
 			align-self: center;
 			font-weight: bolder;
 			font-size: large;
 			color: light-mode-colors.$primary-text-on-light-color;
 		}
-	
+
 		.movie-original-language__p {
 			color: light-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-poster__img {
 			align-self: center;
 			width: 100%;
 		}
-	
+
 		.genres-container__div {
 			display: flex;
 			flex-direction: row;
-	
+
 			.genre-id-element__div {
 				color: light-mode-colors.$primary-text-on-light-color;
 				background-color: light-mode-colors.$tertiary-background-color;
@@ -60,29 +60,29 @@
 				margin: 3px;
 			}
 		}
-	
+
 		.movie-popularity__p {
 			color: light-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-rating__p {
 			color: light-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-rating__input {
 			color: light-mode-colors.$primary-text-on-light-color;
 			background-color: light-mode-colors.$secondary-background-color;
 			font-size: medium;
 		}
-	
+
 		.movie-overview__p {
 			color: light-mode-colors.$primary-text-on-light-color;
 			align-self: flex-start;
 			font-size: medium;
 		}
-	
+
 		.movie__button {
 			color: light-mode-colors.$primary-text-on-light-color;
 			background-color: light-mode-colors.$secondary-background-color;
@@ -100,7 +100,7 @@
 		border: solid 1px dark-mode-colors.$border-color;
 		border-radius: 5px;
 		padding: 10px;
-	
+
 		.row-container__div {
 			display: flex;
 			flex-direction: row;
@@ -108,41 +108,41 @@
 			align-items: center;
 			justify-content: center;
 		}
-	
+
 		.descriptor__p {
 			align-self: flex-start;
 			font-size: medium;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-	
+
 		.movie-title__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			align-self: center;
 			font-weight: bolder;
 			font-size: larger;
 		}
-	
+
 		.movie-original-title__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			align-self: center;
 			font-weight: bolder;
 			font-size: large;
 		}
-	
+
 		.movie-original-language__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-poster__img {
 			align-self: center;
 			width: 100%;
 		}
-	
+
 		.genres-container__div {
 			display: flex;
 			flex-direction: row;
-	
+
 			.genre-id-element__div {
 				color: dark-mode-colors.$primary-text-on-light-color;
 				background-color: dark-mode-colors.$tertiary-background-color;
@@ -151,29 +151,29 @@
 				margin: 3px;
 			}
 		}
-	
+
 		.movie-popularity__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-rating__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			font-size: medium;
 		}
-	
+
 		.movie-rating__input {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;
 			font-size: medium;
 		}
-	
+
 		.movie-overview__p {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			align-self: flex-start;
 			font-size: medium;
 		}
-	
+
 		.movie__button {
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;

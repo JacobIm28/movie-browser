@@ -20,3 +20,16 @@ code {
 	width: 15px;
 	height: 15px;
 }
+
+.icon__button {
+	background-color: transparent;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.button-icon__img {
+	width: 20px;
+	height: 20px;
+}
