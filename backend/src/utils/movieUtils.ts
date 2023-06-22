@@ -1,8 +1,7 @@
 import axios from 'axios';
-const authCode = process.env.MOVIE_DB_AUTH_CODE;
 import db from '../db/db.config';
 import { FiltersModel } from 'cs-348-project-shared';
-import { columnNames } from 'src/db/models/filter.model';
+import { columnNames } from '../db/models/filter.model';
 
 import * as types from '../types';
 
