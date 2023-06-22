@@ -35,7 +35,6 @@ db.query(
     createReviewTable();
   }
 });
-
 db.query(
   `SELECT EXISTS (SELECT FROM pg_tables WHERE schemaname = 'public' AND tablename = 'favourites');`,
 ).then((res) => {

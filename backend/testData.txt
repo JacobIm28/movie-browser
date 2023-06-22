@@ -1,0 +1,33 @@
+db.query(
+  `INSERT INTO users VALUES (1, 'admin', 'admin@gmail.com', '2023-04-15', 'password');`,
+).then((res) => {
+  console.log('Created admin user');
+});
+
+db.query(
+  `INSERT INTO users VALUES (2, 'user1', 'user1@gmail.com', '2001-04-15', 'password');`,
+).then((res) => {
+  console.log('Created user1');
+});
+
+db.query(
+  `INSERT INTO users VALUES (3, 'user2', 'user2@gmail.com', '2023-04-15', 'password');`,
+).then((res) => {
+  console.log('Created user2');
+});
+
+db.query(
+  `INSERT INTO users VALUES (4, 'Jacob Im', 'jim@gmail.com', '2002-04-15', 'password');`,
+).then((res) => {
+  console.log('Created user3');
+});
+
+db.query(`INSERT INTO reviews VALUES (2, 385687, 10, 'unreal movie');`).then((res) => {
+  console.log('Created review');
+});
+db.query(`INSERT INTO reviews VALUES (2, 603692, 9.8, 'Best action movie I have ever seen');`);
+db.query(`INSERT INTO reviews VALUES (4, 447365, 1, 'Shit movie.  So unrealistic.  How can Groot fly??????');`);
+
+db.query(`INSERT INTO favourites VALUES (4, 76600)`);
+db.query(`INSERT INTO favourites VALUES (2, 603692)`);
+db.query(`INSERT INTO favourites VALUES (2, 385687)`);
