@@ -16,12 +16,12 @@ userRouter.post('/register', async (req, res) => {
 
 userRouter.post('/login', async (req, res) => {
   const { username, password } = req.body;
-  const [user, err] = await userUtils.loginUser(username, password);
+  const [userToken, err] = await userUtils.loginUser(username, password);
 
   if (err) {
     res.status(400).send(err)
   } else {
-    res.status(200).send(user)
+    res.status(200).send({ token: userToken })
   }
 });
 
