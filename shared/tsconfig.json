@@ -15,7 +15,8 @@
 		"resolveJsonModule": true,
 		"isolatedModules": true,
 		"noEmit": false,
-		"outDir": "./dist"
+		"outDir": "./dist",
+    "strictPropertyInitialization": false,
 	},
 	"include": ["src"]
 }

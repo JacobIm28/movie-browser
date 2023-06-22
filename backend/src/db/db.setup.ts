@@ -1,5 +1,5 @@
-import db from './db.config';
-import movieUtils from '../utils/movieUtils';
+import db from "./db.config";
+import movieUtils from "../utils/movieUtils";
 
 export const createMovieTable = async () => {
   try {
@@ -24,36 +24,38 @@ export const createMovieTable = async () => {
 export const createUserTable = async () => {
   try {
     const results = await db.query(
-      `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255), password varchar(255));`
+      `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255), email varchar(255), date_of_birth varchar(255), password varchar(255));`
     );
     return results.rows;
   } catch (err) {
     console.log(err);
     return err;
   }
-}
+};
 
 export const createReviewTable = async () => {
   try {
     const results = await db.query(
-      `CREATE TABLE reviews (uid integer REFERENCES users(uid), rid integer, rating float, description text, PRIMARY KEY(uid, rid));`
-    )
+      `CREATE TABLE reviews (uid integer REFERENCES users(uid), id integer REFERENCES movies(id), rating float, description text, PRIMARY KEY(uid, id));`
+    );
+    return results.rows;
   } catch (err) {
     console.log(err);
     return err;
   }
-}
+};
 
 export const createFavouriteTable = async () => {
   try {
     const results = await db.query(
-      `CREATE TABLE favourites (uid integer REFERENCES users(uid), id integer, PRIMARY KEY(uid, id));`
+      `CREATE TABLE favourites (uid integer REFERENCES users(uid), id integer REFERENCES movies(id), PRIMARY KEY(uid, id));`
     );
+    return results.rows;
   } catch (err) {
     console.log(err);
     return err;
   }
-}
+};
 
 export default {
   createMovieTable,
