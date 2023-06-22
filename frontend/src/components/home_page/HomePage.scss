@@ -1,47 +1,98 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
 @use "../../styles/mixins/responsive.scss" as responsive;
-@use "../../styles/constants/colors.scss" as colors;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.home-page__div {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-
-	@include page-horizontal-width.set;
-
-	min-height: 85vh;
-
-	.show-filters__button {
-		color: colors.$primary-text-on-light-color;
-		border-radius: 20px;
-		font-size: medium;
-		min-width: 10%;
-		padding: 5px;
-		margin-top: 2%;
+.light-mode {
+	.home-page__div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	
+		@include page-horizontal-width.set;
+	
+		min-height: 85vh;
+	
+		.show-filters__button {
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+			border-radius: 20px;
+			font-size: medium;
+			min-width: 10%;
+			padding: 5px;
+			margin-top: 2%;
+		}
+	
+		.movie-items-container__div {
+			display: grid;
+			margin: 3% 0%;
+	
+			@include responsive.width-is(small) {
+				grid-template-columns: 1fr;
+			}
+	
+			@include responsive.width-is(medium) {
+				grid-template-columns: 1fr 1fr;
+			}
+	
+			@include responsive.width-is(large) {
+				grid-template-columns: 1fr 1fr 1fr;
+			}
+	
+			gap: 10px;
+			width: 100%;
+		}
+	
+		.pagination-bar__div {
+			width: 100%;
+			margin: 0% 0% 5%;
+		}
 	}
+}
 
-	.movie-items-container__div {
-		display: grid;
-		margin: 3% 0%;
-
-		@include responsive.width-is(small) {
-			grid-template-columns: 1fr;
+.dark-mode {
+	.home-page__div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	
+		@include page-horizontal-width.set;
+	
+		min-height: 85vh;
+	
+		.show-filters__button {
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+			border-radius: 20px;
+			font-size: medium;
+			min-width: 10%;
+			padding: 5px;
+			margin-top: 2%;
 		}
-
-		@include responsive.width-is(medium) {
-			grid-template-columns: 1fr 1fr;
+	
+		.movie-items-container__div {
+			display: grid;
+			margin: 3% 0%;
+	
+			@include responsive.width-is(small) {
+				grid-template-columns: 1fr;
+			}
+	
+			@include responsive.width-is(medium) {
+				grid-template-columns: 1fr 1fr;
+			}
+	
+			@include responsive.width-is(large) {
+				grid-template-columns: 1fr 1fr 1fr;
+			}
+	
+			gap: 10px;
+			width: 100%;
 		}
-
-		@include responsive.width-is(large) {
-			grid-template-columns: 1fr 1fr 1fr;
+	
+		.pagination-bar__div {
+			width: 100%;
+			margin: 0% 0% 5%;
 		}
-
-		gap: 10px;
-		width: 100%;
-	}
-
-	.pagination-bar__div {
-		width: 100%;
-		margin: 0% 0% 5%;
 	}
 }

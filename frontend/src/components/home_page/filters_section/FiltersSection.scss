@@ -1,78 +1,224 @@
-@use "../../../styles/constants/colors.scss" as colors;
+@use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.filters-section__div {
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	padding: 1%;
-	border: colors.$border-color solid 1px;
-	border-radius: 5px;
-	align-items: center;
-	margin: 3% 0% 0%;
-
-	.title__p {
-		font-size: x-large;
-		font-weight: bold;
-		align-self: flex-start;
+.light-mode {
+	.filters-section__div {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
 		padding: 1%;
-		color: colors.$primary-text-on-light-color;
-	}
-
-	.descriptor__p {
-		font-size: medium;
-		color: colors.$secondary-text-on-light-color;
-	}
-
-	.textbox__input {
-		font-size: medium;
-		padding: 5px;
-		color: colors.$primary-text-on-light-color;
-	}
-
-	.outer-container__div {
-		display: flex;
-		flex-direction: column;
-		width: 98%;
-		padding: 1% 0 0;
-	}
-
-	.row-container__div {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-evenly;
-	}
-
-	@mixin selection-button-common {
-		flex-grow: 1;
-		border-radius: 20px;
-		margin: 0 10px;
-		color: colors.$primary-text-on-light-color;
-	}
-
-	.selection-unselected__button {
-		@include selection-button-common;
-	}
-
-	.selection-selected__button {
-		@include selection-button-common;
-
-		text-decoration: underline;
-		background-color: colors.$primary-light-color;
-	}
-
-	.toggle__button {
-		margin: 1% 0;
-		border-radius: 20px;
-		width: 98%;
-		color: colors.$primary-text-on-light-color;
-	}
-
-	.subsection-container__div {
-		display: flex;
-		flex-direction: column;
-		width: 94%;
+		border: light-mode-colors.$border-color solid 1px;
 		border-radius: 5px;
-		padding: 2%;
-		border: colors.$border-color 1px solid;
+		align-items: center;
+		margin: 3% 0% 0%;
+	
+		.title__p {
+			font-size: x-large;
+			font-weight: bold;
+			align-self: flex-start;
+			padding: 1%;
+			color: light-mode-colors.$primary-text-on-light-color;
+		}
+	
+		.descriptor__p {
+			font-size: medium;
+			color: light-mode-colors.$secondary-text-on-light-color;
+		}
+	
+		.textbox__input {
+			font-size: medium;
+			padding: 5px;
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+		}
+	
+		.outer-container__div {
+			display: flex;
+			flex-direction: column;
+			width: 98%;
+			padding: 1% 0 0;
+		}
+	
+		.row-container__div {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-evenly;
+		}
+	
+		@mixin selection-button-common {
+			color: light-mode-colors.$primary-text-on-light-color;
+			flex-grow: 1;
+			border-radius: 20px;
+			margin: 0 10px;
+		}
+	
+		.selection-unselected__button {
+			@include selection-button-common;
+			background-color: light-mode-colors.$secondary-background-color;
+		}
+	
+		.selection-selected__button {
+			@include selection-button-common;
+	
+			text-decoration: underline;
+			background-color: light-mode-colors.$primary-light-color;
+		}
+	
+		.toggle__button {
+			margin: 1% 0;
+			border-radius: 20px;
+			width: 98%;
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+		}
+	
+		.subsection-container__div {
+			display: flex;
+			flex-direction: column;
+			width: 94%;
+			border-radius: 5px;
+			padding: 2%;
+			border: light-mode-colors.$border-color 1px solid;
+		}
+
+		.multiselect {
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+			--rmsc-bg: light-mode-colors.$secondary-background-color;
+			--rmsc-hover: light-mode-colors.$tertiary-background-color;
+			--rmsc-selected: light-mode-colors.$tertiary-background-color;
+			
+			.dropdown-container {
+				.dropdown-heading {
+					color: light-mode-colors.$primary-text-on-light-color;
+					background-color: light-mode-colors.$secondary-background-color;
+				}
+				.dropdown-content {
+					background-color: light-mode-colors.$secondary-background-color;
+					.panel-content {
+						.select-panel {
+							.search {
+								color: light-mode-colors.$primary-text-on-light-color;
+
+								input {
+									color: light-mode-colors.$primary-text-on-light-color;
+								}
+							}
+						}
+					}
+				}
+			}	
+		}
+	}
+}
+
+.dark-mode {
+	.filters-section__div {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		padding: 1%;
+		border: dark-mode-colors.$border-color solid 1px;
+		border-radius: 5px;
+		align-items: center;
+		margin: 3% 0% 0%;
+	
+		.title__p {
+			font-size: x-large;
+			font-weight: bold;
+			align-self: flex-start;
+			padding: 1%;
+			color: dark-mode-colors.$primary-text-on-light-color;
+		}
+	
+		.descriptor__p {
+			font-size: medium;
+			color: dark-mode-colors.$secondary-text-on-light-color;
+		}
+	
+		.textbox__input {
+			font-size: medium;
+			padding: 5px;
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+		}
+	
+		.outer-container__div {
+			display: flex;
+			flex-direction: column;
+			width: 98%;
+			padding: 1% 0 0;
+		}
+	
+		.row-container__div {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-evenly;
+		}
+	
+		@mixin selection-button-common {
+			color: dark-mode-colors.$primary-text-on-light-color;
+			flex-grow: 1;
+			border-radius: 20px;
+			margin: 0 10px;
+		}
+		
+		.selection-unselected__button {
+			@include selection-button-common;
+			background-color: dark-mode-colors.$secondary-background-color;
+		}
+	
+		.selection-selected__button {
+			@include selection-button-common;
+	
+			text-decoration: underline;
+			background-color: dark-mode-colors.$primary-light-color;
+		}
+	
+		.toggle__button {
+			margin: 1% 0;
+			border-radius: 20px;
+			width: 98%;
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+		}
+	
+		.subsection-container__div {
+			display: flex;
+			flex-direction: column;
+			width: 94%;
+			border-radius: 5px;
+			padding: 2%;
+			border: dark-mode-colors.$border-color 1px solid;
+		}
+
+		.multiselect {
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+			--rmsc-bg: dark-mode-colors.$secondary-background-color;
+			--rmsc-hover: dark-mode-colors.$tertiary-background-color;
+			--rmsc-selected: dark-mode-colors.$tertiary-background-color;
+			
+			.dropdown-container {
+				.dropdown-heading {
+					color: dark-mode-colors.$primary-text-on-light-color;
+					background-color: dark-mode-colors.$secondary-background-color;
+				}
+				.dropdown-content {
+					background-color: dark-mode-colors.$secondary-background-color;
+					.panel-content {
+						.select-panel {
+							.search {
+								color: dark-mode-colors.$primary-text-on-light-color;
+
+								input {
+									color: dark-mode-colors.$primary-text-on-light-color;
+								}
+							}
+						}
+					}
+				}
+			}	
+		}
 	}
 }

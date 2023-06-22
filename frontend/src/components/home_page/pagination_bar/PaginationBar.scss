@@ -1,27 +1,58 @@
-@use "../../../styles/constants/colors.scss" as colors;
+@use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.pagination-bar__div {
-	display: flex;
-	flex-direction: row;
-	width: 100%;
-	justify-content: center;
-
-	@mixin item-button-common {
-		color: colors.$primary-text-on-light-color;
-		background-color: colors.$primary-light-color;
-		border-radius: 10px;
-		font-size: medium;
-		min-width: 10%;
-		padding: 5px;
+.light-mode {
+	.pagination-bar__div {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		justify-content: center;
+	
+		@mixin item-button-common {
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+			border-radius: 10px;
+			font-size: medium;
+			min-width: 10%;
+			padding: 5px;
+		}
+	
+		.item__button {
+			@include item-button-common;
+		}
+	
+		.selected-item__button {
+			@include item-button-common;
+	
+			font-weight: bolder;
+		}
 	}
+}
 
-	.item__button {
-		@include item-button-common;
-	}
-
-	.selected-item__button {
-		@include item-button-common;
-
-		font-weight: bolder;
+.dark-mode {
+	.pagination-bar__div {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		justify-content: center;
+	
+		@mixin item-button-common {
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+			border-radius: 10px;
+			font-size: medium;
+			min-width: 10%;
+			padding: 5px;
+		}
+	
+		.item__button {
+			@include item-button-common;
+		}
+	
+		.selected-item__button {
+			@include item-button-common;
+	
+			font-weight: bolder;
+		}
 	}
 }

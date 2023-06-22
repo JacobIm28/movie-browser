@@ -8,7 +8,7 @@ import { StarSolidYellow } from "../../../assets/logos";
 export const MovieItem: FunctionComponent<MovieItemProps> = (
 	props: MovieItemProps
 ): ReactElement => {
-	const { movieElement, setMovieElement, key } = props;
+	const { movieElement, setMovieElement, inputtedKey } = props;
 	const validRating = (candidateRating: string): boolean => {
 		if (candidateRating === "") {
 			return true;
@@ -28,7 +28,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 	return (
 		<div
 			className="movie-item__div"
-			key={key}>
+			key={inputtedKey}>
 			<p className="descriptor__p">Title:</p>
 			<p className="movie-title__p">{movieElement.title}</p>
 

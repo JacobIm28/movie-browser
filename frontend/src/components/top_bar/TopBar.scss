@@ -1,59 +1,124 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
-@use "../../styles/constants/colors.scss" as colors;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.top-bar__div {
-	@include page-horizontal-width.set;
-
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-
-	.left-right-container__div {
+.light-mode {
+	.top-bar__div {
+		@include page-horizontal-width.set;
+	
 		display: flex;
 		flex-direction: row;
-		align-items: center;
-	}
-
-	.title-text__button {
-		color: colors.$primary-text-on-light-color;
-		padding: 2vh;
-		font-size: xx-large;
-		font-weight: bolder;
-		border: none;
-		background-color: transparent;
-	}
-
-	.dropdown__div {
-		position: relative;
-		display: inline-block;
-		min-width: 150px;
-
-		.dropdown-text__button {
-			color: colors.$primary-text-on-light-color;
-			font-size: medium;
+		justify-content: space-between;
+	
+		.left-right-container__div {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+		}
+	
+		.title-text__button {
+			color: light-mode-colors.$primary-text-on-light-color;
+			background-color: light-mode-colors.$secondary-background-color;
+			padding: 2vh;
+			font-size: xx-large;
+			font-weight: bolder;
 			border: none;
 			background-color: transparent;
-			padding: 10%;
 		}
-
-		.dropdown-content__div {
-			display: none;
-			position: absolute;
-			z-index: 1;
-
-			.dropdown-item-container__div {
-				display: flex;
-				flex-direction: column;
-				justify-items: center;
-				min-width: 150px;
-				border: colors.$border-color solid 2px;
+	
+		.dropdown__div {
+			position: relative;
+			display: inline-block;
+			min-width: 150px;
+	
+			.dropdown-text__button {
+				color: light-mode-colors.$primary-text-on-light-color;
+				background-color: transparent;
+				font-size: medium;
+				border: none;
+				padding: 10%;
+			}
+	
+			.dropdown-content__div {
+				display: none;
+				position: absolute;
+				z-index: 1;
+	
+				.dropdown-item-container__div {
+					display: flex;
+					flex-direction: column;
+					justify-items: center;
+					min-width: 150px;
+					border: light-mode-colors.$border-color solid 2px;
+				}
+			}
+	
+			&:hover {
+				.dropdown-content__div {
+					display: block;
+					background-color: light-mode-colors.$primary-background-color;
+				}
 			}
 		}
+	}
+}
 
-		&:hover {
+.dark-mode {
+	.top-bar__div {
+		@include page-horizontal-width.set;
+	
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	
+		.left-right-container__div {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+		}
+	
+		.title-text__button {
+			color: dark-mode-colors.$primary-text-on-light-color;
+			background-color: dark-mode-colors.$secondary-background-color;
+			padding: 2vh;
+			font-size: xx-large;
+			font-weight: bolder;
+			border: none;
+			background-color: transparent;
+		}
+	
+		.dropdown__div {
+			position: relative;
+			display: inline-block;
+			min-width: 150px;
+	
+			.dropdown-text__button {
+				color: dark-mode-colors.$primary-text-on-light-color;
+				background-color: transparent;
+				font-size: medium;
+				border: none;
+				padding: 10%;
+			}
+	
 			.dropdown-content__div {
-				display: block;
-				background-color: colors.$primary-background-color;
+				display: none;
+				position: absolute;
+				z-index: 1;
+	
+				.dropdown-item-container__div {
+					display: flex;
+					flex-direction: column;
+					justify-items: center;
+					min-width: 150px;
+					border: dark-mode-colors.$border-color solid 2px;
+				}
+			}
+	
+			&:hover {
+				.dropdown-content__div {
+					display: block;
+					background-color: dark-mode-colors.$primary-background-color;
+				}
 			}
 		}
 	}

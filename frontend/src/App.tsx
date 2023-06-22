@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement } from "react";
+import React, { FunctionComponent, ReactElement, useEffect } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { HomePage } from "./components/home_page/HomePage";
 import { LoginPage } from "./components/login_page/LoginPage";
@@ -8,6 +8,10 @@ import { CreateAccountPage } from "./components/create_account_page/CreateAccoun
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
+	useEffect(() => {
+		document.body.classList.add("dark-mode");
+	}, []);
+
 	return (
 		<BrowserRouter>
 			<div className="column__div">
