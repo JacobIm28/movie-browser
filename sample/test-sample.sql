@@ -26,9 +26,9 @@ SELECT *
 
 -- Filter by genre ids and overview
 SELECT * 
-FROM Movies m
-WHERE m.genre_ids && ARRAY[28, 10752] AND 
-   'gold' LIKE '%' || LOWER(m.overview) || '%';
+FROM Movies
+WHERE Movies.genre_ids && ARRAY[28, 10752] AND 
+   LOWER(Movies.overview) LIKE '%gold%';
  
 /*
  * Feature 3: Adding favourite movies + Rating
