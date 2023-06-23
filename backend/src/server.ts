@@ -2,10 +2,10 @@ import express from 'express';
 import movieUtils from './utils/movieUtils';
 import cors from 'cors';
 import dotenv from 'dotenv';
-
 import {
   setupDb,
 } from './db/db.setup';
+import { userRouter } from './routers/user'
 
 const corsOptions = cors({
   origin: ['http://localhost:8080'],
@@ -14,8 +14,11 @@ dotenv.config();
 
 const app = express();
 app.use(corsOptions);
+app.use(express.json());
 
 app.get('/movies', movieUtils.getMovies);
+
+app.use('/users', userRouter);
 
 setupDb().then(() => {
   console.log('Database setup complete');
