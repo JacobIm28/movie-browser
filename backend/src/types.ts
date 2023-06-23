@@ -22,12 +22,11 @@ export interface IMovie {
 }
 
 export interface IUser {
+  uid: number;
   username: string;
-  dateOfBirth: string;
-  /*
-  Can think about including password if needed otherwise
-  we shouldn't be passing around sensitive information anyways
-  */
+  email: string;
+  date_of_birth: string;
+  password: string;
 }
 
 export interface IReview {

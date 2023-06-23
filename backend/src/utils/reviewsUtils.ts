@@ -43,8 +43,6 @@ export async function getUserReviews(uid: number): Promise<any> {
     }
 }
 
-
-
 export default {
     addReview,
     updateReview,

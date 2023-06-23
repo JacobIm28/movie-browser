@@ -1,10 +1,10 @@
-import movieUtils from './utils/movieUtils';
-import db from './db/db.config';
-import { IMovie } from './types';
+import movieUtils from "./utils/movieUtils";
+import db from "./db/db.config";
+import { IMovie } from "./types";
 
 export const updateDb = async () => {
   try {
-    console.log('Updating database...');
+    console.log("Updating database...");
     const movies = await movieUtils.getMovies();
 
     if (movies) {
