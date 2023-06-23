@@ -113,7 +113,7 @@ export async function searchMovies(filters: FiltersModel): Promise<any> {
 
 const toQueryString = (
   filter: string,
-  value: number | string | boolean | number[] | string[],
+  value: number | string | boolean | number[] | string[] | undefined,
 ): string => {
   if (filter == 'searchByTitleText' || filter == 'searchByOriginalTitleText') {
     return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
