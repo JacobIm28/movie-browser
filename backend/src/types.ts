@@ -40,3 +40,15 @@ export interface IFavourite {
   uid: number;
   id: number;
 }
+
+export interface IReview {
+  id: number;
+  uid: number;
+  rating: number;
+  description: string;
+}
+
+export interface IFavourite {
+  uid: number;
+  id: number;
+}

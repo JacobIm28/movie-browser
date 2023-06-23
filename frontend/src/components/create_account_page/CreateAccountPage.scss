@@ -1,84 +1,185 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
 @use "../../styles/mixins/responsive.scss" as responsive;
-@use "../../styles/constants/colors.scss" as colors;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.create-account-page__div {
-	@include page-horizontal-width.set;
-
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	height: 85vh;
-
-	.create-account-container__div {
+.light-mode {
+	.create-account-page__div {
+		@include page-horizontal-width.set;
+	
 		display: flex;
 		flex-direction: column;
-		justify-content: space-evenly;
+		justify-content: center;
 		align-items: center;
-		border: 2px solid colors.$border-color;
-		height: 60%;
-		width: 95%;
-
-		@include responsive.width-is(small) {
-			width: 90%;
-		}
-
-		@include responsive.width-is(medium) {
-			width: 75%;
-		}
-
-		@include responsive.width-is(large) {
-			width: 50%;
-		}
-
-		.main-title__p {
-			font-size: xx-large;
-		}
-
-		.main-subtext__p {
-			font-size: small;
-			color: colors.$secondary-text-on-light-color;
-		}
-
-		.main-text__input {
-			font-size: large;
-			border: 1px solid colors.$border-color;
-			padding: 5px;
-			border-radius: 5px;
-			width: 90%;
-
-			&:focus {
-				border: 2px solid colors.$border-color;
-			}
-		}
-
-		.main__button {
-			font-size: large;
-			padding: 2%;
-		}
-
-		.container-item__div {
+		height: 85vh;
+	
+		.create-account-container__div {
 			display: flex;
 			flex-direction: column;
+			justify-content: space-evenly;
 			align-items: center;
+			border: 2px solid light-mode-colors.$border-color;
+			height: 60%;
 			width: 95%;
-
+			border-radius: 5px;
+	
 			@include responsive.width-is(small) {
 				width: 90%;
 			}
-
+	
 			@include responsive.width-is(medium) {
 				width: 75%;
 			}
-
+	
 			@include responsive.width-is(large) {
 				width: 50%;
 			}
+	
+			.main-title__p {
+				color: light-mode-colors.$primary-text-on-light-color;
+				font-size: xx-large;
+			}
+	
+			.main-subtext__p {
+				font-size: small;
+				color: light-mode-colors.$secondary-text-on-light-color;
+			}
+	
+			.main-text__input {
+				color: light-mode-colors.$primary-text-on-light-color;
+				background-color: light-mode-colors.$secondary-background-color;
+				font-size: large;
+				border: 1px solid light-mode-colors.$border-color;
+				padding: 5px;
+				border-radius: 5px;
+				width: 90%;
+	
+				&:focus {
+					border: 2px solid light-mode-colors.$border-color;
+				}
+			}
+	
+			.main__button {
+				color: light-mode-colors.$primary-text-on-light-color;
+				background-color: light-mode-colors.$secondary-background-color;
+				font-size: large;
+				padding: 2%;
+				border-radius: 100px;
+			}
+	
+			.container-item__div {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 95%;
+	
+				@include responsive.width-is(small) {
+					width: 90%;
+				}
+	
+				@include responsive.width-is(medium) {
+					width: 75%;
+				}
+	
+				@include responsive.width-is(large) {
+					width: 50%;
+				}
+	
+				.description-text__p {
+					color: light-mode-colors.$secondary-text-on-light-color;
+					align-self: start;
+				}
+			}
+		}
+	}
+}
 
-			.description-text__p {
-				color: colors.$secondary-text-on-light-color;
-				align-self: start;
+.dark-mode {
+	.create-account-page__div {
+		@include page-horizontal-width.set;
+	
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		height: 85vh;
+	
+		.create-account-container__div {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-evenly;
+			align-items: center;
+			border: 2px solid dark-mode-colors.$border-color;
+			height: 60%;
+			width: 95%;
+			border-radius: 5px;
+	
+			@include responsive.width-is(small) {
+				width: 90%;
+			}
+	
+			@include responsive.width-is(medium) {
+				width: 75%;
+			}
+	
+			@include responsive.width-is(large) {
+				width: 50%;
+			}
+	
+			.main-title__p {
+				color: dark-mode-colors.$primary-text-on-light-color;
+				font-size: xx-large;
+			}
+	
+			.main-subtext__p {
+				font-size: small;
+				color: dark-mode-colors.$secondary-text-on-light-color;
+			}
+	
+			.main-text__input {
+				color: dark-mode-colors.$primary-text-on-light-color;
+				background-color: dark-mode-colors.$secondary-background-color;
+				font-size: large;
+				border: 1px solid dark-mode-colors.$border-color;
+				padding: 5px;
+				border-radius: 5px;
+				width: 90%;
+	
+				&:focus {
+					border: 2px solid dark-mode-colors.$border-color;
+				}
+			}
+	
+			.main__button {
+				color: dark-mode-colors.$primary-text-on-light-color;
+				background-color: dark-mode-colors.$secondary-background-color;
+				font-size: large;
+				padding: 2%;
+				border-radius: 100px;
+			}
+	
+			.container-item__div {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 95%;
+	
+				@include responsive.width-is(small) {
+					width: 90%;
+				}
+	
+				@include responsive.width-is(medium) {
+					width: 75%;
+				}
+	
+				@include responsive.width-is(large) {
+					width: 50%;
+				}
+	
+				.description-text__p {
+					color: dark-mode-colors.$secondary-text-on-light-color;
+					align-self: start;
+				}
 			}
 		}
 	}

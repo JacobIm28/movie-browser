@@ -1,13 +1,29 @@
 @use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
-@use "../../styles/constants/colors.scss" as colors;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
 
-.footer__div {
-	@include page-horizontal-width.set;
+.light-mode {
+	.footer__div {
+		@include page-horizontal-width.set;
+	
+		margin: 1%;
+	
+		.main-text__p {
+			font-size: small;
+			color: light-mode-colors.$primary-text-on-light-color;
+		}
+	}
+}
 
-	margin: 1%;
-
-	.main-text__p {
-		font-size: small;
-		color: colors.$primary-text-on-light-color;
+.dark-mode {
+	.footer__div {
+		@include page-horizontal-width.set;
+	
+		margin: 1%;
+	
+		.main-text__p {
+			font-size: small;
+			color: dark-mode-colors.$primary-text-on-light-color;
+		}
 	}
 }

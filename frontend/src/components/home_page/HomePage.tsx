@@ -23,6 +23,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		originalLanguages: [],
 		adultContent: false,
 		minimumRating: 0,
+    minimumVoteCount: 0,
 		minimumPopularity: 0,
 		genres: [],
 	});
@@ -140,7 +141,9 @@ const HomePage: FunctionComponent = (): ReactElement => {
 							<MovieItem
 								movieElement={movieElement}
 								setMovieElement={setMovieElement}
-								key={movieElement.id}></MovieItem>
+								inputtedKey={movieElement.id}
+								key={movieElement.id}
+							/>
 						);
 					}
 				)}

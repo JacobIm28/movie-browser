@@ -1,42 +1,51 @@
-import db from "../db/db.config";
-import { IReview } from "../types";
+import db from '../db/db.config';
 
-export async function getReviews(id: number) {
+import * as types from '../types';
+
+//Adds review to database
+export async function addReview(uid: number, id: number, rating: number, description: string): Promise<any> {
   try {
-    const query = `SELECT * FROM reviews WHERE id = $1`;
-    const results = await db.query(query, [id]);
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
+    const query = `INSERT INTO Reviews VALUES(${uid}, ${id}, ${rating}, '${description}')`;
+    await db.query(query);
+    return {id: id, uid: uid, rating: rating, description: description} as types.IReview;
+  } catch (err) {
+    return err;
   }
 }
 
-export async function addReview(review: IReview) {
+export async function updateReview(uid: number, id: number, rating: number, description: string): Promise<any> {
   try {
-    const query = `INSERT INTO reviews (uid, id, rating, description) VALUES ($1, $2, $3, $4)`;
-    const results = await db.query(query, Object(review).values());
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
+    const query = `UPDATE Reviews SET rating = ${rating}, description = '${description}' WHERE uid = ${uid} AND id = ${id}`;
+    await db.query(query);
+    return {id: id, uid: uid, rating: rating, description: description} as types.IReview;
+  } catch (err) {
+    return err;
   }
 }
 
-export async function deleteReview(uid: number, id: number) {
-  try {
-    const query = `DELETE FROM review WHERE uid = $1 AND id = $2`;
-    const values = [uid, id];
-    const results = await db.query(query, values);
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
-  }
+export async function deleteReview(uid: number, id: number): Promise<any> {
+    try {
+        const query = `DELETE FROM Reviews WHERE uid = ${uid} AND id = ${id}`;
+        await db.query(query);
+        return {id: id, uid: uid} as types.IReview;
+    } catch (err) {
+        return err;
+    }
+}
+
+export async function getUserReviews(uid: number): Promise<any> {
+    try {
+        const query = `SELECT * FROM Reviews WHERE uid = ${uid}`;
+        const result = await db.query(query);
+        return result.rows;
+    } catch (err) {
+        return err;
+    }
 }
 
 export default {
-  getReviews, 
-  addReview, 
-  deleteReview
+    addReview,
+    updateReview,
+    deleteReview,
+    getUserReviews
 };

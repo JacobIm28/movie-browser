@@ -1,41 +1,38 @@
 import db from "../db/db.config";
-import { IFavourite } from "src/types";
 
-export async function getFavourites(uid: number) {
+//Adds review to database
+export async function addFavourite(uid: number, id: number): Promise<any> {
   try {
-    const query = `SELECT * FROM favourites WHERE uid = $1`;
-    const results = await db.query(query, [uid]);
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
+    const query = `INSERT INTO Favourites VALUES(${uid}, ${id})`;
+    await db.query(query);
+    return { id: id, uid: uid } as IFavourite;
+  } catch (err) {
+    return err;
   }
 }
 
-export async function addFavourite(favourite: IFavourite) {
+export async function deleteFavourite(uid: number, id: number): Promise<any> {
   try {
-    const query = `INSERT INTO favourites (uid, id) VALUES ($1, $2)`;
-    const results = await db.query(query, Object(favourite).values());
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
+    const query = `DELETE FROM Favourites WHERE uid = ${uid} AND id = ${id}`;
+    await db.query(query);
+    return { id: id, uid: uid } as IFavourite;
+  } catch (err) {
+    return err;
   }
 }
 
-export async function deleteFavourite(favourite: IFavourite) {
+export async function getUserFavourites(uid: number): Promise<any> {
   try {
-    const query = `DELETE FROM favourites WHERE uid = $1 AND id = $2`;
-    const results = await db.query(query, Object(favourite).values());
-    return results.rows;
-  } catch (e) {
-    console.log(e);
-    return e;
+    const query = `SELECT * FROM Favourites WHERE uid = ${uid}`;
+    const result = await db.query(query);
+    return result.rows;
+  } catch (err) {
+    return err;
   }
 }
 
 export default {
-  getFavourites,
   addFavourite,
-  deleteFavourite
-}
+  deleteFavourite,
+  getUserFavourites
+};

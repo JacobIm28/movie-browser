@@ -1,5 +1,4 @@
 import axios from 'axios';
-const authCode = process.env.MOVIE_DB_AUTH_CODE;
 import db from '../db/db.config';
 import { FiltersModel } from 'cs-348-project-shared';
 import { columnNames } from '../db/models/filter.model';
@@ -114,7 +113,7 @@ export async function searchMovies(filters: FiltersModel): Promise<any> {
 
 const toQueryString = (
   filter: string,
-  value: number | string | boolean | number[] | string[],
+  value: number | string | boolean | number[] | string[] | undefined,
 ): string => {
   if (filter == 'searchByTitleText' || filter == 'searchByOriginalTitleText') {
     return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
