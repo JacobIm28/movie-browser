@@ -1,5 +1,6 @@
 @use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
 @use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../../styles/mixins/typography.scss" as typography;
 
 .light-mode {
 	.filters-section__div {
@@ -21,8 +22,7 @@
 		}
 
 		.descriptor__p {
-			font-size: medium;
-			color: light-mode-colors.$secondary-text-on-light-color;
+			@include typography.descriptor(light);
 		}
 
 		.textbox__input {
@@ -147,8 +147,7 @@
 		}
 
 		.descriptor__p {
-			font-size: medium;
-			color: dark-mode-colors.$secondary-text-on-light-color;
+			@include typography.descriptor(dark);
 		}
 
 		.textbox__input {

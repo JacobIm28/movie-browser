@@ -1,0 +1,65 @@
+@use "../../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../../../styles/mixins/typography.scss" as typography;
+@use "../../../../styles/mixins/textbox.scss" as textbox;
+
+@mixin filter-number-parameter__div-common {
+	display: flex;
+	flex-direction: column;
+	width: 98%;
+	padding: 1% 0 0;
+}
+
+.light-mode {
+	.filter-number-parameter__div {
+		@include filter-number-parameter__div-common;
+
+		.descriptor__p {
+			@include typography.descriptor(light);
+		}
+
+		.textbox-number__input {
+			font-size: medium;
+
+			@include textbox.rounded-number-textbox(light);
+		}
+
+		.enable-disable-param__button {
+			background-color: transparent;
+			border: none;
+			border-radius: 10px;
+			color: light-mode-colors.$primary-text-on-light-color;
+
+			&:hover {
+				background-color: light-mode-colors.$secondary-background-color;
+			}
+		}
+	}
+}
+
+.dark-mode {
+	.filter-number-parameter__div {
+		@include filter-number-parameter__div-common;
+
+		.descriptor__p {
+			@include typography.descriptor(dark);
+		}
+
+		.textbox-number__input {
+			font-size: medium;
+
+			@include textbox.rounded-number-textbox(dark);
+		}
+
+		.enable-disable-param__button {
+			background-color: transparent;
+			border: none;
+			border-radius: 10px;
+			color: dark-mode-colors.$primary-text-on-light-color;
+
+			&:hover {
+				background-color: dark-mode-colors.$secondary-background-color;
+			}
+		}
+	}
+}

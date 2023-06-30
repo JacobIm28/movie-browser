@@ -1,5 +1,7 @@
 @use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
 @use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../../styles/mixins/typography.scss" as typography;
+@use "../../../styles/mixins/textbox.scss" as textbox;
 
 .light-mode {
 	.movie-item__div {
@@ -20,8 +22,8 @@
 
 		.descriptor__p {
 			align-self: flex-start;
-			font-size: medium;
-			color: light-mode-colors.$secondary-text-on-light-color;
+
+			@include typography.descriptor(light);
 		}
 
 		.movie-title__p {
@@ -72,8 +74,8 @@
 		}
 
 		.movie-rating__input {
-			color: light-mode-colors.$primary-text-on-light-color;
-			background-color: light-mode-colors.$secondary-background-color;
+			@include textbox.rounded-number-textbox(light);
+
 			font-size: medium;
 		}
 
@@ -111,8 +113,8 @@
 
 		.descriptor__p {
 			align-self: flex-start;
-			font-size: medium;
-			color: dark-mode-colors.$secondary-text-on-light-color;
+
+			@include typography.descriptor(dark);
 		}
 
 		.movie-title__p {
@@ -163,8 +165,8 @@
 		}
 
 		.movie-rating__input {
-			color: dark-mode-colors.$primary-text-on-light-color;
-			background-color: dark-mode-colors.$secondary-background-color;
+			@include textbox.rounded-number-textbox(dark);
+
 			font-size: medium;
 		}
 
