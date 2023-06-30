@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useState } from "react";
+import React, { ChangeEvent, RefObject, createRef, useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
 import { genreToStringMap } from "../../../functions/genre_to_string_map";
 import { MultiSelect } from "react-multi-select-component";
@@ -28,6 +28,13 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
+	const minimumRatingNumberInputRef: RefObject<HTMLInputElement> =
+		createRef();
+	const minimumVoteCountNumberInputRef: RefObject<HTMLInputElement> =
+		createRef();
+	const minimumPopularityNumberInputRef: RefObject<HTMLInputElement> =
+		createRef();
+
 	return (
 		<div className="filters-section__div">
 			<p className="title__p">Filters:</p>
@@ -35,7 +42,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 				<p className="descriptor__p">Sort By:</p>
 				<div className="row-container__div">
 					{[SortType.Title, SortType.Popularity, SortType.Rating].map(
-						(sortTypeItem: SortType) => {
+						(sortTypeItem: SortType): ReactElement => {
 							return (
 								<button
 									key={sortTypeItem}
@@ -196,6 +203,8 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					className="textbox__input"
 					type="number"
 					value={props.filters.minimumRating}
+					disabled={props.filters.minimumRating === undefined}
+					ref={minimumRatingNumberInputRef}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 						props.setFilters({
 							...props.filters,
@@ -203,6 +212,54 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						})
 					}
 				/>
+				<button
+					className="enable-disable-param__button"
+					onClick={(): void => {
+						props.setFilters({
+							...props.filters,
+							minimumRating:
+								props.filters.minimumRating === undefined
+									? minimumRatingNumberInputRef.current
+											?.valueAsNumber
+									: undefined,
+						});
+					}}>
+					{props.filters.minimumRating === undefined
+						? "Filter with this parameter."
+						: "Do not filter with this parameter."}
+				</button>
+			</div>
+			<div className="outer-container__div">
+				<p className="descriptor__p">Minimum Vote Count:</p>
+				<input
+					className="textbox__input"
+					type="number"
+					value={props.filters.minimumVoteCount}
+					disabled={props.filters.minimumVoteCount === undefined}
+					ref={minimumVoteCountNumberInputRef}
+					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+						props.setFilters({
+							...props.filters,
+							minimumVoteCount: e.target.valueAsNumber,
+						})
+					}
+				/>
+				<button
+					className="enable-disable-param__button"
+					onClick={(): void => {
+						props.setFilters({
+							...props.filters,
+							minimumVoteCount:
+								props.filters.minimumVoteCount === undefined
+									? minimumVoteCountNumberInputRef.current
+											?.valueAsNumber
+									: undefined,
+						});
+					}}>
+					{props.filters.minimumVoteCount === undefined
+						? "Filter with this parameter."
+						: "Do not filter with this parameter."}
+				</button>
 			</div>
 			<div className="outer-container__div">
 				<p className="descriptor__p">Minimum Popularity:</p>
@@ -210,6 +267,8 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					className="textbox__input"
 					type="number"
 					value={props.filters.minimumPopularity}
+					disabled={props.filters.minimumPopularity === undefined}
+					ref={minimumPopularityNumberInputRef}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 						props.setFilters({
 							...props.filters,
@@ -217,6 +276,22 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						})
 					}
 				/>
+				<button
+					className="enable-disable-param__button"
+					onClick={(): void => {
+						props.setFilters({
+							...props.filters,
+							minimumPopularity:
+								props.filters.minimumPopularity === undefined
+									? minimumPopularityNumberInputRef.current
+											?.valueAsNumber
+									: undefined,
+						});
+					}}>
+					{props.filters.minimumPopularity === undefined
+						? "Filter with this parameter."
+						: "Do not filter with this parameter."}
+				</button>
 			</div>
 			<div className="outer-container__div">
 				<p className="descriptor__p">Genres</p>

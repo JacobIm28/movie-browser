@@ -32,6 +32,17 @@
 			background-color: light-mode-colors.$secondary-background-color;
 		}
 
+		.enable-disable-param__button {
+			background-color: transparent;
+			border: none;
+			border-radius: 10px;
+			color: light-mode-colors.$primary-text-on-light-color;
+
+			&:hover {
+				background-color: light-mode-colors.$secondary-background-color;
+			}
+		}
+
 		.outer-container__div {
 			display: flex;
 			flex-direction: column;
@@ -145,6 +156,17 @@
 			padding: 5px;
 			color: dark-mode-colors.$primary-text-on-light-color;
 			background-color: dark-mode-colors.$secondary-background-color;
+		}
+
+		.enable-disable-param__button {
+			background-color: transparent;
+			border: none;
+			border-radius: 10px;
+			color: dark-mode-colors.$primary-text-on-light-color;
+
+			&:hover {
+				background-color: dark-mode-colors.$secondary-background-color;
+			}
 		}
 
 		.outer-container__div {

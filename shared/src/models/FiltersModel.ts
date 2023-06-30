@@ -8,8 +8,8 @@ export interface FiltersModel {
   searchByOverview?: string;
   adultContent: boolean;
   originalLanguages: string[];
-  minimumRating: number;
-  minimumPopularity: number;
-  minimumVoteCount: number;
+  minimumRating?: number;
+  minimumPopularity?: number;
+  minimumVoteCount?: number;
   genres: number[];
 }

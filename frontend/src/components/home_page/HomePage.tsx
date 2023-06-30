@@ -22,9 +22,9 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		searchText: "",
 		originalLanguages: [],
 		adultContent: false,
-		minimumRating: 0,
-		minimumVoteCount: 0,
-		minimumPopularity: 0,
+		minimumRating: undefined,
+		minimumVoteCount: undefined,
+		minimumPopularity: undefined,
 		genres: [],
 	});
 	const [showFiltersSection, setShowFiltersSection] =
