@@ -1,4 +1,5 @@
 import React, {
+	ChangeEvent,
 	FunctionComponent,
 	ReactElement,
 	useEffect,
@@ -14,6 +15,10 @@ import { PaginationBar } from "./pagination_bar/PaginationBar";
 import { FiltersSection } from "./filters_section/FiltersSection";
 import { MovieItem } from "./movie_item/MovieItem";
 import "./HomePage.scss";
+import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
+import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
+import { RootState } from "../../store";
+import { useAppSelector } from "../../store/hooks";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [movieList, setMovieList] = useState<GetMovieResponse>([]);
@@ -29,6 +34,15 @@ const HomePage: FunctionComponent = (): ReactElement => {
 	});
 	const [showFiltersSection, setShowFiltersSection] =
 		useState<boolean>(false);
+
+	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
+		useState<boolean>(false);
+
+	const settingsState: SettingsSliceState = useAppSelector(
+		(storeState: RootState) => {
+			return storeState.settings;
+		}
+	);
 
 	useEffect((): void => {
 		/**
@@ -100,17 +114,46 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	return (
 		<div className="home-page__div">
-			<button
-				className="show-filters__button"
-				onClick={(): void => {
-					setShowFiltersSection(!showFiltersSection);
-				}}>
-				{showFiltersSection ? "Hide" : "Show"} Filters
-			</button>
+			<div className="search-row__div">
+				<input
+					className="search-textbox__input"
+					type="text"
+					value={
+						useAdvancedTextSearch
+							? `Title: ${filters.searchByTitleText} Original Title: ${filters.searchByOriginalTitleText} Overview: ${filters.searchByOverview}`
+							: filters.searchText
+					}
+					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+						setFilters({
+							...filters,
+							searchText: e.target.value,
+						})
+					}
+					placeholder="Search Text"
+					disabled={useAdvancedTextSearch}
+				/>
+				<button
+					className="show-filters__button"
+					onClick={(): void => {
+						setShowFiltersSection(!showFiltersSection);
+					}}>
+					{settingsState.darkmode ? (
+						<img
+							className="button-icon__img"
+							src={DarkModeTuneFill400}></img>
+					) : (
+						<img
+							className="button-icon__img"
+							src={LightModeTuneFill400}></img>
+					)}
+				</button>
+			</div>
 			{showFiltersSection && (
 				<FiltersSection
 					filters={filters}
 					setFilters={setFilters}
+					useAdvancedTextSearch={useAdvancedTextSearch}
+					setUseAdvancedTextSearch={setUseAdvancedTextSearch}
 				/>
 			)}
 			<div className="movie-items-container__div">

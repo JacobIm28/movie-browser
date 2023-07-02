@@ -70,6 +70,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 							searchText: e.target.value,
 						})
 					}
+					placeholder="Search Text"
 					disabled={useAdvancedTextSearch}
 				/>
 			</div>
@@ -80,6 +81,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					if (!useAdvancedTextSearch) {
 						props.setFilters({
 							...props.filters,
+							searchText: "",
 							searchByTitleText: undefined,
 							searchByOriginalTitleText: undefined,
 							searchByOverview: undefined,
@@ -88,6 +90,9 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						props.setFilters({
 							...props.filters,
 							searchText: undefined,
+							searchByTitleText: "",
+							searchByOriginalTitleText: "",
+							searchByOverview: "",
 						});
 					}
 					setUseAdvancedTextSearch(!useAdvancedTextSearch);

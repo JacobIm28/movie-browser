@@ -2,6 +2,7 @@
 @use "../../styles/mixins/responsive.scss" as responsive;
 @use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
 @use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/textbox.scss" as textbox;
 
 .light-mode {
 	.home-page__div {
@@ -13,14 +14,32 @@
 
 		min-height: 85vh;
 
-		.show-filters__button {
-			color: light-mode-colors.$primary-text-on-light-color;
-			background-color: light-mode-colors.$secondary-background-color;
-			border-radius: 20px;
-			font-size: medium;
-			min-width: 10%;
-			padding: 5px;
-			margin-top: 2%;
+		.search-row__div {
+			display: flex;
+			flex-direction: row;
+			margin-top: 3%;
+			align-items: center;
+			width: 80%;
+
+			.search-textbox__input {
+				font-size: medium;
+				flex-grow: 1;
+
+				@include textbox.rounded-textbox(light);
+			}
+
+			.show-filters__button {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: light-mode-colors.$primary-text-on-light-color;
+				background-color: light-mode-colors.$secondary-background-color;
+				border-color: light-mode-colors.$border-color;
+				font-size: medium;
+				border-radius: 20px;
+				padding: 5px;
+				border-style: solid;
+			}
 		}
 
 		.movie-items-container__div {
@@ -60,14 +79,32 @@
 
 		min-height: 85vh;
 
-		.show-filters__button {
-			color: dark-mode-colors.$primary-text-on-light-color;
-			background-color: dark-mode-colors.$secondary-background-color;
-			border-radius: 20px;
-			font-size: medium;
-			min-width: 10%;
-			padding: 5px;
-			margin-top: 2%;
+		.search-row__div {
+			display: flex;
+			flex-direction: row;
+			margin-top: 3%;
+			align-items: center;
+			width: 80%;
+
+			.search-textbox__input {
+				font-size: medium;
+				flex-grow: 1;
+
+				@include textbox.rounded-textbox(dark);
+			}
+
+			.show-filters__button {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: dark-mode-colors.$primary-text-on-light-color;
+				background-color: dark-mode-colors.$secondary-background-color;
+				border-color: dark-mode-colors.$border-color;
+				font-size: medium;
+				border-radius: 20px;
+				padding: 5px;
+				border-style: solid;
+			}
 		}
 
 		.movie-items-container__div {

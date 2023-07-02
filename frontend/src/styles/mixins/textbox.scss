@@ -1,15 +1,54 @@
 @use "../constants/light-mode-colors.scss" as light-mode-colors;
 @use "../constants/dark-mode-colors.scss" as dark-mode-colors;
 
-@mixin rounded-number-textbox-common {
+@mixin rounded-textbox-common {
 	padding: 5px;
 	border-style: solid;
 	border-radius: 100px;
+}
+
+@mixin rounded-number-textbox-common {
+	@include rounded-textbox-common;
+
 	appearance: textfield;
 
 	&::-webkit-outer-spin-button,
 	&::-webkit-inner-spin-button {
 		appearance: none;
+	}
+}
+
+@mixin rounded-textbox($light-dark-mode) {
+	@if ($light-dark-mode == "light") {
+		@include rounded-textbox-common;
+
+		background-color: light-mode-colors.$secondary-background-color;
+		color: light-mode-colors.$primary-text-on-light-color;
+
+		&:disabled {
+			background-color: light-mode-colors.$primary-background-color;
+			color: light-mode-colors.$secondary-text-on-light-color;
+		}
+
+		border-color: light-mode-colors.$border-color;
+	}
+
+ @else if ($light-dark-mode == "dark") {
+		@include rounded-textbox-common;
+
+		background-color: dark-mode-colors.$secondary-background-color;
+		color: dark-mode-colors.$primary-text-on-light-color;
+
+		&:disabled {
+			background-color: dark-mode-colors.$primary-background-color;
+			color: dark-mode-colors.$secondary-text-on-light-color;
+		}
+
+		border-color: dark-mode-colors.$border-color;
+	}
+
+ @else {
+		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }
 
