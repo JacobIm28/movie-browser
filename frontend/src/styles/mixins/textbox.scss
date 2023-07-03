@@ -24,13 +24,12 @@
 
 		background-color: light-mode-colors.$secondary-background-color;
 		color: light-mode-colors.$primary-text-on-light-color;
+		border-color: light-mode-colors.$border-color;
 
 		&:disabled {
 			background-color: light-mode-colors.$primary-background-color;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-
-		border-color: light-mode-colors.$border-color;
 	}
 
  @else if ($light-dark-mode == "dark") {
@@ -38,13 +37,12 @@
 
 		background-color: dark-mode-colors.$secondary-background-color;
 		color: dark-mode-colors.$primary-text-on-light-color;
+		border-color: dark-mode-colors.$border-color;
 
 		&:disabled {
 			background-color: dark-mode-colors.$primary-background-color;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-
-		border-color: dark-mode-colors.$border-color;
 	}
 
  @else {
@@ -58,13 +56,12 @@
 
 		background-color: light-mode-colors.$secondary-background-color;
 		color: light-mode-colors.$primary-text-on-light-color;
+		border-color: light-mode-colors.$border-color;
 
 		&:disabled {
 			background-color: light-mode-colors.$primary-background-color;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-
-		border-color: light-mode-colors.$border-color;
 	}
 
  @else if ($light-dark-mode == "dark") {
@@ -72,13 +69,12 @@
 
 		background-color: dark-mode-colors.$secondary-background-color;
 		color: dark-mode-colors.$primary-text-on-light-color;
+		border-color: dark-mode-colors.$border-color;
 
 		&:disabled {
 			background-color: dark-mode-colors.$primary-background-color;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-
-		border-color: dark-mode-colors.$border-color;
 	}
 
  @else {

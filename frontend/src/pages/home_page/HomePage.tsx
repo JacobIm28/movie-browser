@@ -10,17 +10,19 @@ import {
 	GetMovieResponse,
 	SortType,
 } from "cs-348-project-shared";
-import { GetMovieResponseItem } from "cs-348-project-shared";
-import { PaginationBar } from "./pagination_bar/PaginationBar";
-import { FiltersSection } from "./filters_section/FiltersSection";
-import { MovieItem } from "./movie_item/MovieItem";
-import "./HomePage.scss";
+import { MovieModel } from "cs-348-project-shared";
+import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
+import { FiltersSection } from "../../components/filters_section/FiltersSection";
+import { MovieItem } from "../../components/movie_item/MovieItem";
 import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
 import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
+import "./HomePage.scss";
 
 const HomePage: FunctionComponent = (): ReactElement => {
+	const [currentPage, setCurrentPage] = useState<number>(0);
+
 	const [movieList, setMovieList] = useState<GetMovieResponse>([]);
 	const [filters, setFilters] = useState<FiltersModel>({
 		sortBy: SortType.Title,
@@ -63,6 +65,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				originalLanguage: "en",
 				averageRating: 5,
 				personalRating: 5,
+				favourite: false,
 			},
 			{
 				id: 603693,
@@ -78,6 +81,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				originalLanguage: "en",
 				averageRating: 5,
 				personalRating: 5,
+				favourite: true,
 			},
 			{
 				id: 603694,
@@ -93,6 +97,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				originalLanguage: "en",
 				averageRating: 5,
 				personalRating: 5,
+				favourite: false,
 			},
 			{
 				id: 603695,
@@ -108,9 +113,10 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				originalLanguage: "en",
 				averageRating: 5,
 				personalRating: 5,
+				favourite: false,
 			},
 		]);
-	}, []);
+	}, [currentPage]);
 
 	return (
 		<div className="home-page__div">
@@ -156,42 +162,47 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					setUseAdvancedTextSearch={setUseAdvancedTextSearch}
 				/>
 			)}
+			<button
+				className="search-with-filters__button"
+				onClick={(): void =>
+					console.log("Should send API request with filters")
+				}>
+				Apply Filters
+			</button>
 			<div className="movie-items-container__div">
-				{movieList.map(
-					(movieElement: GetMovieResponseItem): ReactElement => {
-						const setMovieElement = (
-							newMovieElement: GetMovieResponseItem
-						): void => {
-							setMovieList(
-								movieList.map(
-									(
-										movieListMapItem: GetMovieResponseItem
-									): GetMovieResponseItem => {
-										if (
-											movieListMapItem.id ===
-											movieElement.id
-										) {
-											return newMovieElement;
-										} else {
-											return movieListMapItem;
-										}
+				{movieList.map((movieElement: MovieModel): ReactElement => {
+					const setMovieElement = (
+						newMovieElement: MovieModel
+					): void => {
+						setMovieList(
+							movieList.map(
+								(movieListMapItem: MovieModel): MovieModel => {
+									if (
+										movieListMapItem.id === movieElement.id
+									) {
+										return newMovieElement;
+									} else {
+										return movieListMapItem;
 									}
-								)
-							);
-						};
-
-						return (
-							<MovieItem
-								movieElement={movieElement}
-								setMovieElement={setMovieElement}
-								inputtedKey={movieElement.id}
-								key={movieElement.id}
-							/>
+								}
+							)
 						);
-					}
-				)}
+					};
+
+					return (
+						<MovieItem
+							movieElement={movieElement}
+							setMovieElement={setMovieElement}
+							inputtedKey={movieElement.id}
+							key={movieElement.id}
+						/>
+					);
+				})}
 			</div>
-			<PaginationBar numOfPages={10}></PaginationBar>
+			<PaginationBar
+				numOfPages={10}
+				onIndexChange={setCurrentPage}
+			/>
 		</div>
 	);
 };

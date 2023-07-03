@@ -1,14 +1,20 @@
 import React, { FunctionComponent, ReactElement } from "react";
 import { NavigateFunction, useNavigate } from "react-router-dom";
-import "./TopBar.scss";
 import { DarkModeFill400, LightModeFill400 } from "../../assets/logos";
 import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { RootState } from "../../store";
 import { settingsSliceActions } from "../../store/settings_slice/settingsSlice";
+import "./TopBar.scss";
+import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 
 const TopBar: FunctionComponent = (): ReactElement => {
 	const navigate: NavigateFunction = useNavigate();
+	const userState: UserSliceState = useAppSelector(
+		(storeState: RootState): UserSliceState => {
+			return storeState.user;
+		}
+	);
 	const settingsState: SettingsSliceState = useAppSelector(
 		(storeState: RootState) => {
 			return storeState.settings;
@@ -25,6 +31,16 @@ const TopBar: FunctionComponent = (): ReactElement => {
 						navigate("/");
 					}}>
 					My Movies
+				</button>
+				<button
+					className="item-text__button"
+					onClick={(): void => navigate("/")}>
+					Home
+				</button>
+				<button
+					className="item-text__button"
+					onClick={(): void => navigate("/recommended")}>
+					Recommended
 				</button>
 			</div>
 			<div className="left-right-container__div">
@@ -47,7 +63,9 @@ const TopBar: FunctionComponent = (): ReactElement => {
 				</button>
 				<div className="dropdown__div">
 					<button className="dropdown-text__button">
-						My Account
+						{userState.username === undefined
+							? "My Account"
+							: userState.username}
 					</button>
 					<div className="dropdown-content__div">
 						<div className="dropdown-item-container__div">

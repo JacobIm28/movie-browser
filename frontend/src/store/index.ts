@@ -1,11 +1,13 @@
 import { settingsSliceReducer } from "./settings_slice/settingsSlice";
 import { configureStore } from "@reduxjs/toolkit";
 import { helloSliceReducer } from "./hello_slice/helloSlice";
+import { userSliceReducer } from "./user_slice/userSlice";
 
 const store = configureStore({
 	reducer: {
 		hello: helloSliceReducer,
 		settings: settingsSliceReducer,
+		user: userSliceReducer,
 	},
 });
 

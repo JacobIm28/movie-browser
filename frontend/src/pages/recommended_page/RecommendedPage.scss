@@ -1,0 +1,87 @@
+@use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+@use "../../styles/mixins/responsive.scss" as responsive;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/textbox.scss" as textbox;
+@use "../../styles/mixins/button.scss" as button;
+
+@mixin recommended-page__div-common {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	@include page-horizontal-width.set;
+
+	min-height: 85vh;
+}
+
+@mixin movie-items-container__div-common {
+	display: grid;
+	margin: 3% 0%;
+
+	@include responsive.width-is(small) {
+		grid-template-columns: 1fr;
+	}
+
+	@include responsive.width-is(medium) {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	@include responsive.width-is(large) {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+
+	gap: 10px;
+	width: 100%;
+}
+
+@mixin title__p-common {
+	padding-top: 2%;
+	font-size: xx-large;
+	font-weight: bold;
+}
+
+@mixin pagination-bar__div-common {
+	width: 100%;
+	margin: 0% 0% 5%;
+}
+
+.light-mode {
+	.recommended-page__div {
+		@include recommended-page__div-common;
+
+		.title__p {
+			@include title__p-common;
+
+			color: light-mode-colors.$primary-text-on-light-color;
+		}
+
+		.movie-items-container__div {
+			@include movie-items-container__div-common;
+		}
+
+		.pagination-bar__div {
+			@include pagination-bar__div-common;
+		}
+	}
+}
+
+.dark-mode {
+	.recommended-page__div {
+		@include recommended-page__div-common;
+
+		.title__p {
+			@include title__p-common;
+
+			color: dark-mode-colors.$primary-text-on-light-color;
+		}
+
+		.movie-items-container__div {
+			@include movie-items-container__div-common;
+		}
+
+		.pagination-bar__div {
+			@include pagination-bar__div-common;
+		}
+	}
+}

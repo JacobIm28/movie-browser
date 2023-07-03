@@ -1,7 +1,7 @@
-@use "../../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
-@use "../../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
-@use "../../../../styles/mixins/typography.scss" as typography;
-@use "../../../../styles/mixins/textbox.scss" as textbox;
+@use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../../styles/mixins/typography.scss" as typography;
+@use "../../../styles/mixins/textbox.scss" as textbox;
 
 @mixin filter-number-parameter__div-common {
 	display: flex;

@@ -1,10 +1,13 @@
+import { PostCreateAccountRequest } from "cs-348-project-shared";
+import { PostLoginRequest } from "cs-348-project-shared";
 import express from 'express';
 import userUtils from '../utils/userUtils';
 
 const userRouter = express.Router();
 
-userRouter.post('/register', async (req, res) => {
-  const { username, email, dateOfBirth, password } = req.body;
+userRouter.post('/createaccount', async (req, res) => {
+  const requestBody: PostCreateAccountRequest = req.body as PostCreateAccountRequest;
+  const { username, email, dateOfBirth, password } = requestBody;
   const err = await userUtils.registerUser(username, email, password, dateOfBirth);
 
   if (err) {
@@ -15,7 +18,8 @@ userRouter.post('/register', async (req, res) => {
 });
 
 userRouter.post('/login', async (req, res) => {
-  const { username, password } = req.body;
+  const requestBody: PostLoginRequest = req.body as PostLoginRequest;
+  const { username, password } = requestBody;
   const [userToken, err] = await userUtils.loginUser(username, password);
 
   if (err) {

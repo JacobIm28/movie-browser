@@ -1,7 +1,7 @@
 /**
- * POST /login
+ * POST users/login
  */
-export type LoginRequest = {
+export type PostLoginRequest = {
     username: string,
     password: string,
 };

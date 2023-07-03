@@ -1,16 +1,16 @@
 import React, { ChangeEvent, useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
-import { genreToStringMap } from "../../../functions/genre_to_string_map";
+import { genreToStringMap } from "../../functions/genre_to_string_map";
 import { MultiSelect } from "react-multi-select-component";
 import { FiltersSectionProps } from "./FiltersSectionProps";
-import { GenreTuple } from "../../../types/GenreTuple";
-import { genreListToGenreTupleList } from "../../../functions/genre_to_genre_tuple";
-import { genreTupleListToGenre } from "../../../functions/genre_tuple_to_genre";
+import { GenreTuple } from "../../types/GenreTuple";
+import { genreListToGenreTupleList } from "../../functions/genre_to_genre_tuple";
+import { genreTupleListToGenre } from "../../functions/genre_tuple_to_genre";
 import { SortType } from "cs-348-project-shared";
-import { LanguageTuple } from "../../../types/LanguageTuple";
-import { languageCodeToNameMap } from "../../../functions/language_code_to_name_map";
-import { languageCodeListToLanguageTupleList } from "../../../functions/language_code_to_language_tuple";
-import { languageTupleListToLanguageCodeList } from "../../../functions/language_code_tuple_to_language";
+import { LanguageTuple } from "../../types/LanguageTuple";
+import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
+import { languageCodeListToLanguageTupleList } from "../../functions/language_code_to_language_tuple";
+import { languageTupleListToLanguageCodeList } from "../../functions/language_code_tuple_to_language";
 import { FilterNumberParameter } from "./filter_number_parameter/FilterNumberParameter";
 import "./FiltersSection.scss";
 
@@ -18,11 +18,11 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	props: FiltersSectionProps
 ): ReactElement => {
 	const languageOptions: LanguageTuple[] = [];
-	languageCodeToNameMap.forEach((value: string, key: string) => {
+	languageCodeToNameMap.forEach((value: string, key: string): void => {
 		languageOptions.push({ value: key, label: value });
 	});
 	const genreOptions: GenreTuple[] = [];
-	genreToStringMap.forEach((value: string, key: number) => {
+	genreToStringMap.forEach((value: string, key: number): void => {
 		genreOptions.push({ value: key, label: value });
 	});
 
@@ -109,6 +109,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						className="textbox__input"
 						type="text"
 						value={props.filters.searchByTitleText}
+						placeholder="Search by Title"
 						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 							props.setFilters({
 								...props.filters,
@@ -121,6 +122,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						className="textbox__input"
 						type="text"
 						value={props.filters.searchByOriginalTitleText}
+						placeholder="Search by Original Title"
 						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 							props.setFilters({
 								...props.filters,
@@ -133,6 +135,7 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 						className="textbox__input"
 						type="text"
 						value={props.filters.searchByOverview}
+						placeholder="Search by Overview"
 						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 							props.setFilters({
 								...props.filters,

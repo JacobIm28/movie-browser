@@ -1,6 +1,8 @@
-@use "../../../styles/constants/light-mode-colors.scss" as light-mode-colors;
-@use "../../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
-@use "../../../styles/mixins/typography.scss" as typography;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/typography.scss" as typography;
+@use "../../styles/mixins/textbox.scss" as textbox;
+@use "../../styles/mixins/button.scss" as button;
 
 .light-mode {
 	.filters-section__div {
@@ -27,9 +29,8 @@
 
 		.textbox__input {
 			font-size: medium;
-			padding: 5px;
-			color: light-mode-colors.$primary-text-on-light-color;
-			background-color: light-mode-colors.$secondary-background-color;
+
+			@include textbox.rounded-textbox(light);
 		}
 
 		.enable-disable-param__button {
@@ -78,10 +79,9 @@
 
 		.toggle__button {
 			margin: 1% 0;
-			border-radius: 20px;
 			width: 98%;
-			color: light-mode-colors.$primary-text-on-light-color;
-			background-color: light-mode-colors.$secondary-background-color;
+
+			@include button.rounded-primary-button(light);
 		}
 
 		.subsection-container__div {
@@ -152,9 +152,8 @@
 
 		.textbox__input {
 			font-size: medium;
-			padding: 5px;
-			color: dark-mode-colors.$primary-text-on-light-color;
-			background-color: dark-mode-colors.$secondary-background-color;
+
+			@include textbox.rounded-textbox(dark);
 		}
 
 		.enable-disable-param__button {
@@ -203,10 +202,9 @@
 
 		.toggle__button {
 			margin: 1% 0;
-			border-radius: 20px;
 			width: 98%;
-			color: dark-mode-colors.$primary-text-on-light-color;
-			background-color: dark-mode-colors.$secondary-background-color;
+
+			@include button.rounded-primary-button(dark);
 		}
 
 		.subsection-container__div {

@@ -1,9 +1,9 @@
 import React, { ChangeEvent, FunctionComponent, ReactElement } from "react";
 import { MovieItemProps } from "./MovieItemProps";
-import { genreToStringMap } from "../../../functions/genre_to_string_map";
+import { genreToStringMap } from "../../functions/genre_to_string_map";
+import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
+import { StarSolidYellow } from "../../assets/logos";
 import "./MovieItem.scss";
-import { languageCodeToNameMap } from "../../../functions/language_code_to_name_map";
-import { StarSolidYellow } from "../../../assets/logos";
 
 export const MovieItem: FunctionComponent<MovieItemProps> = (
 	props: MovieItemProps
@@ -14,7 +14,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			return true;
 		}
 
-		const candidateRatingAsNumber = parseInt(candidateRating);
+		const candidateRatingAsNumber: number = parseInt(candidateRating);
 		if (
 			/^\d+$/.test(candidateRating) &&
 			candidateRatingAsNumber >= 0 &&
@@ -75,6 +75,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					value={movieElement.personalRating}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void => {
 						if (validRating(e.target.value)) {
+							console.log("API call to update rating");
 							setMovieElement({
 								...movieElement,
 								personalRating: Number.isNaN(
@@ -94,6 +95,11 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<p className="movie-popularity__p">{movieElement.popularity}</p>
 			<p className="descriptor__p">Overview:</p>
 			<p className="movie-overview__p">{movieElement.overview}</p>
+			<button className="movie__button">
+				{movieElement.favourite
+					? "Remove from favourites"
+					: "Add to favourites"}
+			</button>
 		</div>
 	);
 };

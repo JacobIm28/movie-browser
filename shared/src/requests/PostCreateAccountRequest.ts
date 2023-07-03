@@ -1,7 +1,7 @@
 /**
- * POST /createaccount
+ * POST users/createaccount
  */
-export type CreateAccountRequest = {
+export type PostCreateAccountRequest = {
     username: string,
     email: string,
     password: string,

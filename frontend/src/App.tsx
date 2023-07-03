@@ -1,10 +1,11 @@
 import React, { FunctionComponent, ReactElement, useEffect } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { HomePage } from "./components/home_page/HomePage";
-import { LoginPage } from "./components/login_page/LoginPage";
+import { HomePage } from "./pages/home_page/HomePage";
+import { LoginPage } from "./pages/login_page/LoginPage";
+import { RecommendedPage } from "./pages/recommended_page/RecommendedPage";
 import { TopBar } from "./components/top_bar/TopBar";
 import { Footer } from "./components/footer/Footer";
-import { CreateAccountPage } from "./components/create_account_page/CreateAccountPage";
+import { CreateAccountPage } from "./pages/create_account_page/CreateAccountPage";
 import { useAppSelector } from "./store/hooks";
 import { SettingsSliceState } from "./store/settings_slice/settingsSliceTypes";
 import { RootState } from "./store";
@@ -46,6 +47,10 @@ const App: FunctionComponent = (): ReactElement => {
 						<Route
 							path="/login"
 							element={<LoginPage />}
+						/>
+						<Route
+							path="/recommended"
+							element={<RecommendedPage />}
 						/>
 					</Routes>
 				</div>

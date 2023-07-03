@@ -14,7 +14,6 @@ const PaginationBar: FunctionComponent<PaginationBarProps> = (
 
 	const paginationBarLength: number = 5;
 
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [baseIndex, setBaseIndex] = useState<number>(0);
 	const [indexOffset, setIndexOffset] = useState<number>(0);
 

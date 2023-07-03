@@ -4,13 +4,21 @@ import React, {
 	ReactElement,
 	useState,
 } from "react";
+import { AxiosError, AxiosResponse } from "axios";
+import { NavigateFunction, useNavigate } from "react-router-dom";
+import { axiosInstance } from "../../services/AxiosService";
+import { PostLoginRequest, PostLoginResponse } from "cs-348-project-shared";
 import "./LoginPage.scss";
-import axios, { AxiosError } from "axios";
+import { useAppDispatch } from "../../store/hooks";
+import { userSliceActions } from "../../store/user_slice/userSlice";
 
 const LoginPage: FunctionComponent = (): ReactElement => {
+	const navigate: NavigateFunction = useNavigate();
+
+	const dispatch = useAppDispatch();
+
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [subtext, setSubtext] = useState("");
 
 	return (
@@ -55,28 +63,34 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 						} else if (password === "") {
 							setSubtext("Please enter your email.");
 						} else {
-							try {
-								const response = await axios.post(
-									"http://localhost:3000/users/login",
-									{
-										username,
-										password
-									}
-								);
-								const token = response.data.token;
-								localStorage.setItem("token", token);
-								setSubtext("Logged in successfully!");
-							} catch (e: unknown) {
-								console.error(e);
-								let message = undefined;
-								if (e instanceof AxiosError) {
-									message = e.response?.data;
-								}
-								setSubtext(message ?? "An error occurred. Please try again.");
-							}
+							const loginRequest: PostLoginRequest = {
+								username,
+								password,
+							};
+
+							await axiosInstance
+								.post("users/login", loginRequest)
+								.then((response: AxiosResponse): void => {
+									const responseData: PostLoginResponse =
+										response.data as PostLoginResponse;
+
+									dispatch(
+										userSliceActions.setUser({
+											token: responseData.token,
+											username: username,
+										})
+									);
+									localStorage.setItem(
+										"accessToken",
+										responseData.token
+									);
+									navigate("/");
+								})
+								.catch((e: AxiosError): void => {
+									setSubtext(e.message);
+								});
 						}
-					}}
-				>
+					}}>
 					Submit
 				</button>
 			</div>

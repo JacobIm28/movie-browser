@@ -1,0 +1,41 @@
+@use "../constants/light-mode-colors.scss" as light-mode-colors;
+@use "../constants/dark-mode-colors.scss" as dark-mode-colors;
+
+@mixin rounded-primary-button-common {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 20px;
+	padding: 5px;
+	border-style: solid;
+}
+
+@mixin rounded-primary-button($light-dark-mode) {
+	@if ($light-dark-mode == "light") {
+		@include rounded-primary-button-common;
+
+		color: light-mode-colors.$primary-text-on-light-color;
+		background-color: light-mode-colors.$secondary-background-color;
+		border-color: light-mode-colors.$border-color;
+
+		&:hover {
+			background-color: light-mode-colors.$tertiary-background-color;
+		}
+	}
+
+ @else if ($light-dark-mode == "dark") {
+		@include rounded-primary-button-common;
+
+		color: dark-mode-colors.$primary-text-on-light-color;
+		background-color: dark-mode-colors.$secondary-background-color;
+		border-color: dark-mode-colors.$border-color;
+
+		&:hover {
+			background-color: dark-mode-colors.$tertiary-background-color;
+		}
+	}
+
+ @else {
+		@error "Property #{light-dark-mode} must be light or dark";
+	}
+}

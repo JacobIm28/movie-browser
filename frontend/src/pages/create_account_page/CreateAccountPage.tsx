@@ -5,9 +5,21 @@ import React, {
 	useState,
 } from "react";
 import "./CreateAccountPage.scss";
-import axios from "axios";
+import { AxiosError, AxiosResponse } from "axios";
+import { axiosInstance } from "../../services/AxiosService";
+import {
+	PostCreateAccountRequest,
+	PostCreateAccountResponse,
+} from "cs-348-project-shared";
+import { NavigateFunction, useNavigate } from "react-router-dom";
+import { userSliceActions } from "../../store/user_slice/userSlice";
+import { useAppDispatch } from "../../store/hooks";
 
 const CreateAccountPage: FunctionComponent = (): ReactElement => {
+	const navigate: NavigateFunction = useNavigate();
+
+	const dispatch = useAppDispatch();
+
 	const [username, setUsername] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -98,21 +110,33 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 						} else if (password !== confirmPassword) {
 							setSubtext("Your passwords do not match.");
 						} else {
-							try {
-								await axios.post(
-									"http://localhost:3000/users/register",
-									{
-										username,
-										email,
-										password,
-										dateOfBirth,
-									}
-								);
-								setSubtext("Account created!");
-							} catch (e) {
-								console.error(e);
-								setSubtext("An error occurred. Please try again.");
-							}
+							const requestData: PostCreateAccountRequest = {
+								username,
+								email,
+								password,
+								dateOfBirth,
+							};
+
+							await axiosInstance
+								.post("users/createaccount", requestData)
+								.then((response: AxiosResponse): void => {
+									// eslint-disable-next-line @typescript-eslint/no-unused-vars
+									const responseData: PostCreateAccountResponse =
+										response.data as PostCreateAccountResponse;
+									dispatch(
+										userSliceActions.setUser({
+											token: responseData.token,
+											username: username,
+										})
+									);
+									navigate("/");
+								})
+								// eslint-disable-next-line @typescript-eslint/no-unused-vars
+								.catch((e: AxiosError): void => {
+									setSubtext(
+										"An error occurred. Please try again."
+									);
+								});
 						}
 					}}>
 					Submit

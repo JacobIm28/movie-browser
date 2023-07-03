@@ -1,0 +1,54 @@
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/button.scss" as button;
+
+@mixin pagination-bar__div-common {
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	justify-content: center;
+}
+
+.light-mode {
+	.pagination-bar__div {
+		@include pagination-bar__div-common;
+
+		@mixin item-button-common {
+			font-size: medium;
+
+			@include button.rounded-primary-button(light);
+		}
+
+		.item__button {
+			@include item-button-common;
+		}
+
+		.selected-item__button {
+			@include item-button-common;
+
+			font-weight: 900;
+		}
+	}
+}
+
+.dark-mode {
+	.pagination-bar__div {
+		@include pagination-bar__div-common;
+
+		@mixin item-button-common {
+			font-size: medium;
+
+			@include button.rounded-primary-button(dark);
+		}
+
+		.item__button {
+			@include item-button-common;
+		}
+
+		.selected-item__button {
+			@include item-button-common;
+
+			font-weight: 900;
+		}
+	}
+}

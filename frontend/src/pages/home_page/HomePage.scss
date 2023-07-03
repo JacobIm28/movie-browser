@@ -1,0 +1,120 @@
+@use "../../styles/mixins/page_horizontal_width.scss" as page-horizontal-width;
+@use "../../styles/mixins/responsive.scss" as responsive;
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/textbox.scss" as textbox;
+@use "../../styles/mixins/button.scss" as button;
+
+@mixin movie-items-container__div-common {
+	display: grid;
+	margin: 3% 0%;
+
+	@include responsive.width-is(small) {
+		grid-template-columns: 1fr;
+	}
+
+	@include responsive.width-is(medium) {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	@include responsive.width-is(large) {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+
+	gap: 10px;
+	width: 100%;
+}
+
+.light-mode {
+	.home-page__div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		@include page-horizontal-width.set;
+
+		min-height: 85vh;
+
+		.search-row__div {
+			display: flex;
+			flex-direction: row;
+			margin: 3% 0%;
+			align-items: center;
+			width: 80%;
+
+			.search-textbox__input {
+				font-size: medium;
+				flex-grow: 1;
+
+				@include textbox.rounded-textbox(light);
+			}
+
+			.show-filters__button {
+				@include button.rounded-primary-button(light);
+			}
+		}
+
+		.search-with-filters__button {
+			font-size: medium;
+			margin-top: 3%;
+
+			@include button.rounded-primary-button(light);
+		}
+
+		.movie-items-container__div {
+			@include movie-items-container__div-common;
+		}
+
+		.pagination-bar__div {
+			width: 100%;
+			margin: 0% 0% 5%;
+		}
+	}
+}
+
+.dark-mode {
+	.home-page__div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		@include page-horizontal-width.set;
+
+		min-height: 85vh;
+
+		.search-row__div {
+			display: flex;
+			flex-direction: row;
+			margin-top: 3%;
+			align-items: center;
+			width: 80%;
+
+			.search-textbox__input {
+				font-size: medium;
+				flex-grow: 1;
+
+				@include textbox.rounded-textbox(dark);
+			}
+
+			.show-filters__button {
+				@include button.rounded-primary-button(dark);
+			}
+		}
+
+		.search-with-filters__button {
+			font-size: medium;
+			margin-top: 3%;
+
+			@include button.rounded-primary-button(dark);
+		}
+
+		.movie-items-container__div {
+			@include movie-items-container__div-common;
+		}
+
+		.pagination-bar__div {
+			width: 100%;
+			margin: 0% 0% 5%;
+		}
+	}
+}
