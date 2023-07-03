@@ -23,6 +23,12 @@ const userSlice: Slice<UserSliceState> = createSlice({
 		): void => {
 			state.username = action.payload;
 		},
+		setUid: (
+			state,
+			action: PayloadAction<number | undefined>
+		): void => {
+			state.uid = action.payload;
+		},
 	},
 });
 
