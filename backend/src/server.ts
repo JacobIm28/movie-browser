@@ -6,6 +6,7 @@ import {
   setupDb,
 } from './db/db.setup';
 import { userRouter } from './routers/user'
+import middleware from './middleware';
 
 const corsOptions = cors({
   origin: ['http://localhost:8080'],
@@ -15,6 +16,7 @@ dotenv.config();
 const app = express();
 app.use(corsOptions);
 app.use(express.json());
+app.use(middleware.authChecker);
 
 app.get('/movies', movieUtils.getMovies);
 

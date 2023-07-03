@@ -5,6 +5,7 @@ import React, {
 	useState,
 } from "react";
 import "./LoginPage.scss";
+import axios, { AxiosError } from "axios";
 
 const LoginPage: FunctionComponent = (): ReactElement => {
 	const [username, setUsername] = useState("");
@@ -46,7 +47,38 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 					/>
 				</div>
 
-				<button className="main__button">Submit</button>
+				<button
+					className="main__button"
+					onClick={async (): Promise<void> => {
+						if (username === "") {
+							setSubtext("Please enter your username.");
+						} else if (password === "") {
+							setSubtext("Please enter your email.");
+						} else {
+							try {
+								const response = await axios.post(
+									"http://localhost:3000/users/login",
+									{
+										username,
+										password
+									}
+								);
+								const token = response.data.token;
+								localStorage.setItem("token", token);
+								setSubtext("Logged in successfully!");
+							} catch (e: unknown) {
+								console.error(e);
+								let message = undefined;
+								if (e instanceof AxiosError) {
+									message = e.response?.data;
+								}
+								setSubtext(message ?? "An error occurred. Please try again.");
+							}
+						}
+					}}
+				>
+					Submit
+				</button>
 			</div>
 		</div>
 	);

@@ -5,9 +5,11 @@ import React, {
 	useState,
 } from "react";
 import "./CreateAccountPage.scss";
+import axios from "axios";
 
 const CreateAccountPage: FunctionComponent = (): ReactElement => {
 	const [username, setUsername] = useState("");
+	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [confirmPassword, setConfirmPassword] = useState("");
 	const [dateOfBirth, setDateOfBirth] = useState("2000-01-01");
@@ -30,6 +32,18 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 						placeholder="Username"
 						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 							setUsername(e.target.value)
+						}
+					/>
+				</div>
+				<div className="container-item__div">
+					<p className="description-text__p">Email:</p>
+					<input
+						className="main-text__input"
+						type="text"
+						value={email}
+						placeholder="Email"
+						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+							setEmail(e.target.value)
 						}
 					/>
 				</div>
@@ -70,9 +84,35 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 				</div>
 				<button
 					className="main__button"
-					onClick={(): void => {
-						if (password !== confirmPassword) {
-							setSubtext("The passwords do not match.");
+					onClick={async (): Promise<void> => {
+						if (username === "") {
+							setSubtext("Please provide a username.");
+						} else if (email === "") {
+							setSubtext("Please provide an email.");
+						} else if (password === "") {
+							setSubtext("Please provide a password.");
+						} else if (confirmPassword === "") {
+							setSubtext("Please confirm your password.");
+						} else if (dateOfBirth === "") {
+							setSubtext("Please provide your date of birth.");
+						} else if (password !== confirmPassword) {
+							setSubtext("Your passwords do not match.");
+						} else {
+							try {
+								await axios.post(
+									"http://localhost:3000/users/register",
+									{
+										username,
+										email,
+										password,
+										dateOfBirth,
+									}
+								);
+								setSubtext("Account created!");
+							} catch (e) {
+								console.error(e);
+								setSubtext("An error occurred. Please try again.");
+							}
 						}
 					}}>
 					Submit

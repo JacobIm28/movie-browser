@@ -27,6 +27,14 @@ const createTables = async () => {
   }
 
   result = await db.query(
+    `SELECT EXISTS (SELECT FROM pg_tables WHERE schemaname = 'public' AND tablename = 'tokens');`
+  );
+  if (!result.rows[0].exists) {
+    console.log("Creating token table");
+    createTokenTable();
+  }
+
+  result = await db.query(
     `SELECT EXISTS (SELECT FROM pg_tables WHERE schemaname = 'public' AND tablename = 'reviews');`
   );
   if (!result.rows[0].exists) {
@@ -62,6 +70,18 @@ const createUserTable = async () => {
   try {
     const results = await db.query(
       `CREATE TABLE users (uid integer PRIMARY KEY, username varchar(255) UNIQUE, email varchar(255) UNIQUE, date_of_birth char(10), password varchar(255));`
+    );
+    return results.rows;
+  } catch (err) {
+    console.log(err);
+    return err;
+  }
+};
+
+const createTokenTable = async () => {
+  try {
+    const results = await db.query(
+      `CREATE TABLE tokens (token varchar(255) PRIMARY KEY, uid integer REFERENCES users(uid));`
     );
     return results.rows;
   } catch (err) {
