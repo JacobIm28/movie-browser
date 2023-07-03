@@ -42,6 +42,11 @@ const TopBar: FunctionComponent = (): ReactElement => {
 					onClick={(): void => navigate("/recommended")}>
 					Recommended
 				</button>
+				<button
+					className="item-text__button"
+					onClick={(): void => navigate("/compare")}>
+					Compare
+				</button>
 			</div>
 			<div className="left-right-container__div">
 				<button

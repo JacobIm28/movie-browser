@@ -9,6 +9,7 @@ import { CreateAccountPage } from "./pages/create_account_page/CreateAccountPage
 import { useAppSelector } from "./store/hooks";
 import { SettingsSliceState } from "./store/settings_slice/settingsSliceTypes";
 import { RootState } from "./store";
+import { CompareMoviesPage } from "./pages/compare_movies_page/CompareMoviesPage";
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
@@ -51,6 +52,10 @@ const App: FunctionComponent = (): ReactElement => {
 						<Route
 							path="/recommended"
 							element={<RecommendedPage />}
+						/>
+						<Route
+							path="/compare"
+							element={<CompareMoviesPage />}
 						/>
 					</Routes>
 				</div>

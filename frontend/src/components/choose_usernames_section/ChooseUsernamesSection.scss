@@ -1,0 +1,97 @@
+@use "../../styles/constants/light-mode-colors.scss" as light-mode-colors;
+@use "../../styles/constants/dark-mode-colors.scss" as dark-mode-colors;
+@use "../../styles/mixins/typography.scss" as typography;
+@use "../../styles/mixins/textbox.scss" as textbox;
+@use "../../styles/mixins/button.scss" as button;
+
+@mixin choose-usernames-section__div-common {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding: 1%;
+	border-radius: 5px;
+	align-items: center;
+	margin: 3% 0% 0%;
+}
+
+@mixin title__p-common {
+	font-size: x-large;
+	font-weight: bold;
+	align-self: flex-start;
+	padding: 1%;
+}
+
+@mixin username-textbox__input-common {
+	width: 95%;
+	margin: 1%;
+}
+
+@mixin button-bar__div-common {
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	justify-content: space-around;
+}
+
+@mixin add-remove-person__button {
+	margin: 1% 0;
+	width: 40%;
+}
+
+.light-mode {
+	.choose-usernames-section__div {
+		@include choose-usernames-section__div-common;
+
+		border: light-mode-colors.$border-color solid 1px;
+
+		.title__p {
+			@include title__p-common;
+
+			color: light-mode-colors.$primary-text-on-light-color;
+		}
+
+		.username-textbox__input {
+			@include username-textbox__input-common;
+
+			@include textbox.rounded-textbox(light);
+		}
+
+		.button-bar__div {
+			@include button-bar__div-common;
+		}
+
+		.add-remove-person__button {
+			@include add-remove-person__button;
+			@include button.rounded-primary-button(light);
+		}
+	}
+}
+
+.dark-mode {
+	.choose-usernames-section__div {
+		@include choose-usernames-section__div-common;
+
+		border: dark-mode-colors.$border-color solid 1px;
+
+		.title__p {
+			@include title__p-common;
+
+			color: dark-mode-colors.$primary-text-on-light-color;
+		}
+
+		.username-textbox__input {
+			@include username-textbox__input-common;
+
+			@include textbox.rounded-textbox(dark);
+		}
+
+		.button-bar__div {
+			@include button-bar__div-common;
+		}
+
+		.add-remove-person__button {
+			@include add-remove-person__button;
+			@include button.rounded-primary-button(dark);
+		}
+	}
+}

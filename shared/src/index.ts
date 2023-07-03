@@ -11,6 +11,8 @@ import { SortType } from './enums/SortTypeEnum';
 import { PostLoginResponse } from './responses/PostLoginResponse';
 import { PostCreateAccountResponse } from './responses/PostCreateAccountResponse';
 import { UpdateMovieRatingRequest } from './requests/UpdateWatchedMovieRequest';
+import { CompareMovieModel, UserRatingPair } from './models/CompareMovieModel';
+import { GetCompareMoviesResponse } from './responses/GetCompareMoviesResponse';
 
 export type { PostCreateAccountRequest };
 export type { PostLoginRequest };
@@ -22,9 +24,12 @@ export type { PostLoginResponse };
 export type { PostCreateAccountResponse };
 export type { GetMovieCountResponse };
 export type { GetCurrentUserResponse };
+export type { GetCompareMoviesResponse };
 
 export type { MovieModel };
 export type { FiltersModel };
 export type { UserDetails };
+export type { CompareMovieModel };
+export type { UserRatingPair };
 
 export { SortType };
