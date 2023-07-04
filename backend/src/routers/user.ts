@@ -9,26 +9,24 @@ const userRouter = express.Router();
 userRouter.post('/createaccount', async (req, res) => {
   const requestBody: PostCreateAccountRequest = req.body as PostCreateAccountRequest;
   const { username, email, dateOfBirth, password } = requestBody;
-  const [token, err] = await userUtils.registerUser(username, email, password, dateOfBirth);
+  const [registerUserResponse, err] = await userUtils.registerUser(username, email, password, dateOfBirth);
 
-  if (!token) {
+  if (!registerUserResponse) {
     res.status(400).send(err);
   } else {
-    const responseBody: PostCreateAccountResponse = { token };
-    res.status(200).send(responseBody);
+    res.status(200).send(registerUserResponse);
   }
 });
 
 userRouter.post('/login', async (req, res) => {
   const requestBody: PostLoginRequest = req.body as PostLoginRequest;
   const { username, password } = requestBody;
-  const [token, err] = await userUtils.loginUser(username, password);
+  const [loginUserResponse, err] = await userUtils.loginUser(username, password);
 
-  if (!token) {
+  if (!loginUserResponse) {
     res.status(400).send(err)
   } else {
-    const responseBody: PostLoginResponse = { token };
-    res.status(200).send(responseBody);
+    res.status(200).send(loginUserResponse);
   }
 });
 
@@ -44,13 +42,8 @@ userRouter.post('/resetPassword', async (req, res) => {
 });
 
 userRouter.get('/current', async (req, res) => {
-  const user = (req as RequestWithUser).user;
-  const responseBody: GetCurrentUserResponse = {
-    username: user.username,
-    email: user.email,
-    dateOfBirth: user.dateOfBirth
-  };
-  res.status(200).send(responseBody);
+  const user = (req as RequestWithUser).user as (GetCurrentUserResponse | undefined);
+  res.status(200).send(user);
 });
 
 export {
