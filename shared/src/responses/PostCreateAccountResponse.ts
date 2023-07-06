@@ -3,4 +3,5 @@
  */
 export type PostCreateAccountResponse = {
     token: string,
+    uid: number,
 };

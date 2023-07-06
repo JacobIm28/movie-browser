@@ -3,4 +3,5 @@
  */
 export type PostLoginResponse = {
     token: string,
+    uid: number,
 };

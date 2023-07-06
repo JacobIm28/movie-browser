@@ -78,6 +78,7 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 										userSliceActions.setUser({
 											token: responseData.token,
 											username: username,
+											uid: responseData.uid,
 										})
 									);
 									localStorage.setItem(
