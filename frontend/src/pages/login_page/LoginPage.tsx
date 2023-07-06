@@ -85,10 +85,6 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 										"accessToken",
 										responseData.token
 									);
-									localStorage.setItem(
-										"uid",
-										responseData.uid.toString()
-									);
 									navigate("/");
 								})
 								.catch((e: AxiosError): void => {
