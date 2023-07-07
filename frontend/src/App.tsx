@@ -14,6 +14,7 @@ import { axiosInstance } from "./services/AxiosService";
 import { AxiosResponse } from "axios";
 import { GetCurrentUserResponse } from "cs-348-project-shared";
 import { userSliceActions } from "./store/user_slice/userSlice";
+import { UserSliceState } from "./store/user_slice/userSliceTypes";
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
@@ -27,7 +28,6 @@ const App: FunctionComponent = (): ReactElement => {
 	useEffect((): void => {
 		const accessToken: string | null = localStorage.getItem("accessToken");
 		if (accessToken != null) {
-			console.log(accessToken);
 			axiosInstance
 				.get("users/current", {
 					headers: {
@@ -39,10 +39,10 @@ const App: FunctionComponent = (): ReactElement => {
 						response.data as GetCurrentUserResponse;
 					dispatch(
 						userSliceActions.setUser({
-							token: accessToken,
+							accessToken: accessToken,
 							username: responseData.username,
 							uid: responseData.uid,
-						})
+						} as UserSliceState)
 					);
 				})
 				.catch((): void => {

@@ -1,5 +1,4 @@
 import React, {
-	ChangeEvent,
 	FunctionComponent,
 	ReactElement,
 	useEffect,
@@ -14,10 +13,6 @@ import { MovieModel } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { FiltersSection } from "../../components/filters_section/FiltersSection";
 import { MovieItem } from "../../components/movie_item/MovieItem";
-import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
-import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
-import { RootState } from "../../store";
-import { useAppSelector } from "../../store/hooks";
 import "./HomePage.scss";
 
 const HomePage: FunctionComponent = (): ReactElement => {
@@ -34,17 +29,9 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		minimumPopularity: undefined,
 		genres: [],
 	});
-	const [showFiltersSection, setShowFiltersSection] =
-		useState<boolean>(false);
 
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
-
-	const settingsState: SettingsSliceState = useAppSelector(
-		(storeState: RootState) => {
-			return storeState.settings;
-		}
-	);
 
 	useEffect((): void => {
 		/**
@@ -96,7 +83,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
 				originalLanguage: "en",
 				averageRating: 5,
-				personalRating: 5,
+				personalRating: null,
 				favourite: false,
 			},
 			{
@@ -120,48 +107,12 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	return (
 		<div className="home-page__div">
-			<div className="search-row__div">
-				<input
-					className="search-textbox__input"
-					type="text"
-					value={
-						useAdvancedTextSearch
-							? `Title: ${filters.searchByTitleText} Original Title: ${filters.searchByOriginalTitleText} Overview: ${filters.searchByOverview}`
-							: filters.searchText
-					}
-					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
-						setFilters({
-							...filters,
-							searchText: e.target.value,
-						})
-					}
-					placeholder="Search Text"
-					disabled={useAdvancedTextSearch}
-				/>
-				<button
-					className="show-filters__button"
-					onClick={(): void => {
-						setShowFiltersSection(!showFiltersSection);
-					}}>
-					{settingsState.darkmode ? (
-						<img
-							className="button-icon__img"
-							src={DarkModeTuneFill400}></img>
-					) : (
-						<img
-							className="button-icon__img"
-							src={LightModeTuneFill400}></img>
-					)}
-				</button>
-			</div>
-			{showFiltersSection && (
-				<FiltersSection
-					filters={filters}
-					setFilters={setFilters}
-					useAdvancedTextSearch={useAdvancedTextSearch}
-					setUseAdvancedTextSearch={setUseAdvancedTextSearch}
-				/>
-			)}
+			<FiltersSection
+				filters={filters}
+				setFilters={setFilters}
+				useAdvancedTextSearch={useAdvancedTextSearch}
+				setUseAdvancedTextSearch={setUseAdvancedTextSearch}
+			/>
 			<button
 				className="search-with-filters__button"
 				onClick={(): void =>

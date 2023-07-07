@@ -72,10 +72,13 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				<input
 					className="movie-rating__input"
 					type="number"
-					value={movieElement.personalRating}
+					value={
+						movieElement.personalRating === null
+							? NaN
+							: movieElement.personalRating
+					}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void => {
 						if (validRating(e.target.value)) {
-							console.log("API call to update rating");
 							setMovieElement({
 								...movieElement,
 								personalRating: Number.isNaN(
@@ -90,6 +93,10 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				<img
 					className="icon__img"
 					src={StarSolidYellow}></img>
+			</div>
+			<div className="row-container__div">
+				<button className="movie__button">Remove Rating</button>
+				<button className="movie__button">Update Rating</button>
 			</div>
 			<p className="descriptor__p">Popularity:</p>
 			<p className="movie-popularity__p">{movieElement.popularity}</p>

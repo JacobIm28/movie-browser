@@ -21,6 +21,13 @@
 	padding: 1%;
 }
 
+@mixin subtitle__p-common {
+	font-size: large;
+	font-weight: bold;
+	align-self: flex-start;
+	padding: 1%;
+}
+
 @mixin username-textbox__input-common {
 	width: 95%;
 	margin: 1%;
@@ -33,9 +40,15 @@
 	justify-content: space-around;
 }
 
-@mixin add-remove-person__button {
+@mixin add-remove-person__button-common {
 	margin: 1% 0;
 	width: 40%;
+}
+
+@mixin selection__button-common {
+	font-size: medium;
+	flex-grow: 1;
+	margin: 0 10px;
 }
 
 .light-mode {
@@ -50,6 +63,12 @@
 			color: light-mode-colors.$primary-text-on-light-color;
 		}
 
+		.subtitle__p {
+			@include subtitle__p-common;
+
+			color: light-mode-colors.$primary-text-on-light-color;
+		}
+
 		.username-textbox__input {
 			@include username-textbox__input-common;
 			@include textbox.rounded-textbox(light);
@@ -60,8 +79,18 @@
 		}
 
 		.add-remove-person__button {
-			@include add-remove-person__button;
+			@include add-remove-person__button-common;
 			@include button.rounded-primary-button(light);
+		}
+
+		.selection-unselected__button {
+			@include button.rounded-selection-button(light, "unselected");
+			@include selection__button-common;
+		}
+
+		.selection-selected__button {
+			@include button.rounded-selection-button(light, "selected");
+			@include selection__button-common;
 		}
 	}
 }
@@ -78,6 +107,12 @@
 			color: dark-mode-colors.$primary-text-on-light-color;
 		}
 
+		.subtitle__p {
+			@include subtitle__p-common;
+
+			color: dark-mode-colors.$primary-text-on-light-color;
+		}
+
 		.username-textbox__input {
 			@include username-textbox__input-common;
 			@include textbox.rounded-textbox(dark);
@@ -88,8 +123,18 @@
 		}
 
 		.add-remove-person__button {
-			@include add-remove-person__button;
+			@include add-remove-person__button-common;
 			@include button.rounded-primary-button(dark);
+		}
+
+		.selection-unselected__button {
+			@include button.rounded-selection-button(dark, "unselected");
+			@include selection__button-common;
+		}
+
+		.selection-selected__button {
+			@include button.rounded-selection-button(dark, "selected");
+			@include selection__button-common;
 		}
 	}
 }

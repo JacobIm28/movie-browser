@@ -10,7 +10,7 @@
 	flex-direction: column;
 	align-items: center;
 
-	@include page-horizontal-width.set;
+	@include page-horizontal-width.set("body");
 
 	min-height: 85vh;
 }
@@ -50,25 +50,6 @@
 	.compare-movies-page__div {
 		@include compare-movies-page__div-common;
 
-		.search-row__div {
-			display: flex;
-			flex-direction: row;
-			margin-top: 3%;
-			align-items: center;
-			width: 80%;
-
-			.search-textbox__input {
-				font-size: medium;
-				flex-grow: 1;
-
-				@include textbox.rounded-textbox(light);
-			}
-
-			.show-filters__button {
-				@include button.rounded-primary-button(light);
-			}
-		}
-
 		.search-with-filters__button {
 			font-size: medium;
 			margin-top: 3%;
@@ -95,25 +76,6 @@
 .dark-mode {
 	.compare-movies-page__div {
 		@include compare-movies-page__div-common;
-
-		.search-row__div {
-			display: flex;
-			flex-direction: row;
-			margin-top: 3%;
-			align-items: center;
-			width: 80%;
-
-			.search-textbox__input {
-				font-size: medium;
-				flex-grow: 1;
-
-				@include textbox.rounded-textbox(dark);
-			}
-
-			.show-filters__button {
-				@include button.rounded-primary-button(dark);
-			}
-		}
 
 		.search-with-filters__button {
 			font-size: medium;
