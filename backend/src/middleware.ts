@@ -8,15 +8,11 @@ export interface RequestWithUser extends Request {
 
 async function checkAuthStatus(req: Request): Promise<[UserDetails | null, any]> {
   try {
-    const userId = req.body.userId;
-    if (!userId) return [null, null];
-
     const token = req.header('Authorization')?.replace('Bearer ', '');
-    if (!token) return [null, 'Please provide a token.'];
+    if (!token) return [null, null];
 
     const [user, err] = await userUtils.fetchUserDetails(token);
     if (!user) return [null, err];
-    if (user.uid !== userId) return [null, 'Token not valid for given user id.'];
   
     return [user, null];
   } catch (err) {
