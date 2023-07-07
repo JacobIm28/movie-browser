@@ -9,7 +9,9 @@ const userSlice: Slice<UserSliceState> = createSlice({
 	} as UserSliceState,
 	reducers: {
 		setUser: (state, action: PayloadAction<UserSliceState>): void => {
-			state = action.payload;
+			state.accessToken = action.payload.accessToken;
+			state.uid = action.payload.uid;
+			state.username = action.payload.username;
 		},
 		setAccessToken: (
 			state,
@@ -23,10 +25,7 @@ const userSlice: Slice<UserSliceState> = createSlice({
 		): void => {
 			state.username = action.payload;
 		},
-		setUid: (
-			state,
-			action: PayloadAction<number | undefined>
-		): void => {
+		setUid: (state, action: PayloadAction<number | undefined>): void => {
 			state.uid = action.payload;
 		},
 	},
