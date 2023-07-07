@@ -6,25 +6,34 @@ export interface RequestWithUser extends Request {
   user: UserDetails;
 }
 
-async function authChecker(req: Request, res: Response, next: NextFunction) {
+async function checkAuthStatus(req: Request): Promise<[UserDetails | null, any]> {
   try {
     const userId = req.body.userId;
-    if (!userId) return;
-  
+    if (!userId) return [null, null];
+
     const token = req.header('Authorization')?.replace('Bearer ', '');
-    if (!token) throw new Error('Please provide a token.');
+    if (!token) return [null, 'Please provide a token.'];
 
     const [user, err] = await userUtils.fetchUserDetails(token);
-    if (!user) throw new Error(err);
-    if (user.uid !== userId) throw new Error('Token not valid for given user id.');
+    if (!user) return [null, err];
+    if (user.uid !== userId) return [null, 'Token not valid for given user id.'];
   
-    console.log(user);
-    (req as RequestWithUser).user = user;
-    next();
+    return [user, null];
   } catch (err) {
     console.error(err);
+    return [null, err];
+  }
+}
+
+async function authChecker(req: Request, res: Response, next: NextFunction) {
+  const [user, err] = await checkAuthStatus(req);
+  if (user) {
+    (req as RequestWithUser).user = user;
+  }
+  if (err) {
     res.status(401).send(err);
   }
+  next();
 }
 
 export default {
