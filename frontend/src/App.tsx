@@ -6,20 +6,52 @@ import { RecommendedPage } from "./pages/recommended_page/RecommendedPage";
 import { TopBar } from "./components/top_bar/TopBar";
 import { Footer } from "./components/footer/Footer";
 import { CreateAccountPage } from "./pages/create_account_page/CreateAccountPage";
-import { useAppSelector } from "./store/hooks";
+import { useAppDispatch, useAppSelector } from "./store/hooks";
 import { SettingsSliceState } from "./store/settings_slice/settingsSliceTypes";
 import { RootState } from "./store";
 import { CompareMoviesPage } from "./pages/compare_movies_page/CompareMoviesPage";
+import { axiosInstance } from "./services/AxiosService";
+import { AxiosResponse } from "axios";
+import { GetCurrentUserResponse } from "cs-348-project-shared";
+import { userSliceActions } from "./store/user_slice/userSlice";
 import "./App.scss";
 
 const App: FunctionComponent = (): ReactElement => {
 	const settingsState: SettingsSliceState = useAppSelector(
-		(storeState: RootState) => {
+		(storeState: RootState): SettingsSliceState => {
 			return storeState.settings;
 		}
 	);
+	const dispatch = useAppDispatch();
 
-	useEffect(() => {
+	useEffect((): void => {
+		const accessToken: string | null = localStorage.getItem("accessToken");
+		if (accessToken != null) {
+			console.log(accessToken);
+			axiosInstance
+				.get("users/current", {
+					headers: {
+						Authorization: `Bearer ${accessToken}`,
+					},
+				})
+				.then((response: AxiosResponse): void => {
+					const responseData: GetCurrentUserResponse =
+						response.data as GetCurrentUserResponse;
+					dispatch(
+						userSliceActions.setUser({
+							token: accessToken,
+							username: responseData.username,
+							uid: responseData.uid,
+						})
+					);
+				})
+				.catch((): void => {
+					localStorage.removeItem("accessToken");
+				});
+		}
+	}, []);
+
+	useEffect((): void => {
 		if (settingsState.darkmode) {
 			document.body.classList.remove("light-mode");
 			document.body.classList.add("dark-mode");

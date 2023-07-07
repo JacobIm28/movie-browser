@@ -120,7 +120,6 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 							await axiosInstance
 								.post("users/createaccount", requestData)
 								.then((response: AxiosResponse): void => {
-									// eslint-disable-next-line @typescript-eslint/no-unused-vars
 									const responseData: PostCreateAccountResponse =
 										response.data as PostCreateAccountResponse;
 									dispatch(

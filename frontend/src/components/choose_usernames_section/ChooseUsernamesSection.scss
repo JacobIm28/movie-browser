@@ -52,7 +52,6 @@
 
 		.username-textbox__input {
 			@include username-textbox__input-common;
-
 			@include textbox.rounded-textbox(light);
 		}
 
@@ -81,7 +80,6 @@
 
 		.username-textbox__input {
 			@include username-textbox__input-common;
-
 			@include textbox.rounded-textbox(dark);
 		}
 

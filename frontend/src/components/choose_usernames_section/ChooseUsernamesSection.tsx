@@ -11,14 +11,15 @@ const ChooseUsernamesSection: FunctionComponent<ChooseUsernamesSectionProps> = (
 			return 1;
 		}
 
-		let candidateTempId: number = props.usernames[props.usernames.length - 1].tempId + 1;
+		let candidateTempId: number =
+			props.usernames[props.usernames.length - 1].tempId + 1;
 
-		while (candidateTempId in props.usernames.map(i => i.tempId)) {
+		while (candidateTempId in props.usernames.map((i) => i.tempId)) {
 			candidateTempId++;
 		}
 
 		return candidateTempId;
-	}
+	};
 
 	return (
 		<div className="choose-usernames-section__div">
@@ -31,7 +32,9 @@ const ChooseUsernamesSection: FunctionComponent<ChooseUsernamesSectionProps> = (
 							key={tempIdStringPair.tempId}
 							value={tempIdStringPair.value}
 							placeholder="Type Username Here"
-							onChange={(e: ChangeEvent<HTMLInputElement>): void => {
+							onChange={(
+								e: ChangeEvent<HTMLInputElement>
+							): void => {
 								props.setUsernames(
 									props.usernames.map(
 										(
@@ -56,20 +59,23 @@ const ChooseUsernamesSection: FunctionComponent<ChooseUsernamesSectionProps> = (
 				}
 			)}
 			<div className="button-bar__div">
-				<button className="add-remove-person__button" onClick={(): void => {
-					props.setUsernames(
-						[...props.usernames, { tempId: generateUniqueTempId(), value: "" }]
-					);
-				}}>
+				<button
+					className="add-remove-person__button"
+					onClick={(): void => {
+						props.setUsernames([
+							...props.usernames,
+							{ tempId: generateUniqueTempId(), value: "" },
+						]);
+					}}>
 					Add Username
 				</button>
-				<button className="add-remove-person__button" onClick={(): void => {
-					if (props.usernames.length > 2) {
-						props.setUsernames(
-							props.usernames.slice(0, -1)
-						);
-					}
-				}}>
+				<button
+					className="add-remove-person__button"
+					onClick={(): void => {
+						if (props.usernames.length > 2) {
+							props.setUsernames(props.usernames.slice(0, -1));
+						}
+					}}>
 					Remove Last Username
 				</button>
 			</div>

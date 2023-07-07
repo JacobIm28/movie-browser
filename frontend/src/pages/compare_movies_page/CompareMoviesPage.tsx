@@ -41,11 +41,11 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
-		const settingsState: SettingsSliceState = useAppSelector(
-			(storeState: RootState) => {
-				return storeState.settings;
-			}
-		);
+	const settingsState: SettingsSliceState = useAppSelector(
+		(storeState: RootState) => {
+			return storeState.settings;
+		}
+	);
 
 	useEffect((): void => {
 		/**
