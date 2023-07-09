@@ -33,7 +33,7 @@ export async function deleteReview(uid: number, id: number): Promise<any> {
     }
 }
 
-export async function getUserReviews(uid: number): Promise<any> {
+export async function getUserReviews(uid: string): Promise<any> {
     try {
         const query = `SELECT * FROM Reviews WHERE uid = ${uid}`;
         const result = await db.query(query);

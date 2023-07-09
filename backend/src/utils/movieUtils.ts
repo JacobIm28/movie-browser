@@ -8,7 +8,6 @@ import * as types from '../types';
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
   try {
-    console.log('Getting movies...');
     const options = {
       method: 'GET',
       url: 'https://api.themoviedb.org/3/discover/movie?include_adult=true&include_video=false&language=en-US&page=1&sort_by=popularity.desc',
@@ -34,7 +33,6 @@ export async function getMovies(): Promise<any> {
 //Returns a movie with id from the movie database    
 export async function getMovieById(id: number): Promise<any> {
   try {
-    console.log('Fetching movie...');
     const options = {
       method: 'GET',
       url: `https://api.themoviedb.org/3/movie/${id}?language=en-US`,
@@ -61,16 +59,16 @@ export async function getMovieByIdFromDB(id: number): Promise<any> {
 }
 
 //Returns a movie with id from our dataset
-export async function getRecommendedMovies(user: types.IUser): Promise<any> {
+export async function getRecommendedMovies(userid: string): Promise<any> {
   try {
     //Need to user from User table by using user.username and then need to find all the reviews in review table that has username = user.username and check the movie id and then find all the movies that have the same genre as the movie id and then return the top 100 movies
     const query = `
     WITH user_reviews AS (
-      SELECT r.user, r.mID, r.rating, m.genre_ids
-      FROM User u
-      JOIN Review AS r ON u.username = r.user
-      JOIN Movies AS m ON r.mID = m.id
-      WHERE u.username = '${user.username}'
+      SELECT r.uid, r.id, r.rating, m.genre_ids
+      FROM Users u
+      JOIN Reviews AS r ON u.uid = r.uid
+      JOIN Movies AS m ON r.id = m.id
+      WHERE u.uid = ${userid}
     ),
     genre_movie_ids AS (
       SELECT DISTINCT unnest(ur.genre_ids) AS genre_id
@@ -81,12 +79,13 @@ export async function getRecommendedMovies(user: types.IUser): Promise<any> {
       FROM genre_movie_ids AS gmi
       JOIN Movies AS m ON gmi.genre_id = ANY(m.genre_ids)
       WHERE NOT EXISTS (
-        SELECT 1
+        SELECT * 
         FROM user_reviews ur
-        WHERE ur.mID = m.id
+        WHERE ur.id = m.id
+        LIMIT 1
       )
     )
-    SELECT * FROM same_genre_movies;
+    SELECT * FROM same_genre_movies LIMIT 100;
     `;
     const result = await db.query(query);
     return result.rows;
@@ -138,7 +137,6 @@ const toQueryString = (
 
 export default {
   getMovies,
-  // getMovieById,
   getMovieByIdFromDB,
   searchMovies,
   getRecommendedMovies
