@@ -8,7 +8,7 @@ import {
 import { userRouter } from './routers/user'
 import { movieRouter } from './routers/movieRouter'
 import middleware from './middleware';
-const { createProxyMiddleware } = require('http-proxy-middleware');
+import { createProxyMiddleware } from 'http-proxy-middleware';
 dotenv.config();
 
 const app = express();

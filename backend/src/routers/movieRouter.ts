@@ -9,7 +9,7 @@ const movieRouter = express.Router();
 movieRouter.get("/recommended", async (req, res) => {
     try {
         const userId = req.query.userId;
-        let movies = await getRecommendedMovies(userId as string);
+        const movies = await getRecommendedMovies(userId as string);
         const favourites = await getUserFavourites(userId as string);
         const reviews = await getUserReviews(userId as string);
         movies.forEach((movie: any) => {
