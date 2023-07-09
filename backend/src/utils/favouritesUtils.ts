@@ -1,4 +1,5 @@
 import db from "../db/db.config";
+import { IFavourite } from "../types";
 
 //Adds review to database
 export async function addFavourite(uid: number, id: number): Promise<any> {
