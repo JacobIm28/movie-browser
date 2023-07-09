@@ -9,7 +9,8 @@
     "cs-348-project-shared": "../shared",
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.0",
-    "pg": "^8.11.0"
+    "pg": "^8.11.0",
+    "pg-native": "^3.0.1"
   },
   "scripts": {
     "start": "ts-node ./src/server.ts",

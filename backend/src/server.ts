@@ -7,6 +7,7 @@ import {
 } from './db/db.setup';
 import { userRouter } from './routers/user'
 import middleware from './middleware';
+import { movieRouter } from './routers/movieRouter';
 
 const corsOptions = cors({
   origin: ['http://localhost:8080'],
@@ -18,8 +19,7 @@ app.use(corsOptions);
 app.use(express.json());
 app.use(middleware.authChecker);
 
-app.get('/movies', movieUtils.getMovies);
-
+app.get('/movies', movieRouter);
 app.use('/users', userRouter);
 
 setupDb().then(() => {

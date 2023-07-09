@@ -19,6 +19,7 @@ import { SettingsSliceState } from "../../store/settings_slice/settingsSliceType
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
 import "./HomePage.scss";
+import { axiosInstance } from "../../services/AxiosService";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -46,77 +47,32 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		}
 	);
 
-	useEffect((): void => {
-		/**
-		 * Dummy Data
-		 */
-		setMovieList([
-			{
-				id: 603692,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
-			},
-			{
-				id: 603693,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: true,
-			},
-			{
-				id: 603694,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
-			},
-			{
-				id: 603695,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
-			},
-		]);
+	const [loading, setLoading] = useState<boolean>(false);
+
+	useEffect(() => {
+		// getDefaultMovies();
 	}, [currentPage]);
+
+	const handleSearch = async () => {
+		try {
+			setLoading(true);
+			const response = await axiosInstance.get("/movies");
+      console.log(response);
+      const movies = response.data;
+			setMovieList(movies);
+			setLoading(false);
+		} catch (error) {
+			console.log(error);
+		}
+	};
+
+	// const getDefaultMovies = async () => {
+	//   setLoading(true);
+	//   const response = await getDefaultMovies();
+	//   console.log(response);
+	//   // setMovieList(response);
+	//   setLoading(false);
+	// };
 
 	return (
 		<div className="home-page__div">
@@ -164,9 +120,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			)}
 			<button
 				className="search-with-filters__button"
-				onClick={(): void =>
-					console.log("Should send API request with filters")
-				}>
+				onClick={handleSearch}>
 				Apply Filters
 			</button>
 			<div className="movie-items-container__div">
