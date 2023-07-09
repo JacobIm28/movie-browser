@@ -23,7 +23,11 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 		if(!userState.uid) return;
 		axiosInstance({
 			method: "GET",
-			url: `/movies/recommended?userId=${userState.uid}`
+			url: `/movies/recommended?userId=${userState.uid}`,
+			//Will uncomment the bottom when userState.accessToken is not undefined/fixed
+			// headers: {
+			// 	Authorization: `Bearer ${userState.accessToken}`,
+			// },
 		}).then((response: any): void => {
 			setMovieList(response.data);
 		});
