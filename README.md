@@ -7,7 +7,7 @@ Our project uses the movie catalogue from https://developer.themoviedb.org/docs.
 Some of the functionalities we would like our app to support is: search for movies, shows or actors by one or more of name, title, director, genre, language, region etc.; to sort movies, shows or actors by rating, year, name, etc.; searches will display all relevant information about a movie or actor; users can sign up and make an account, we will have an additional database to store user information like username, password, age, movies watched, etc.; accounts will use the user’s age and inappropriate movies will not be searchable; users can add movies they have watched and their personal rating; accounts can find most watched or highest rated genre, movie “attributes”, actors, directors, etc. based on movies watched or the ratings given by the user. We hope to come up with more features as we progress with the project.
 
 ## Directions to run our application
-1. In the root folder, run `npm do-all`
+1. In the root folder, run `npm run do-all`
 
 In the instance of an error, alternative steps are:
 1. In the root folder, run:
@@ -16,7 +16,7 @@ In the instance of an error, alternative steps are:
   - `npm run link-all`
   - `npm run start-all`
 
-Linking can only be done once, `npm do-all` and `npm run link-all` will perform the linking process. If these commands are run once, they should not be run again to avoid symlink errors.
+Linking can only be done once, `npm run do-all` and `npm run link-all` will perform the linking process. If these commands are run once, they should not be run again to avoid symlink errors.
 
 ### Directions to populate our database
 
