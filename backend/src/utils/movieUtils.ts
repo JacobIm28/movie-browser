@@ -84,8 +84,14 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
         WHERE ur.id = m.id
         LIMIT 1
       )
+    ),
+    revised_movies AS (
+      SELECT DISTINCT sm.*, r.rating, (f.uid IS NOT NULL) AS favourite
+      FROM same_genre_movies AS sm
+      LEFT OUTER JOIN Reviews AS r ON sm.id = r.id AND r.uid = ${userid}
+      LEFT OUTER JOIN Favourites AS f ON sm.id = f.id AND f.uid = ${userid}
     )
-    SELECT * FROM same_genre_movies LIMIT 100;
+    SELECT * FROM revised_movies LIMIT 100;
     `;
     const result = await db.query(query);
     return result.rows;

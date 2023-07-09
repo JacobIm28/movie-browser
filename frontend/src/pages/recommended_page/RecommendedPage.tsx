@@ -7,7 +7,7 @@ import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
-import axios from "axios";
+import { axiosInstance } from "../../services/AxiosService";
 
 const RecommendedPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -21,9 +21,9 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 
 	useEffect((): void => {
 		if(!userState.uid) return;
-		axios({
+		axiosInstance({
 			method: "GET",
-			url: `http://localhost:3000/movies/recommended?userId=${userState.uid}`
+			url: `/movies/recommended?userId=${userState.uid}`
 		}).then((response: any): void => {
 			setMovieList(response.data);
 		});
