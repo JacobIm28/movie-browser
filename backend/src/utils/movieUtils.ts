@@ -110,7 +110,7 @@ export async function searchMovies(
   try {
     const filterCondition = Object.keys(filters)
       .map((key) => {
-        return toQueryString(key, filters[key as keyof typeof filters]);
+        return toQueryString("movies", key, filters[key as keyof typeof filters]);
       })
       .filter((el) => el)
       .join(" AND ");
@@ -135,19 +135,20 @@ export async function searchMovies(
 }
 
 const toQueryString = (
+  tableName: string,
   filter: string,
   value: number | string | boolean | number[] | string[] | undefined
 ): string => {
   if (filter == "searchByTitleText" || filter == "searchByOriginalTitleText") {
     return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
   } else if (filter == "searchText" && typeof value == "string" && value.length > 0) {
-    return `(LOWER(movies.title) LIKE '%${value.toLowerCase()}%')`;
+    return `(LOWER(${tableName}.title) LIKE '%${value.toLowerCase()}%')`;
   } else if (filter == "searchByOverview" && typeof value == "string" && value.length > 0) {
-    return `(LOWER(movies.overview) LIKE '%${value.toLowerCase()}%')`;
+    return `(LOWER(${tableName}.overview) LIKE '%${value.toLowerCase()}%')`;
   } else if (filter == "adultContent" && value == false) {
     return `${columnNames[filter]} = '${value}'`;
   } else if (filter == "originalLanguages" && typeof value == "object" && value.length > 0) {
-    return `(SELECT movies.original_language = ANY('{${value}}'))`;
+    return `(SELECT ${tableName}.original_language = ANY('{${value}}'))`;
   } else if (
     filter == "minimumRating" ||
     filter == "minimumVoteCount" ||
@@ -155,7 +156,7 @@ const toQueryString = (
   ) {
     return `${columnNames[filter]} >= ${value}`;
   } else if (filter == "genres" && typeof value == "object" && value.length > 0) {
-    return `movies.genre_ids && ARRAY[${value}]`;
+    return `${tableName}.genre_ids && ARRAY[${value}]`;
   }
 
   return "";
