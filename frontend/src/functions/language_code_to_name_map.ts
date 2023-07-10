@@ -1,6 +1,7 @@
 const languageCodeToNameMap = new Map();
 
-languageCodeToNameMap.set("alpha2", "English");
+languageCodeToNameMap.set("en", "English");
+// languageCodeToNameMap.set("alpha2", "English");
 languageCodeToNameMap.set("aa", "Afar");
 languageCodeToNameMap.set("ab", "Abkhazian");
 languageCodeToNameMap.set("ae", "Avestan");
@@ -41,7 +42,6 @@ languageCodeToNameMap.set("dv", "Divehi; Dhivehi; Maldivian");
 languageCodeToNameMap.set("dz", "Dzongkha");
 languageCodeToNameMap.set("ee", "Ewe");
 languageCodeToNameMap.set("el", "Greek, Modern (1453-)");
-languageCodeToNameMap.set("en", "English");
 languageCodeToNameMap.set("eo", "Esperanto");
 languageCodeToNameMap.set("es", "Spanish; Castilian");
 languageCodeToNameMap.set("et", "Estonian");

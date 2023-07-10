@@ -1,21 +1,20 @@
-import axios from 'axios';
-import db from '../db/db.config';
-import { FiltersModel } from 'cs-348-project-shared';
-import { columnNames } from '../db/models/filter.model';
-
-import * as types from '../types';
+import axios from "axios";
+import db from "../db/db.config";
+import { FiltersModel } from "cs-348-project-shared";
+import { columnNames } from "../db/models/filter.model";
+import * as types from "../types";
 
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
   try {
     const options = {
-      method: 'GET',
-      url: 'https://api.themoviedb.org/3/discover/movie?include_adult=true&include_video=false&language=en-US&page=1&sort_by=popularity.desc',
+      method: "GET",
+      url: "https://api.themoviedb.org/3/discover/movie?include_adult=true&include_video=false&language=en-US&page=1&sort_by=popularity.desc",
       headers: {
-        accept: 'application/json',
+        accept: "application/json",
         Authorization:
-          'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ',
-      },
+          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ"
+      }
     };
     const response = await axios(options);
     const movies = [...response.data.results];
@@ -30,17 +29,18 @@ export async function getMovies(): Promise<any> {
   }
 }
 
-//Returns a movie with id from the movie database    
+//Returns a movie with id from the movie database
 export async function getMovieById(id: number): Promise<any> {
   try {
     const options = {
-      method: 'GET',
+      method: "GET",
       url: `https://api.themoviedb.org/3/movie/${id}?language=en-US`,
       headers: {
-        accept: 'application/json',
-        Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ'
+        accept: "application/json",
+        Authorization:
+          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MTZkZmE4MjhhMzMwYWMwN2M1NzgxOTQzZGVkMjQxZSIsInN1YiI6IjY0NmE3NWMwMzNhMzc2MDE1OGRhNTE1YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.tK2udOlPyClGoNtn_RvZOFWJtg_6uLrXrBPgy0DB_tQ"
       }
-    }
+    };
     return await axios(options);
   } catch (err) {
     return err;
@@ -101,14 +101,32 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
 }
 
 //Searches for movies based on filter parameters
-export async function searchMovies(filters: FiltersModel): Promise<any> {
+export async function searchMovies(
+  uid: number,
+  pageNumber: number,
+  pageSize: number,
+  filters: FiltersModel
+): Promise<any> {
   try {
     const filterCondition = Object.keys(filters)
       .map((key) => {
-        return toQueryString(key, filters[key as keyof typeof filters]);
+        return toQueryString("movies", key, filters[key as keyof typeof filters]);
       })
-      .join(' AND ');
-    const query = `SELECT * FROM movies WHERE` + filterCondition + ';';
+      .filter((el) => el)
+      .join(" AND ");
+
+    const sortByMap = {
+      Title: "title",
+      Popularity: "popularity",
+      Rating: "vote_average"
+    };
+
+    const query = `SELECT movies.*, reviews.uid, reviews.rating, reviews.description FROM (movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
+                                 LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid} 
+                            WHERE ${filterCondition} ORDER BY movies.${
+      sortByMap[filters.sortBy]
+    } DESC LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
+
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
@@ -117,28 +135,31 @@ export async function searchMovies(filters: FiltersModel): Promise<any> {
 }
 
 const toQueryString = (
+  tableName: string,
   filter: string,
-  value: number | string | boolean | number[] | string[] | undefined,
+  value: number | string | boolean | number[] | string[] | undefined
 ): string => {
-  if (filter == 'searchByTitleText' || filter == 'searchByOriginalTitleText') {
+  if (filter == "searchByTitleText" || filter == "searchByOriginalTitleText") {
     return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
-  } else if (filter == 'searchByOverview') {
-    return `('${value}' LIKE '%' || LOWER(Movie.overview) || '%')`;
-  } else if (filter == 'adultContent' && value == false) {
+  } else if (filter == "searchText" && typeof value == "string" && value.length > 0) {
+    return `(LOWER(${tableName}.title) LIKE '%${value.toLowerCase()}%')`;
+  } else if (filter == "searchByOverview" && typeof value == "string" && value.length > 0) {
+    return `(LOWER(${tableName}.overview) LIKE '%${value.toLowerCase()}%')`;
+  } else if (filter == "adultContent" && value == false) {
     return `${columnNames[filter]} = '${value}'`;
-  } else if (filter == 'originalLanguages') {
-    return `(SELECT Movie.original_language = ANY('{${value}}'))`;
+  } else if (filter == "originalLanguages" && typeof value == "object" && value.length > 0) {
+    return `(SELECT ${tableName}.original_language = ANY('{${value}}'))`;
   } else if (
-    filter == 'minimumRating' ||
-    filter == 'minimumVoteCount' ||
-    filter == 'minimumPopularity'
+    filter == "minimumRating" ||
+    filter == "minimumVoteCount" ||
+    filter == "minimumPopularity"
   ) {
     return `${columnNames[filter]} >= ${value}`;
-  } else if (filter == 'genres' && typeof value == 'object') {
-    return `Movie.genre_ids && ARRAY[${value}]`;
+  } else if (filter == "genres" && typeof value == "object" && value.length > 0) {
+    return `${tableName}.genre_ids && ARRAY[${value}]`;
   }
 
-  return '';
+  return "";
 };
 
 export default {
