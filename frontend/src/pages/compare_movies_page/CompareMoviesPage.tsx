@@ -69,9 +69,7 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 				},
 			}).then((response: any): void => {
 				setMovieList(response.data);
-				console.log(response.data);
 			}).catch((error: any): void => {
-				console.log(error);
 				throw error;
 			});
 		};

@@ -42,11 +42,9 @@ movieRouter.get("/recommended", async (req, res) => {
 movieRouter.get("/compare", async (req, res) => {
   try {
     if (typeof req.query.userId == "string") {
-      console.log(req.query);
       const userId = req.query.userId;
       const users = req.query.usernames;
       const filters: FiltersModel = await JSON.parse(typeof req.query.filters == "string" ? req.query.filters : "{}");
-      console.log(filters);
       const movies = await getMoviesByUsersComparison(users as string[], filters, userId as string);
       res.status(200).json(parseMovies(movies));
     } else {
@@ -78,7 +76,6 @@ movieRouter.get("/", async (req, res) => {
       throw new Error("Invalid query parameters");
     }
   } catch (err) {
-    console.log(err);
     res.status(500).send(err);
   }
 });

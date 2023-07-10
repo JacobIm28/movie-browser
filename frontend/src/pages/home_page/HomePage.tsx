@@ -61,7 +61,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					}
 				})
 				.catch((error) => {
-					console.log(error);
+					throw error;
 				})
 				.finally(() => {
 					setLoading(false);
@@ -86,7 +86,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			const response = await axios(options);
 			return response.data;
 		} catch (error) {
-			console.log(error);
+			throw error;
 		}
 	};
 
@@ -95,7 +95,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			const movies = await getMovies();
 			setMovieList(movies);
 		} catch (error) {
-			console.log(error);
+			throw error;
 		}
 	};
 

@@ -136,7 +136,6 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
           LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = ${uid}
     )
     SELECT * FROM revised_movies ` + (filterCondition ? `WHERE ${filterCondition} ` : '') + `LIMIT 100;`;
-    console.log(query);
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
