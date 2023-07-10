@@ -10,7 +10,9 @@ import { SortType } from "cs-348-project-shared";
 import { LanguageTuple } from "../../types/LanguageTuple";
 import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
 import { languageCodeListToLanguageTupleList } from "../../functions/language_code_to_language_tuple";
-import { languageTupleListToLanguageCodeList } from "../../functions/language_code_tuple_to_language";
+import {
+	languageTupleToLanguageCode,
+} from "../../functions/language_code_tuple_to_language";
 import { FilterNumberParameter } from "./filter_number_parameter/FilterNumberParameter";
 import "./FiltersSection.scss";
 
@@ -157,10 +159,9 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					onChange={(languageTupleList: LanguageTuple[]): void => {
 						props.setFilters({
 							...props.filters,
-							originalLanguages:
-								languageTupleListToLanguageCodeList(
-									languageTupleList
-								),
+							originalLanguages: languageTupleList.map((el) =>
+								languageTupleToLanguageCode(el)
+							),
 						});
 					}}
 					labelledBy="Original Languages"

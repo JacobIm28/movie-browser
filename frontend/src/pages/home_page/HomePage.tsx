@@ -19,14 +19,15 @@ import { SettingsSliceState } from "../../store/settings_slice/settingsSliceType
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
 import "./HomePage.scss";
-import { axiosInstance } from "../../services/AxiosService";
+import axios from "axios";
+import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
 
 	const [movieList, setMovieList] = useState<GetMovieResponse>([]);
 	const [filters, setFilters] = useState<FiltersModel>({
-		sortBy: SortType.Title,
+		sortBy: SortType.Popularity,
 		searchText: "",
 		originalLanguages: [],
 		adultContent: false,
@@ -46,33 +47,61 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			return storeState.settings;
 		}
 	);
+	const userState: UserSliceState = useAppSelector(
+		(storeState: RootState): UserSliceState => {
+			return storeState.user;
+		}
+	);
 
 	const [loading, setLoading] = useState<boolean>(false);
 
 	useEffect(() => {
-		// getDefaultMovies();
-	}, [currentPage]);
+		setLoading(true);
+		if (userState.uid) {
+			getMovies()
+				.then((movies) => {
+					if (movies) {
+						setMovieList([...movies]);
+					}
+				})
+				.catch((error) => {
+					console.log(error);
+				})
+				.finally(() => {
+					setLoading(false);
+				});
+		}
+	}, [currentPage, userState]);
 
-	const handleSearch = async () => {
+	const getMovies = async () => {
 		try {
 			setLoading(true);
-			const response = await axiosInstance.get("/movies");
-      console.log(response);
-      const movies = response.data;
-			setMovieList(movies);
-			setLoading(false);
+			const options = {
+				method: "GET",
+				url: `http://localhost:3000/movies?uid=${
+					userState.uid
+				}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
+					filters
+				)}`,
+				headers: {
+					accept: "application/json",
+				},
+			};
+			const response = await axios(options);
+			return response.data;
 		} catch (error) {
 			console.log(error);
 		}
 	};
 
-	// const getDefaultMovies = async () => {
-	//   setLoading(true);
-	//   const response = await getDefaultMovies();
-	//   console.log(response);
-	//   // setMovieList(response);
-	//   setLoading(false);
-	// };
+	const handleSearch = async () => {
+		try {
+			const movies = await getMovies();
+			setMovieList(movies);
+		} catch (error) {
+			console.log(error);
+		}
+	};
 
 	return (
 		<div className="home-page__div">
