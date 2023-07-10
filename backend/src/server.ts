@@ -12,10 +12,7 @@ const port = 3000;
 const allowedOrigins = ["http://localhost:8080", "http://localhost:3000"];
 
 const corsOptions = cors({
-  // origin: [`http://localhost:${port}`],
   origin: function (origin, callback) {
-    // allow requests with no origin
-    // (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
     if (allowedOrigins.indexOf(origin) === -1) {
       const msg =
@@ -31,11 +28,6 @@ const app = express();
 app.use(corsOptions);
 app.use(express.json());
 app.use(middleware.authChecker);
-app.use(function (req, res, next) {
-  res.header("Access-Control-Allow-Origin", "http://localhost:8080");
-  // res.header("Access-Control-Allow-Origin", "*");
-  next();
-});
 
 app.use("/movies", movieRouter);
 app.use("/users", userRouter);
