@@ -156,24 +156,9 @@ const toQueryString = (
   return "";
 };
 
-// export async function getDefaultMovies(): Promise<any> {
-//   try {
-//     console.log("Fetching movies...");
-//     const query = `SELECT * FROM movies ORDER BY popularity DESC LIMIT 100 `;
-//     const result = await db.query(query);
-//     console.log(result);
-//     return result.rows;
-//   } catch (err) {
-//     console.log(err);
-//     return err;
-//   }
-// }
-
 export default {
   getMovies,
-  // getMovieById,
   getMovieByIdFromDB,
   searchMovies,
   getRecommendedMovies
-  // getDefaultMovies
 };
