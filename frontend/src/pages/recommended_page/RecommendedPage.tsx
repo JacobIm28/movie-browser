@@ -7,6 +7,7 @@ import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
+import { axiosInstance } from "../../services/AxiosService";
 
 const RecommendedPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -19,76 +20,32 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 	);
 
 	useEffect((): void => {
-		/**
-		 * Dummy Data
-		 */
-		setMovieList([
-			{
-				id: 603692,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
+		if(!userState.uid){
+			if(window.localStorage.getItem(`recommended + ${userState.uid}`)){
+				window.localStorage.removeItem(`recommended + ${userState.uid}`);
+			}
+			return;
+		};
+		if(window.localStorage.getItem(`recommended + ${userState.uid}`)){
+			setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
+			return;
+		}
+		axiosInstance({
+			method: "GET",
+			url: `/movies/recommended?userId=${userState.uid}`,
+			headers: {
+				Authorization: `Bearer ${userState.accessToken}`,
 			},
-			{
-				id: 603693,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: true,
-			},
-			{
-				id: 603694,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
-			},
-			{
-				id: 603695,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				personalRating: 5,
-				favourite: false,
-			},
-		]);
+		}).then((response: any): void => {
+			window.localStorage.setItem(`recommended + ${userState.uid}`, JSON.stringify(response.data));
+		}).catch((error: any): void => {
+			throw error;
+		});
 	}, [currentPage]);
+
+	useEffect((): void => {
+		setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
+	});
 
 	return (
 		<div className="recommended-page__div">

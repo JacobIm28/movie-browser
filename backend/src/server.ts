@@ -6,21 +6,28 @@ import {
   setupDb,
 } from './db/db.setup';
 import { userRouter } from './routers/user'
+import { movieRouter } from './routers/movieRouter'
 import middleware from './middleware';
-
-const corsOptions = cors({
-  origin: ['http://localhost:8080'],
-});
+import { createProxyMiddleware } from 'http-proxy-middleware';
 dotenv.config();
 
 const app = express();
-app.use(corsOptions);
+app.use(cors());
 app.use(express.json());
 app.use(middleware.authChecker);
 
 app.get('/movies', movieUtils.getMovies);
 
 app.use('/users', userRouter);
+app.use('/movies', movieRouter);
+app.use('/api', createProxyMiddleware({ 
+  target: 'http://localhost:8080/', //original url
+  changeOrigin: true, 
+  //secure: false,
+  onProxyRes: function (proxyRes: any, req: any, res: any) {
+     proxyRes.headers['Access-Control-Allow-Origin'] = '*';
+  }
+}));
 
 setupDb().then(() => {
   console.log('Database setup complete');
