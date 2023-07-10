@@ -1,15 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
 import {
 	CompareMovieOptionsModel,
 	FiltersModel,
-	GetCompareMoviesResponse,
 	MovieModel,
 	SortType,
 	GetMovieResponse,
 } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
-import { CompareMovieItem } from "../../components/compare_movie_item/CompareMovieItem";
 import "./CompareMoviesPage.scss";
 import { ChooseUsernamesSection } from "../../components/choose_usernames_section/ChooseUsernamesSection";
 import { TempIdStringPair } from "../../types/TempIdStringPair";

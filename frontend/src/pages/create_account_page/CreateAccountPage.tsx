@@ -120,22 +120,26 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 
 							await axiosInstance
 								.post("users/createaccount", requestData)
-								.then((response: AxiosResponse): void => {
-									const responseData: PostCreateAccountResponse =
-										response.data as PostCreateAccountResponse;
-									dispatch(
-										userSliceActions.setUser({
-											accessToken: responseData.token,
-											username: username,
-											uid: responseData.uid,
-										} as UserSliceState)
-									);
-									localStorage.setItem(
-										"accessToken",
-										responseData.token
-									);
-									navigate("/");
-								})
+								.then(
+									(
+										response: AxiosResponse<PostCreateAccountResponse>
+									): void => {
+										const responseData: PostCreateAccountResponse =
+											response.data as PostCreateAccountResponse;
+										dispatch(
+											userSliceActions.setUser({
+												accessToken: responseData.token,
+												username: username,
+												uid: responseData.uid,
+											} as UserSliceState)
+										);
+										localStorage.setItem(
+											"accessToken",
+											responseData.token
+										);
+										navigate("/");
+									}
+								)
 								// eslint-disable-next-line @typescript-eslint/no-unused-vars
 								.catch((e: AxiosError): void => {
 									setSubtext(

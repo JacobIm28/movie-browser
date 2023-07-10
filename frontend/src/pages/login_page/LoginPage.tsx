@@ -71,23 +71,27 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 
 							await axiosInstance
 								.post("users/login", loginRequest)
-								.then((response: AxiosResponse): void => {
-									const responseData: PostLoginResponse =
-										response.data as PostLoginResponse;
+								.then(
+									(
+										response: AxiosResponse<PostLoginResponse>
+									): void => {
+										const responseData: PostLoginResponse =
+											response.data as PostLoginResponse;
 
-									dispatch(
-										userSliceActions.setUser({
-											accessToken: responseData.token,
-											username: username,
-											uid: responseData.uid,
-										} as UserSliceState)
-									);
-									localStorage.setItem(
-										"accessToken",
-										responseData.token
-									);
-									navigate("/");
-								})
+										dispatch(
+											userSliceActions.setUser({
+												accessToken: responseData.token,
+												username: username,
+												uid: responseData.uid,
+											} as UserSliceState)
+										);
+										localStorage.setItem(
+											"accessToken",
+											responseData.token
+										);
+										navigate("/");
+									}
+								)
 								.catch((e: AxiosError): void => {
 									setSubtext(e.message);
 								});

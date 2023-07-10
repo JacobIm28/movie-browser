@@ -11,9 +11,8 @@
 
 @mixin genres-container__div-common {
 	display: flex;
-	flex-direction: row;
+	flex-flow: row wrap;
 	justify-content: center;
-	flex-wrap: wrap;
 	width: 100%;
 }
 

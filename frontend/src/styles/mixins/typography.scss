@@ -5,10 +5,14 @@
 	@if ($light-dark-mode == "light") {
 		font-size: medium;
 		color: light-mode-colors.$secondary-text-on-light-color;
-	} @else if ($light-dark-mode == "dark") {
+	}
+
+ @else if ($light-dark-mode == "dark") {
 		font-size: medium;
 		color: dark-mode-colors.$secondary-text-on-light-color;
-	} @else {
+	}
+
+ @else {
 		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }

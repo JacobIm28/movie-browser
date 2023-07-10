@@ -15,7 +15,9 @@
 		@include responsive.width-is(large) {
 			width: 60vw;
 		}
-	} @else {
+	}
+
+ @else {
 		width: 95vw;
 
 		@include responsive.width-is(small) {
