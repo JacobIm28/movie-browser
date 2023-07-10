@@ -95,6 +95,35 @@ export async function getRecommendedMovies(user: types.IUser): Promise<any> {
   }
 }
 
+export async function getMoviesByUsersComparison(users: string[], filters: FiltersModel, uid: string): Promise<any> {
+  try {
+    const query = `WITH same_movies AS (
+      SELECT m.*, r.uid
+      FROM reviews r
+      FULL OUTER JOIN users u ON u.uid = r.uid 
+      FULL OUTER JOIN movies m ON m.id = r.id 
+      WHERE u.username = 'Jacob Im' OR u.username = 'sam1ral1' OR u.username = 'user1'
+    ),
+    filtered_movies AS (
+    SELECT DISTINCT ON (id) id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count
+    FROM same_movies
+    WHERE id IN (
+      SELECT id from same_movies 
+      GROUP BY id
+      HAVING count(*) > 1
+    )),
+    revised_movies AS (
+          SELECT DISTINCT fm.*, r.rating, (f.uid IS NOT NULL) AS favourite
+          FROM filtered_movies AS fm
+          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
+          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
+        )
+    SELECT * FROM revised_movies LIMIT 100;`;
+  } catch (err) {
+    return err;
+  }
+}
+
 //Searches for movies based on filter parameters
 export async function searchMovies(filters: FiltersModel): Promise<any> {
   try {
