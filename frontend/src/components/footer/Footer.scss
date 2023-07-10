@@ -4,7 +4,7 @@
 
 .light-mode {
 	.footer__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set(bottombar);
 
 		margin: 1%;
 
@@ -17,7 +17,7 @@
 
 .dark-mode {
 	.footer__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set(bottombar);
 
 		margin: 1%;
 

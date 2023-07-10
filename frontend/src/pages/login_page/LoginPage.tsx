@@ -11,6 +11,7 @@ import { PostLoginRequest, PostLoginResponse } from "cs-348-project-shared";
 import "./LoginPage.scss";
 import { useAppDispatch } from "../../store/hooks";
 import { userSliceActions } from "../../store/user_slice/userSlice";
+import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 
 const LoginPage: FunctionComponent = (): ReactElement => {
 	const navigate: NavigateFunction = useNavigate();
@@ -76,10 +77,10 @@ const LoginPage: FunctionComponent = (): ReactElement => {
 
 									dispatch(
 										userSliceActions.setUser({
-											token: responseData.token,
+											accessToken: responseData.token,
 											username: username,
 											uid: responseData.uid,
-										})
+										} as UserSliceState)
 									);
 									localStorage.setItem(
 										"accessToken",

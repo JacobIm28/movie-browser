@@ -12,7 +12,11 @@ import { languageCodeToNameMap } from "../../functions/language_code_to_name_map
 import { languageCodeListToLanguageTupleList } from "../../functions/language_code_to_language_tuple";
 import { languageTupleListToLanguageCodeList } from "../../functions/language_code_tuple_to_language";
 import { FilterNumberParameter } from "./filter_number_parameter/FilterNumberParameter";
+import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
+import { RootState } from "../../store";
+import { useAppSelector } from "../../store/hooks";
 import "./FiltersSection.scss";
+import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
 
 const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 	props: FiltersSectionProps
@@ -26,44 +30,29 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 		genreOptions.push({ value: key, label: value });
 	});
 
+	const [showFiltersSection, setShowFiltersSection] =
+		useState<boolean>(false);
+
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
+	const settingsState: SettingsSliceState = useAppSelector(
+		(storeState: RootState) => {
+			return storeState.settings;
+		}
+	);
+
 	return (
 		<div className="filters-section__div">
-			<p className="title__p">Filters:</p>
-			<div className="outer-container__div">
-				<p className="descriptor__p">Sort By:</p>
-				<div className="row-container__div">
-					{[SortType.Title, SortType.Popularity, SortType.Rating].map(
-						(sortTypeItem: SortType): ReactElement => {
-							return (
-								<button
-									key={sortTypeItem}
-									className={
-										props.filters.sortBy === sortTypeItem
-											? "selection-selected__button"
-											: "selection-unselected__button"
-									}
-									onClick={(): void => {
-										props.setFilters({
-											...props.filters,
-											sortBy: sortTypeItem,
-										});
-									}}>
-									{sortTypeItem}
-								</button>
-							);
-						}
-					)}
-				</div>
-			</div>
-			<div className="outer-container__div">
-				<p className="descriptor__p">Search:</p>
+			<div className="search-row__div">
 				<input
-					className="textbox__input"
+					className="search-textbox__input"
 					type="text"
-					value={props.filters.searchText}
+					value={
+						useAdvancedTextSearch
+							? `Title: ${props.filters.searchByTitleText} Original Title: ${props.filters.searchByOriginalTitleText} Overview: ${props.filters.searchByOverview}`
+							: props.filters.searchText
+					}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
 						props.setFilters({
 							...props.filters,
@@ -73,177 +62,265 @@ const FiltersSection: FunctionComponent<FiltersSectionProps> = (
 					placeholder="Search Text"
 					disabled={useAdvancedTextSearch}
 				/>
+				<button
+					className="show-filters__button"
+					onClick={(): void => {
+						setShowFiltersSection(!showFiltersSection);
+					}}>
+					{settingsState.darkmode ? (
+						<img
+							className="button-icon__img"
+							src={DarkModeTuneFill400}></img>
+					) : (
+						<img
+							className="button-icon__img"
+							src={LightModeTuneFill400}></img>
+					)}
+				</button>
 			</div>
+			{showFiltersSection && (
+				<div className="content__div">
+					<p className="title__p">Filters:</p>
+					<div className="outer-container__div">
+						<p className="descriptor__p">Sort By:</p>
+						<div className="row-container__div">
+							{[
+								SortType.Title,
+								SortType.Popularity,
+								SortType.Rating,
+							].map((sortTypeItem: SortType): ReactElement => {
+								return (
+									<button
+										key={sortTypeItem}
+										className={
+											props.filters.sortBy ===
+											sortTypeItem
+												? "selection-selected__button"
+												: "selection-unselected__button"
+										}
+										onClick={(): void => {
+											props.setFilters({
+												...props.filters,
+												sortBy: sortTypeItem,
+											});
+										}}>
+										{sortTypeItem}
+									</button>
+								);
+							})}
+						</div>
+					</div>
+					<div className="outer-container__div">
+						<p className="descriptor__p">Search:</p>
+						<input
+							className="textbox__input"
+							type="text"
+							value={props.filters.searchText}
+							onChange={(
+								e: ChangeEvent<HTMLInputElement>
+							): void =>
+								props.setFilters({
+									...props.filters,
+									searchText: e.target.value,
+								})
+							}
+							placeholder="Search Text"
+							disabled={useAdvancedTextSearch}
+						/>
+					</div>
 
-			<button
-				className="toggle__button"
-				onClick={(): void => {
-					if (!useAdvancedTextSearch) {
-						props.setFilters({
-							...props.filters,
-							searchText: "",
-							searchByTitleText: undefined,
-							searchByOriginalTitleText: undefined,
-							searchByOverview: undefined,
-						});
-					} else {
-						props.setFilters({
-							...props.filters,
-							searchText: undefined,
-							searchByTitleText: "",
-							searchByOriginalTitleText: "",
-							searchByOverview: "",
-						});
-					}
-					setUseAdvancedTextSearch(!useAdvancedTextSearch);
-				}}>
-				{useAdvancedTextSearch
-					? "Don't Use Advanced Text Search"
-					: "Use Advanced Text Search"}
-			</button>
+					<button
+						className="toggle__button"
+						onClick={(): void => {
+							if (!useAdvancedTextSearch) {
+								props.setFilters({
+									...props.filters,
+									searchText: "",
+									searchByTitleText: undefined,
+									searchByOriginalTitleText: undefined,
+									searchByOverview: undefined,
+								});
+							} else {
+								props.setFilters({
+									...props.filters,
+									searchText: undefined,
+									searchByTitleText: "",
+									searchByOriginalTitleText: "",
+									searchByOverview: "",
+								});
+							}
+							setUseAdvancedTextSearch(!useAdvancedTextSearch);
+						}}>
+						{useAdvancedTextSearch
+							? "Don't Use Advanced Text Search"
+							: "Use Advanced Text Search"}
+					</button>
 
-			{useAdvancedTextSearch && (
-				<div className="subsection-container__div">
-					<p className="descriptor__p">Search by title:</p>
-					<input
-						className="textbox__input"
-						type="text"
-						value={props.filters.searchByTitleText}
-						placeholder="Search by Title"
-						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+					{useAdvancedTextSearch && (
+						<div className="subsection-container__div">
+							<p className="descriptor__p">Search by title:</p>
+							<input
+								className="textbox__input"
+								type="text"
+								value={props.filters.searchByTitleText}
+								placeholder="Search by Title"
+								onChange={(
+									e: ChangeEvent<HTMLInputElement>
+								): void =>
+									props.setFilters({
+										...props.filters,
+										searchByTitleText: e.target.value,
+									})
+								}
+							/>
+							<p className="descriptor__p">
+								Search by original title:
+							</p>
+							<input
+								className="textbox__input"
+								type="text"
+								value={props.filters.searchByOriginalTitleText}
+								placeholder="Search by Original Title"
+								onChange={(
+									e: ChangeEvent<HTMLInputElement>
+								): void =>
+									props.setFilters({
+										...props.filters,
+										searchByOriginalTitleText:
+											e.target.value,
+									})
+								}
+							/>
+							<p className="descriptor__p">Search by overview:</p>
+							<input
+								className="textbox__input"
+								type="text"
+								value={props.filters.searchByOverview}
+								placeholder="Search by Overview"
+								onChange={(
+									e: ChangeEvent<HTMLInputElement>
+								): void =>
+									props.setFilters({
+										...props.filters,
+										searchByOverview: e.target.value,
+									})
+								}
+							/>
+						</div>
+					)}
+
+					<div className="outer-container__div">
+						<p className="descriptor__p">Original Languages:</p>
+						<MultiSelect
+							className="multiselect"
+							options={languageOptions}
+							value={languageCodeListToLanguageTupleList(
+								props.filters.originalLanguages
+							)}
+							onChange={(
+								languageTupleList: LanguageTuple[]
+							): void => {
+								props.setFilters({
+									...props.filters,
+									originalLanguages:
+										languageTupleListToLanguageCodeList(
+											languageTupleList
+										),
+								});
+							}}
+							labelledBy="Original Languages"
+						/>
+					</div>
+					<div className="outer-container__div">
+						<p className="descriptor__p">Adult Content:</p>
+						<div className="row-container__div">
+							<button
+								className={
+									props.filters.adultContent
+										? "selection-unselected__button"
+										: "selection-selected__button"
+								}
+								onClick={(): void => {
+									props.setFilters({
+										...props.filters,
+										adultContent: false,
+									});
+								}}>
+								Hide Adult Content
+							</button>
+							<button
+								className={
+									props.filters.adultContent
+										? "selection-selected__button"
+										: "selection-unselected__button"
+								}
+								onClick={(): void => {
+									props.setFilters({
+										...props.filters,
+										adultContent: true,
+									});
+								}}>
+								Show Adult Content
+							</button>
+						</div>
+					</div>
+					<FilterNumberParameter
+						numberParameterLabel="Minimum Rating"
+						numberParameter={props.filters.minimumRating}
+						setNumberParameter={(
+							newNumberParameter?: number
+						): void => {
 							props.setFilters({
 								...props.filters,
-								searchByTitleText: e.target.value,
-							})
-						}
+								minimumRating: newNumberParameter,
+							});
+						}}
 					/>
-					<p className="descriptor__p">Search by original title:</p>
-					<input
-						className="textbox__input"
-						type="text"
-						value={props.filters.searchByOriginalTitleText}
-						placeholder="Search by Original Title"
-						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+					<FilterNumberParameter
+						numberParameterLabel="Minimum Vote Count"
+						numberParameter={props.filters.minimumVoteCount}
+						setNumberParameter={(
+							newNumberParameter?: number
+						): void => {
 							props.setFilters({
 								...props.filters,
-								searchByOriginalTitleText: e.target.value,
-							})
-						}
+								minimumVoteCount: newNumberParameter,
+							});
+						}}
 					/>
-					<p className="descriptor__p">Search by overview:</p>
-					<input
-						className="textbox__input"
-						type="text"
-						value={props.filters.searchByOverview}
-						placeholder="Search by Overview"
-						onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+					<FilterNumberParameter
+						numberParameterLabel="Minimum Popularity"
+						numberParameter={props.filters.minimumPopularity}
+						setNumberParameter={(
+							newNumberParameter?: number
+						): void => {
 							props.setFilters({
 								...props.filters,
-								searchByOverview: e.target.value,
-							})
-						}
+								minimumPopularity: newNumberParameter,
+							});
+						}}
 					/>
+					<div className="outer-container__div">
+						<p className="descriptor__p">Genres</p>
+						<MultiSelect
+							className="multiselect"
+							options={genreOptions}
+							value={genreListToGenreTupleList(
+								props.filters.genres
+							)}
+							onChange={(genreTupleList: GenreTuple[]): void => {
+								props.setFilters({
+									...props.filters,
+									genres: genreTupleListToGenre(
+										genreTupleList
+									),
+								});
+							}}
+							labelledBy="Genres"
+						/>
+					</div>
 				</div>
 			)}
-
-			<div className="outer-container__div">
-				<p className="descriptor__p">Original Languages:</p>
-				<MultiSelect
-					className="multiselect"
-					options={languageOptions}
-					value={languageCodeListToLanguageTupleList(
-						props.filters.originalLanguages
-					)}
-					onChange={(languageTupleList: LanguageTuple[]): void => {
-						props.setFilters({
-							...props.filters,
-							originalLanguages:
-								languageTupleListToLanguageCodeList(
-									languageTupleList
-								),
-						});
-					}}
-					labelledBy="Original Languages"
-				/>
-			</div>
-			<div className="outer-container__div">
-				<p className="descriptor__p">Adult Content:</p>
-				<div className="row-container__div">
-					<button
-						className={
-							props.filters.adultContent
-								? "selection-unselected__button"
-								: "selection-selected__button"
-						}
-						onClick={(): void => {
-							props.setFilters({
-								...props.filters,
-								adultContent: false,
-							});
-						}}>
-						Hide Adult Content
-					</button>
-					<button
-						className={
-							props.filters.adultContent
-								? "selection-selected__button"
-								: "selection-unselected__button"
-						}
-						onClick={(): void => {
-							props.setFilters({
-								...props.filters,
-								adultContent: true,
-							});
-						}}>
-						Show Adult Content
-					</button>
-				</div>
-			</div>
-			<FilterNumberParameter
-				numberParameterLabel="Minimum Rating"
-				numberParameter={props.filters.minimumRating}
-				setNumberParameter={(newNumberParameter?: number): void => {
-					props.setFilters({
-						...props.filters,
-						minimumRating: newNumberParameter,
-					});
-				}}
-			/>
-			<FilterNumberParameter
-				numberParameterLabel="Minimum Vote Count"
-				numberParameter={props.filters.minimumVoteCount}
-				setNumberParameter={(newNumberParameter?: number): void => {
-					props.setFilters({
-						...props.filters,
-						minimumVoteCount: newNumberParameter,
-					});
-				}}
-			/>
-			<FilterNumberParameter
-				numberParameterLabel="Minimum Popularity"
-				numberParameter={props.filters.minimumPopularity}
-				setNumberParameter={(newNumberParameter?: number): void => {
-					props.setFilters({
-						...props.filters,
-						minimumPopularity: newNumberParameter,
-					});
-				}}
-			/>
-			<div className="outer-container__div">
-				<p className="descriptor__p">Genres</p>
-				<MultiSelect
-					className="multiselect"
-					options={genreOptions}
-					value={genreListToGenreTupleList(props.filters.genres)}
-					onChange={(genreTupleList: GenreTuple[]): void => {
-						props.setFilters({
-							...props.filters,
-							genres: genreTupleListToGenre(genreTupleList),
-						});
-					}}
-					labelledBy="Genres"
-				/>
-			</div>
 		</div>
 	);
 };

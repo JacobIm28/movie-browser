@@ -15,6 +15,7 @@
 
 		@mixin item-button-common {
 			font-size: medium;
+			min-width: 40px;
 
 			@include button.rounded-primary-button(light);
 		}
@@ -37,6 +38,7 @@
 
 		@mixin item-button-common {
 			font-size: medium;
+			min-width: 40px;
 
 			@include button.rounded-primary-button(dark);
 		}
