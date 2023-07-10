@@ -26,7 +26,7 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 			}
 			return;
 		};
-		if(window.localStorage.getItem(`recommended + ${userState.uid}`)){
+		if(window.localStorage.getItem(`recommended + ${userState.uid}`) && movieList.length === 0){
 			setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
 			return;
 		}
@@ -44,6 +44,7 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 	}, [currentPage]);
 
 	useEffect((): void => {
+		if(movieList && movieList.length > 0) return;
 		setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
 	});
 

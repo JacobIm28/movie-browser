@@ -52,7 +52,7 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
-		useEffect((): void => {
+		const handleCompareMovies = async () => {
 			if(!userState.uid || !chosenUsernames || !chosenUsernames[0].value) return;
 			axiosInstance({
 				method: "GET",
@@ -74,7 +74,8 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 				console.log(error);
 				throw error;
 			});
-		}, [currentPage]);
+		};
+
 	return (
 		<div className="compare-movies-page__div">
 			<ChooseUsernamesSection
@@ -93,10 +94,8 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 
 			<button
 				className="search-with-filters__button"
-				onClick={(): void =>
-					console.log("Should send API request with filters")
-				}>
-				Apply Filters
+				onClick={handleCompareMovies}>
+				Compare
 			</button>
 			<div className="movie-items-container__div">
 			{movieList.map((movieElement: MovieModel): ReactElement => {

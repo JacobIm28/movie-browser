@@ -106,8 +106,9 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
     if(filters !== undefined) {
       filterCondition = Object.keys(filters)
         .map((key) => {
-          return toQueryString(key, filters[key as keyof typeof filters]);
+          return toQueryString("revised_movies", key, filters[key as keyof typeof filters]);
         })
+        .filter((el) => el)
         .join(' AND ');
     }
     if(users.length < 1) {
