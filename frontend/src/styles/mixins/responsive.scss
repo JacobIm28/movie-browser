@@ -11,9 +11,7 @@ $widths: (
 		@media (min-width: map-get($widths, $breakpoint)) {
 			@content;
 		}
-	}
-
- @else {
+	} @else {
 		@error "Property #{breakpoint} must be small, medium, or large";
 	}
 }

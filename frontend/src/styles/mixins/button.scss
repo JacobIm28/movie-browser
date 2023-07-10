@@ -21,9 +21,7 @@
 		&:hover {
 			background-color: light-mode-colors.$tertiary-background-color;
 		}
-	}
-
- @else if ($light-dark-mode == "dark") {
+	} @else if ($light-dark-mode == "dark") {
 		@include rounded-primary-button-common;
 
 		color: dark-mode-colors.$primary-text-on-light-color;
@@ -33,9 +31,7 @@
 		&:hover {
 			background-color: dark-mode-colors.$tertiary-background-color;
 		}
-	}
-
- @else {
+	} @else {
 		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }
@@ -55,9 +51,7 @@
 			text-decoration: underline;
 			background-color: light-mode-colors.$primary-light-color;
 			border-color: light-mode-colors.$border-color;
-		}
-
- @else if ($selected-unselected == "unselected") {
+		} @else if ($selected-unselected == "unselected") {
 			@include rounded-selection-button-common;
 
 			color: light-mode-colors.$primary-text-on-light-color;
@@ -67,14 +61,10 @@
 			&:hover {
 				background-color: light-mode-colors.$tertiary-background-color;
 			}
-		}
-
- @else {
+		} @else {
 			@error "Property #{selected-unselected} must be selected or unselected";
 		}
-	}
-
- @else if ($light-dark-mode == "dark") {
+	} @else if ($light-dark-mode == "dark") {
 		@if ($selected-unselected == "selected") {
 			@include rounded-selection-button-common;
 
@@ -82,9 +72,7 @@
 			text-decoration: underline;
 			background-color: dark-mode-colors.$primary-light-color;
 			border-color: dark-mode-colors.$border-color;
-		}
-
- @else if ($selected-unselected == "unselected") {
+		} @else if ($selected-unselected == "unselected") {
 			@include rounded-selection-button-common;
 
 			color: dark-mode-colors.$primary-text-on-light-color;
@@ -94,14 +82,10 @@
 			&:hover {
 				background-color: dark-mode-colors.$tertiary-background-color;
 			}
-		}
-
- @else {
+		} @else {
 			@error "Property #{selected-unselected} must be selected or unselected";
 		}
-	}
-
- @else {
+	} @else {
 		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }

@@ -13,12 +13,12 @@ import { MovieModel } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { FiltersSection } from "../../components/filters_section/FiltersSection";
 import { MovieItem } from "../../components/movie_item/MovieItem";
-import "./HomePage.scss";
-import axios from "axios";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
 import { useAppSelector } from "../../store/hooks";
+import "./HomePage.scss";
+import { axiosInstance } from "../../services/AxiosService";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -51,7 +51,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	const [loading, setLoading] = useState<boolean>(false);
 
-	useEffect(() => {
+	useEffect((): void => {
 		setLoading(true);
 		if (userState.uid) {
 			getMovies()
@@ -74,7 +74,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			setLoading(true);
 			const options = {
 				method: "GET",
-				url: `http://localhost:3000/movies?uid=${
+				url: `movies?uid=${
 					userState.uid
 				}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
 					filters
@@ -83,7 +83,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 					accept: "application/json",
 				},
 			};
-			const response = await axios(options);
+			const response = await axiosInstance(options);
 			return response.data;
 		} catch (error) {
 			throw error;

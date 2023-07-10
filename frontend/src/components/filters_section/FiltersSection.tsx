@@ -11,7 +11,7 @@ import { LanguageTuple } from "../../types/LanguageTuple";
 import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
 import { languageCodeListToLanguageTupleList } from "../../functions/language_code_to_language_tuple";
 import {
-  languageTupleListToLanguageCodeList,
+	languageTupleListToLanguageCodeList,
 	languageTupleToLanguageCode,
 } from "../../functions/language_code_tuple_to_language";
 import { FilterNumberParameter } from "./filter_number_parameter/FilterNumberParameter";

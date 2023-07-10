@@ -30,9 +30,7 @@
 			background-color: light-mode-colors.$primary-background-color;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-	}
-
- @else if ($light-dark-mode == "dark") {
+	} @else if ($light-dark-mode == "dark") {
 		@include rounded-textbox-common;
 
 		background-color: dark-mode-colors.$secondary-background-color;
@@ -43,9 +41,7 @@
 			background-color: dark-mode-colors.$primary-background-color;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-	}
-
- @else {
+	} @else {
 		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }
@@ -62,9 +58,7 @@
 			background-color: light-mode-colors.$primary-background-color;
 			color: light-mode-colors.$secondary-text-on-light-color;
 		}
-	}
-
- @else if ($light-dark-mode == "dark") {
+	} @else if ($light-dark-mode == "dark") {
 		@include rounded-number-textbox-common;
 
 		background-color: dark-mode-colors.$secondary-background-color;
@@ -75,9 +69,7 @@
 			background-color: dark-mode-colors.$primary-background-color;
 			color: dark-mode-colors.$secondary-text-on-light-color;
 		}
-	}
-
- @else {
+	} @else {
 		@error "Property #{light-dark-mode} must be light or dark";
 	}
 }
