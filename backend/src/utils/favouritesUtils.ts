@@ -22,7 +22,7 @@ export async function deleteFavourite(uid: number, id: number): Promise<any> {
   }
 }
 
-export async function getUserFavourites(uid: number): Promise<any> {
+export async function getUserFavourites(uid: string): Promise<any> {
   try {
     const query = `SELECT * FROM Favourites WHERE uid = ${uid}`;
     const result = await db.query(query);

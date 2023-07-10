@@ -6,26 +6,14 @@ import { setupDb } from "./db/db.setup";
 import { userRouter } from "./routers/user";
 import middleware from "./middleware";
 import { movieRouter } from "./routers/movieRouter";
+import { createProxyMiddleware } from 'http-proxy-middleware';
 
 const port = 3000;
 
-const allowedOrigins = ["http://localhost:8080", "http://localhost:3000"];
-
-const corsOptions = cors({
-  origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) === -1) {
-      const msg =
-        "The CORS policy for this site does not " + "allow access from the specified Origin.";
-      return callback(new Error(msg), false);
-    }
-    return callback(null, true);
-  }
-});
 dotenv.config();
 
 const app = express();
-app.use(corsOptions);
+app.use(cors());
 app.use(express.json());
 app.use(middleware.authChecker);
 
@@ -39,6 +27,16 @@ setupDb()
   .catch((e) => {
     console.log(e);
   });
+app.use('/users', userRouter);
+app.use('/movies', movieRouter);
+app.use('/api', createProxyMiddleware({ 
+  target: 'http://localhost:8080/', //original url
+  changeOrigin: true, 
+  //secure: false,
+  onProxyRes: function (proxyRes: any, req: any, res: any) {
+     proxyRes.headers['Access-Control-Allow-Origin'] = '*';
+  }
+}));
 
 app.listen(port, () => {
   console.log("Server is listening on port " + port);
