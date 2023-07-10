@@ -16,7 +16,7 @@ export const HelloWorld: FunctionComponent = (): ReactElement => {
 				setDisplayText(JSON.stringify(response.data));
 			})
 			.catch((error) => {
-				console.log(error);
+				throw error;
 			});
 	}, []);
 

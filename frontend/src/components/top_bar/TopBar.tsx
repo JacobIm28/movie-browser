@@ -23,8 +23,6 @@ const TopBar: FunctionComponent = (): ReactElement => {
 	);
 	const dispatch = useAppDispatch();
 
-	console.log(userState);
-
 	return (
 		<div className="top-bar__div">
 			<div className="left-right-container__div">
