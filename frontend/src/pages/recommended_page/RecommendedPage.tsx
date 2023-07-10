@@ -20,18 +20,30 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 	);
 
 	useEffect((): void => {
-		if(!userState.uid) return;
+		if(!userState.uid){
+			if(window.localStorage.getItem(`recommended + ${userState.uid}`)){
+				window.localStorage.removeItem(`recommended + ${userState.uid}`);
+			}
+			return;
+		};
+		if(window.localStorage.getItem(`recommended + ${userState.uid}`)){
+			setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
+			return;
+		}
 		axiosInstance({
 			method: "GET",
 			url: `/movies/recommended?userId=${userState.uid}`,
-			//Will uncomment the bottom when userState.accessToken is not undefined/fixed
-			// headers: {
-			// 	Authorization: `Bearer ${userState.accessToken}`,
-			// },
+			headers: {
+				Authorization: `Bearer ${userState.accessToken}`,
+			},
 		}).then((response: any): void => {
-			setMovieList(response.data);
+			window.localStorage.setItem(`recommended + ${userState.uid}`, JSON.stringify(response.data));
 		});
 	}, [currentPage]);
+
+	useEffect((): void => {
+		setMovieList(JSON.parse(window.localStorage.getItem(`recommended + ${userState.uid}`) || "[]"));
+	});
 
 	return (
 		<div className="recommended-page__div">
