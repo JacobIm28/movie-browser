@@ -1,5 +1,4 @@
 import React, {
-	ChangeEvent,
 	FunctionComponent,
 	ReactElement,
 	useEffect,
@@ -14,13 +13,12 @@ import { MovieModel } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { FiltersSection } from "../../components/filters_section/FiltersSection";
 import { MovieItem } from "../../components/movie_item/MovieItem";
-import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
-import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
-import { RootState } from "../../store";
-import { useAppSelector } from "../../store/hooks";
 import "./HomePage.scss";
 import axios from "axios";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
+import { RootState } from "../../store";
+import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
+import { useAppSelector } from "../../store/hooks";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -36,8 +34,6 @@ const HomePage: FunctionComponent = (): ReactElement => {
 		minimumPopularity: undefined,
 		genres: [],
 	});
-	const [showFiltersSection, setShowFiltersSection] =
-		useState<boolean>(false);
 
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
@@ -105,48 +101,12 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	return (
 		<div className="home-page__div">
-			<div className="search-row__div">
-				<input
-					className="search-textbox__input"
-					type="text"
-					value={
-						useAdvancedTextSearch
-							? `Title: ${filters.searchByTitleText} Original Title: ${filters.searchByOriginalTitleText} Overview: ${filters.searchByOverview}`
-							: filters.searchText
-					}
-					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
-						setFilters({
-							...filters,
-							searchText: e.target.value,
-						})
-					}
-					placeholder="Search Text"
-					disabled={useAdvancedTextSearch}
-				/>
-				<button
-					className="show-filters__button"
-					onClick={(): void => {
-						setShowFiltersSection(!showFiltersSection);
-					}}>
-					{settingsState.darkmode ? (
-						<img
-							className="button-icon__img"
-							src={DarkModeTuneFill400}></img>
-					) : (
-						<img
-							className="button-icon__img"
-							src={LightModeTuneFill400}></img>
-					)}
-				</button>
-			</div>
-			{showFiltersSection && (
-				<FiltersSection
-					filters={filters}
-					setFilters={setFilters}
-					useAdvancedTextSearch={useAdvancedTextSearch}
-					setUseAdvancedTextSearch={setUseAdvancedTextSearch}
-				/>
-			)}
+			<FiltersSection
+				filters={filters}
+				setFilters={setFilters}
+				useAdvancedTextSearch={useAdvancedTextSearch}
+				setUseAdvancedTextSearch={setUseAdvancedTextSearch}
+			/>
 			<button
 				className="search-with-filters__button"
 				onClick={handleSearch}>

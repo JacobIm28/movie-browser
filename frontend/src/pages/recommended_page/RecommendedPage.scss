@@ -10,7 +10,7 @@
 	flex-direction: column;
 	align-items: center;
 
-	@include page-horizontal-width.set;
+	@include page-horizontal-width.set("body");
 
 	min-height: 85vh;
 }

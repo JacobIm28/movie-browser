@@ -79,6 +79,37 @@ const ChooseUsernamesSection: FunctionComponent<ChooseUsernamesSectionProps> = (
 					Remove Last Username
 				</button>
 			</div>
+			<p className="subtitle__p">Other Settings:</p>
+			<div className="button-bar__div">
+				<button
+					className={
+						props.compareMovieOptions.showMoviesWithNoRating
+							? "selection-unselected__button"
+							: "selection-selected__button"
+					}
+					onClick={(): void => {
+						props.setCompareMovieOptions({
+							...props.compareMovieOptions,
+							showMoviesWithNoRating: false,
+						});
+					}}>
+					Hide Movies with No Ratings
+				</button>
+				<button
+					className={
+						props.compareMovieOptions.showMoviesWithNoRating
+							? "selection-selected__button"
+							: "selection-unselected__button"
+					}
+					onClick={(): void => {
+						props.setCompareMovieOptions({
+							...props.compareMovieOptions,
+							showMoviesWithNoRating: true,
+						});
+					}}>
+					Show Movies with No Ratings
+				</button>
+			</div>
 		</div>
 	);
 };

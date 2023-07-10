@@ -14,6 +14,7 @@ import {
 import { NavigateFunction, useNavigate } from "react-router-dom";
 import { userSliceActions } from "../../store/user_slice/userSlice";
 import { useAppDispatch } from "../../store/hooks";
+import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 
 const CreateAccountPage: FunctionComponent = (): ReactElement => {
 	const navigate: NavigateFunction = useNavigate();
@@ -124,10 +125,10 @@ const CreateAccountPage: FunctionComponent = (): ReactElement => {
 										response.data as PostCreateAccountResponse;
 									dispatch(
 										userSliceActions.setUser({
-											token: responseData.token,
+											accessToken: responseData.token,
 											username: username,
 											uid: responseData.uid,
-										})
+										} as UserSliceState)
 									);
 									localStorage.setItem(
 										"accessToken",

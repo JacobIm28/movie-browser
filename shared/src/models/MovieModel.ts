@@ -11,6 +11,6 @@ export type MovieModel = {
     popularity: number,
     overview: string,
     averageRating: number,
-    personalRating: number,
+    personalRating: number | null,
     favourite: boolean,
 }

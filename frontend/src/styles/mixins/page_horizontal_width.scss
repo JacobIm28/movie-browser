@@ -1,17 +1,35 @@
 @use "./responsive.scss" as responsive;
 
-@mixin set() {
-	width: 95vw;
+@mixin set($component) {
+	@if ($component == "topbar") {
+		width: 95vw;
 
-	@include responsive.width-is(small) {
-		width: 90vw;
+		@include responsive.width-is(small) {
+			width: 90vw;
+		}
+
+		@include responsive.width-is(medium) {
+			width: 75vw;
+		}
+
+		@include responsive.width-is(large) {
+			width: 60vw;
+		}
 	}
 
-	@include responsive.width-is(medium) {
-		width: 75vw;
-	}
+ @else {
+		width: 95vw;
 
-	@include responsive.width-is(large) {
-		width: 60vw;
+		@include responsive.width-is(small) {
+			width: 90vw;
+		}
+
+		@include responsive.width-is(medium) {
+			width: 60vw;
+		}
+
+		@include responsive.width-is(large) {
+			width: 50vw;
+		}
 	}
 }

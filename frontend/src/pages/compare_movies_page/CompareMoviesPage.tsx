@@ -1,7 +1,8 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
 import {
 	CompareMovieModel,
+	CompareMovieOptionsModel,
 	FiltersModel,
 	GetCompareMoviesResponse,
 	SortType,
@@ -12,10 +13,6 @@ import "./CompareMoviesPage.scss";
 import { ChooseUsernamesSection } from "../../components/choose_usernames_section/ChooseUsernamesSection";
 import { TempIdStringPair } from "../../types/TempIdStringPair";
 import { FiltersSection } from "../../components/filters_section/FiltersSection";
-import { DarkModeTuneFill400, LightModeTuneFill400 } from "../../assets/logos";
-import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
-import { useAppSelector } from "../../store/hooks";
-import { RootState } from "../../store";
 
 const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -35,17 +32,14 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 		minimumPopularity: undefined,
 		genres: [],
 	});
-	const [showFiltersSection, setShowFiltersSection] =
-		useState<boolean>(false);
+
+	const [compareMovieOptions, setCompareMovieOptions] =
+		useState<CompareMovieOptionsModel>({
+			showMoviesWithNoRating: true,
+		});
 
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
-
-	const settingsState: SettingsSliceState = useAppSelector(
-		(storeState: RootState) => {
-			return storeState.settings;
-		}
-	);
 
 	useEffect((): void => {
 		/**
@@ -144,50 +138,16 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 			<ChooseUsernamesSection
 				usernames={chosenUsernames}
 				setUsernames={setChosenUsernames}
+				compareMovieOptions={compareMovieOptions}
+				setCompareMovieOptions={setCompareMovieOptions}
 			/>
 
-			<div className="search-row__div">
-				<input
-					className="search-textbox__input"
-					type="text"
-					value={
-						useAdvancedTextSearch
-							? `Title: ${filters.searchByTitleText} Original Title: ${filters.searchByOriginalTitleText} Overview: ${filters.searchByOverview}`
-							: filters.searchText
-					}
-					onChange={(e: ChangeEvent<HTMLInputElement>): void =>
-						setFilters({
-							...filters,
-							searchText: e.target.value,
-						})
-					}
-					placeholder="Search Text"
-					disabled={useAdvancedTextSearch}
-				/>
-				<button
-					className="show-filters__button"
-					onClick={(): void => {
-						setShowFiltersSection(!showFiltersSection);
-					}}>
-					{settingsState.darkmode ? (
-						<img
-							className="button-icon__img"
-							src={DarkModeTuneFill400}></img>
-					) : (
-						<img
-							className="button-icon__img"
-							src={LightModeTuneFill400}></img>
-					)}
-				</button>
-			</div>
-			{showFiltersSection && (
-				<FiltersSection
-					filters={filters}
-					setFilters={setFilters}
-					useAdvancedTextSearch={useAdvancedTextSearch}
-					setUseAdvancedTextSearch={setUseAdvancedTextSearch}
-				/>
-			)}
+			<FiltersSection
+				filters={filters}
+				setFilters={setFilters}
+				useAdvancedTextSearch={useAdvancedTextSearch}
+				setUseAdvancedTextSearch={setUseAdvancedTextSearch}
+			/>
 
 			<button
 				className="search-with-filters__button"
