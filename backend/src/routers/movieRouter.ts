@@ -1,6 +1,6 @@
-import { MovieModel } from "cs-348-project-shared";
+import { MovieModel, FiltersModel } from "cs-348-project-shared";
 import express from "express";
-import { getRecommendedMovies } from "../utils/movieUtils";
+import { getMoviesByUsersComparison, getRecommendedMovies } from "../utils/movieUtils";
 
 const movieRouter = express.Router();
 
@@ -26,13 +26,31 @@ const parseMovies = (movies: any[]): MovieModel[] => {
   };
 
 movieRouter.get("/recommended", async (req, res) => {
-    try {
-        const userId = req.query.userId;
-        const movies = await getRecommendedMovies(userId as string);
-        res.status(200).json(parseMovies(movies));
-    } catch (err) {
-        res.status(500).json({ error: err });
+  try {
+      const userId = req.query.userId;
+      const movies = await getRecommendedMovies(userId as string);
+      res.status(200).json(parseMovies(movies));
+  } catch (err) {
+      res.status(500).json({ error: err });
+  }
+});
+
+movieRouter.get("/compare", async (req, res) => {
+  try {
+    if (typeof req.query.userId == "string") {
+      console.log(req.query);
+      const userId = req.query.userId;
+      const users = req.query.usernames;
+      const filters: FiltersModel = await JSON.parse(typeof req.query.filters == "string" ? req.query.filters : "{}");
+      console.log(filters);
+      const movies = await getMoviesByUsersComparison(users as string[], filters, userId as string);
+      res.status(200).json(parseMovies(movies));
+    } else {
+      res.status(400).json({ error: "Invalid query parameters" });
     }
+  } catch (err) {
+      res.status(500).json({ error: err });
+  }
 });
 
 export { movieRouter };

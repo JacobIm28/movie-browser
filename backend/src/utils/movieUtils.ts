@@ -102,12 +102,23 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
 
 export async function getMoviesByUsersComparison(users: string[], filters: FiltersModel, uid: string): Promise<any> {
   try {
+    let filterCondition = undefined;
+    if(filters !== undefined) {
+      filterCondition = Object.keys(filters)
+        .map((key) => {
+          return toQueryString(key, filters[key as keyof typeof filters]);
+        })
+        .join(' AND ');
+    }
+    if(users.length < 1) {
+      return [];
+    }
     const query = `WITH same_movies AS (
       SELECT m.*, r.uid
       FROM reviews r
       FULL OUTER JOIN users u ON u.uid = r.uid 
       FULL OUTER JOIN movies m ON m.id = r.id 
-      WHERE u.username = 'Jacob Im' OR u.username = 'sam1ral1' OR u.username = 'user1'
+      WHERE u.username = ANY(ARRAY[${users.map((user) => `'${user}'`)}])
     ),
     filtered_movies AS (
     SELECT DISTINCT ON (id) id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count
@@ -120,10 +131,13 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
     revised_movies AS (
           SELECT DISTINCT fm.*, r.rating, (f.uid IS NOT NULL) AS favourite
           FROM filtered_movies AS fm
-          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
-          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
-        )
-    SELECT * FROM revised_movies LIMIT 100;`;
+          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = ${uid}
+          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = ${uid}
+    )
+    SELECT * FROM revised_movies ` + (filterCondition ? `WHERE ${filterCondition} ` : '') + `LIMIT 100;`;
+    console.log(query);
+    const result = await db.query(query);
+    return result.rows;
   } catch (err) {
     return err;
   }
