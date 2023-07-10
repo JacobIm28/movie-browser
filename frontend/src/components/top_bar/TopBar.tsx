@@ -5,8 +5,9 @@ import { SettingsSliceState } from "../../store/settings_slice/settingsSliceType
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { RootState } from "../../store";
 import { settingsSliceActions } from "../../store/settings_slice/settingsSlice";
-import "./TopBar.scss";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
+import { userSliceActions } from "../../store/user_slice/userSlice";
+import "./TopBar.scss";
 
 const TopBar: FunctionComponent = (): ReactElement => {
 	const navigate: NavigateFunction = useNavigate();
@@ -78,24 +79,45 @@ const TopBar: FunctionComponent = (): ReactElement => {
 							: userState.username}
 					</button>
 					<div className="dropdown-content__div">
-						<div className="dropdown-item-container__div">
-							<button
-								onClick={(): void => {
-									navigate("/createaccount");
-								}}
-								className="dropdown-text__button">
-								Create Account
-							</button>
-						</div>
-						<div className="dropdown-item-container__div">
-							<button
-								onClick={(): void => {
-									navigate("/login");
-								}}
-								className="dropdown-text__button">
-								Login
-							</button>
-						</div>
+						{userState.username === undefined ? (
+							<>
+								<div className="dropdown-item-container__div">
+									<button
+										onClick={(): void => {
+											navigate("/createaccount");
+										}}
+										className="dropdown-text__button">
+										Create Account
+									</button>
+								</div>
+								<div className="dropdown-item-container__div">
+									<button
+										onClick={(): void => {
+											navigate("/login");
+										}}
+										className="dropdown-text__button">
+										Login
+									</button>
+								</div>
+							</>
+						) : (
+							<div className="dropdown-item-container__div">
+								<button
+									onClick={(): void => {
+										localStorage.removeItem("accessToken");
+										dispatch(
+											userSliceActions.setUser({
+												accessToken: undefined,
+												uid: undefined,
+												username: undefined,
+											})
+										);
+									}}
+									className="dropdown-text__button">
+									Logout
+								</button>
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
