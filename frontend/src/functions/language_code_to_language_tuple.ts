@@ -8,6 +8,10 @@ export const languageCodeToLanguageTuple = (languageCode: string) => {
 	};
 };
 
+export const languageCodeToLanguageLabel = (languageCode: string) => {
+  return languageCodeToNameMap.get(languageCode);
+};
+
 export const languageCodeListToLanguageTupleList = (
 	languageCodeList: string[]
 ) => {

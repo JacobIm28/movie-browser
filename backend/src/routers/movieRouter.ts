@@ -1,10 +1,11 @@
 import { MovieModel, FiltersModel } from "cs-348-project-shared";
 import express from "express";
-import { getMoviesByUsersComparison, getRecommendedMovies } from "../utils/movieUtils";
+import { getMoviesByUsersComparison, getRecommendedMovies, searchMovies } from "../utils/movieUtils";
 
 const movieRouter = express.Router();
 
 const parseMovies = (movies: any[]): MovieModel[] => {
+  if (movies) {
     movies.forEach((movie: any) => {
       movie.personalRating = movie.rating || -1;
       movie.averageRating = movie.vote_average || 0;
@@ -23,7 +24,10 @@ const parseMovies = (movies: any[]): MovieModel[] => {
       delete movie.backdrop_path;
     });
     return movies;
-  };
+  } else {
+    return [];
+  }
+};
 
 movieRouter.get("/recommended", async (req, res) => {
   try {
@@ -50,6 +54,32 @@ movieRouter.get("/compare", async (req, res) => {
     }
   } catch (err) {
       res.status(500).json({ error: err });
+  }
+});
+
+movieRouter.get("/", async (req, res) => {
+  try {
+    if (
+      typeof req.query.pageNumber == "string" &&
+      typeof req.query.pageSize == "string" &&
+      typeof req.query.filters == "string" &&
+      typeof req.query.uid == "string"
+    ) {
+      const uid: number = parseInt(req.query.uid);
+      const pageNum: number = parseInt(req.query.pageNumber);
+      const pageSize: number = parseInt(req.query.pageSize);
+      const filters: FiltersModel = await JSON.parse(req.query.filters);
+
+      const movies = await searchMovies(uid, pageNum, pageSize, filters);
+      const parsedMovies = parseMovies(movies);
+
+      res.status(200).send(parsedMovies);
+    } else {
+      throw new Error("Invalid query parameters");
+    }
+  } catch (err) {
+    console.log(err);
+    res.status(500).send(err);
   }
 });
 
