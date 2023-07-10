@@ -4,22 +4,66 @@
 @use "../../styles/mixins/textbox.scss" as textbox;
 @use "../../styles/mixins/button.scss" as button;
 
+@mixin filters-section__div-common {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	align-items: center;
+}
+
+@mixin content__div-common {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding: 1%;
+	border-radius: 5px;
+	align-items: center;
+	margin: 3% 0% 0%;
+}
+
+@mixin search-row__div-common {
+	display: flex;
+	flex-direction: row;
+	margin-top: 3%;
+	align-items: center;
+	width: 80%;
+}
+
+@mixin title__p-common {
+	font-size: x-large;
+	font-weight: bold;
+	align-self: flex-start;
+	padding: 1%;
+}
+
 .light-mode {
 	.filters-section__div {
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		padding: 1%;
-		border: light-mode-colors.$border-color solid 1px;
-		border-radius: 5px;
-		align-items: center;
-		margin: 3% 0% 0%;
+		@include filters-section__div-common;
+
+		.content__div {
+			@include content__div-common;
+
+			border: light-mode-colors.$border-color solid 1px;
+		}
+
+		.search-row__div {
+			@include search-row__div-common;
+
+			.search-textbox__input {
+				@include textbox.rounded-textbox(light);
+
+				font-size: medium;
+				flex-grow: 1;
+			}
+
+			.show-filters__button {
+				@include button.rounded-primary-button(light);
+			}
+		}
 
 		.title__p {
-			font-size: x-large;
-			font-weight: bold;
-			align-self: flex-start;
-			padding: 1%;
+			@include title__p-common;
+
 			color: light-mode-colors.$primary-text-on-light-color;
 		}
 
@@ -28,9 +72,9 @@
 		}
 
 		.textbox__input {
-			font-size: medium;
-
 			@include textbox.rounded-textbox(light);
+
+			font-size: medium;
 		}
 
 		.enable-disable-param__button {
@@ -65,16 +109,19 @@
 		}
 
 		.selection-unselected__button {
-			@include selection-button-common;
+			@include button.rounded-selection-button(light, "unselected");
 
-			background-color: light-mode-colors.$secondary-background-color;
+			font-size: medium;
+			flex-grow: 1;
+			margin: 0 10px;
 		}
 
 		.selection-selected__button {
-			@include selection-button-common;
+			@include button.rounded-selection-button(light, "selected");
 
-			text-decoration: underline;
-			background-color: light-mode-colors.$primary-light-color;
+			font-size: medium;
+			flex-grow: 1;
+			margin: 0 10px;
 		}
 
 		.toggle__button {
@@ -129,20 +176,32 @@
 
 .dark-mode {
 	.filters-section__div {
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		padding: 1%;
-		border: dark-mode-colors.$border-color solid 1px;
-		border-radius: 5px;
-		align-items: center;
-		margin: 3% 0% 0%;
+		@include filters-section__div-common;
+
+		.content__div {
+			@include content__div-common;
+
+			border: dark-mode-colors.$border-color solid 1px;
+		}
+
+		.search-row__div {
+			@include search-row__div-common;
+
+			.search-textbox__input {
+				@include textbox.rounded-textbox(dark);
+
+				font-size: medium;
+				flex-grow: 1;
+			}
+
+			.show-filters__button {
+				@include button.rounded-primary-button(dark);
+			}
+		}
 
 		.title__p {
-			font-size: x-large;
-			font-weight: bold;
-			align-self: flex-start;
-			padding: 1%;
+			@include title__p-common;
+
 			color: dark-mode-colors.$primary-text-on-light-color;
 		}
 
@@ -180,24 +239,20 @@
 			justify-content: space-evenly;
 		}
 
-		@mixin selection-button-common {
-			color: dark-mode-colors.$primary-text-on-light-color;
+		.selection-unselected__button {
+			@include button.rounded-selection-button(dark, "unselected");
+
+			font-size: medium;
 			flex-grow: 1;
-			border-radius: 20px;
 			margin: 0 10px;
 		}
 
-		.selection-unselected__button {
-			@include selection-button-common;
-
-			background-color: dark-mode-colors.$secondary-background-color;
-		}
-
 		.selection-selected__button {
-			@include selection-button-common;
+			@include button.rounded-selection-button(dark, "selected");
 
-			text-decoration: underline;
-			background-color: dark-mode-colors.$primary-light-color;
+			font-size: medium;
+			flex-grow: 1;
+			margin: 0 10px;
 		}
 
 		.toggle__button {

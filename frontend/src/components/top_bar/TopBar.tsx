@@ -22,6 +22,8 @@ const TopBar: FunctionComponent = (): ReactElement => {
 	);
 	const dispatch = useAppDispatch();
 
+	console.log(userState);
+
 	return (
 		<div className="top-bar__div">
 			<div className="left-right-container__div">
@@ -37,11 +39,14 @@ const TopBar: FunctionComponent = (): ReactElement => {
 					onClick={(): void => navigate("/")}>
 					Home
 				</button>
-				<button
-					className="item-text__button"
-					onClick={(): void => navigate("/recommended")}>
-					Recommended
-				</button>
+				{userState.accessToken !== undefined && (
+					<button
+						className="item-text__button"
+						onClick={(): void => navigate("/recommended")}>
+						Recommended
+					</button>
+				)}
+
 				<button
 					className="item-text__button"
 					onClick={(): void => navigate("/compare")}>

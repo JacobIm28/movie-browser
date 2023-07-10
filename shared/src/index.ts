@@ -10,13 +10,14 @@ import { PostLoginRequest } from './requests/PostLoginRequest';
 import { SortType } from './enums/SortTypeEnum';
 import { PostLoginResponse } from './responses/PostLoginResponse';
 import { PostCreateAccountResponse } from './responses/PostCreateAccountResponse';
-import { UpdateMovieRatingRequest } from './requests/UpdateWatchedMovieRequest';
+import { PutUpdateMovieRatingRequest } from './requests/PutUpdateMovieRatingRequest';
 import { CompareMovieModel, UserRatingPair } from './models/CompareMovieModel';
 import { GetCompareMoviesResponse } from './responses/GetCompareMoviesResponse';
+import { CompareMovieOptionsModel } from './models/CompareMovieOptionsModel';
 
 export type { PostCreateAccountRequest };
 export type { PostLoginRequest };
-export type { UpdateMovieRatingRequest };
+export type { PutUpdateMovieRatingRequest };
 
 export type { GetMovieResponse };
 export type { GetRecommendedMovieResponse };
@@ -31,5 +32,6 @@ export type { FiltersModel };
 export type { UserDetails };
 export type { CompareMovieModel };
 export type { UserRatingPair };
+export type { CompareMovieOptionsModel };
 
 export { SortType };

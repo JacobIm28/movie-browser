@@ -5,7 +5,7 @@
 
 .light-mode {
 	.create-account-page__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set("body");
 
 		display: flex;
 		flex-direction: column;
@@ -96,7 +96,7 @@
 
 .dark-mode {
 	.create-account-page__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set("body");
 
 		display: flex;
 		flex-direction: column;

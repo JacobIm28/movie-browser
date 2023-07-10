@@ -4,7 +4,7 @@
 
 .light-mode {
 	.top-bar__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set("topbar");
 
 		display: flex;
 		flex-direction: row;
@@ -73,7 +73,7 @@
 
 .dark-mode {
 	.top-bar__div {
-		@include page-horizontal-width.set;
+		@include page-horizontal-width.set("topbar");
 
 		display: flex;
 		flex-direction: row;
