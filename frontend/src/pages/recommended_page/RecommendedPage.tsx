@@ -38,6 +38,8 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 			},
 		}).then((response: any): void => {
 			window.localStorage.setItem(`recommended + ${userState.uid}`, JSON.stringify(response.data));
+		}).catch((error: any): void => {
+			throw error;
 		});
 	}, [currentPage]);
 
