@@ -1,4 +1,9 @@
-import React, { ChangeEvent, FunctionComponent, ReactElement } from "react";
+import React, {
+	ChangeEvent,
+	FunctionComponent,
+	MouseEventHandler,
+	ReactElement,
+} from "react";
 import { MovieItemProps } from "./MovieItemProps";
 import { genreToStringMap } from "../../functions/genre_to_string_map";
 import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
@@ -7,6 +12,7 @@ import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { useAppSelector } from "../../store/hooks";
 import { RootState } from "../../store";
 import "./MovieItem.scss";
+import { axiosInstance } from "../../services/AxiosService";
 
 export const MovieItem: FunctionComponent<MovieItemProps> = (
 	props: MovieItemProps
@@ -31,6 +37,112 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			return true;
 		}
 		return false;
+	};
+
+	const handleToggleFavourite = (): void => {
+		toggleFavourite(movieElement.id, movieElement.favourite)
+			.then((res) => {
+				if (res) {
+					setMovieElement({
+						...movieElement,
+						favourite: !movieElement.favourite,
+					});
+				}
+			})
+			.catch((error) => {
+				throw error;
+			});
+	};
+
+	const toggleFavourite = async (id: number, isFavourite: boolean) => {
+		try {
+			const options = {
+				method: "POST",
+				url: `http://localhost:3000/favourites/${
+					isFavourite ? "delete" : "new"
+				}`,
+				data: {
+					id,
+				},
+				headers: {
+					accept: "application/json",
+					Authorization: `Bearer ${userState.accessToken}`,
+				},
+			};
+			const response = await axiosInstance(options);
+			return response.data;
+		} catch (error) {
+			console.log(error);
+			throw error;
+		}
+	};
+
+	const handleUpdateRating = (): void => {
+		if (movieElement.personalRating) {
+			updateRating(movieElement.id, movieElement.personalRating).catch(
+				(error) => {
+					throw error;
+				}
+			);
+		}
+	};
+
+	const updateRating = async (id: number, rating: number) => {
+		try {
+			const options = {
+				method: "POST",
+				url: `http://localhost:3000/ratings/update`,
+				data: {
+					id,
+					rating,
+				},
+				headers: {
+					accept: "application/json",
+					Authorization: `Bearer ${userState.accessToken}`,
+				},
+			};
+			const response = await axiosInstance(options);
+			return response.data;
+		} catch (error) {
+			console.log(error);
+			throw error;
+		}
+	};
+
+	const handleDeleteRating = (): void => {
+		deleteRating(movieElement.id)
+			.then((res) => {
+				if (res) {
+					setMovieElement({
+						...movieElement,
+						personalRating: null,
+					});
+				}
+			})
+			.catch((error) => {
+				throw error;
+			});
+	};
+
+	const deleteRating = async (id: number) => {
+		try {
+			const options = {
+				method: "POST",
+				url: `http://localhost:3000/ratings/update`,
+				data: {
+					id,
+				},
+				headers: {
+					accept: "application/json",
+					Authorization: `Bearer ${userState.accessToken}`,
+				},
+			};
+			const response = await axiosInstance(options);
+			return response.data;
+		} catch (error) {
+			console.log(error);
+			throw error;
+		}
 	};
 
 	return (
@@ -112,12 +224,14 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<div className="row-container__div">
 				<button
 					className="movie__button"
-					disabled={userState.accessToken === undefined}>
+					disabled={userState.accessToken === undefined}
+					onClick={handleDeleteRating}>
 					Remove Rating
 				</button>
 				<button
 					className="movie__button"
-					disabled={userState.accessToken === undefined}>
+					disabled={userState.accessToken === undefined}
+					onClick={handleUpdateRating}>
 					Update Rating
 				</button>
 			</div>
@@ -127,7 +241,8 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<p className="movie-overview__p">{movieElement.overview}</p>
 			<button
 				className="movie__button"
-				disabled={userState.accessToken === undefined}>
+				disabled={userState.accessToken === undefined}
+				onClick={handleToggleFavourite}>
 				{movieElement.favourite
 					? "Remove from favourites"
 					: "Add to favourites"}

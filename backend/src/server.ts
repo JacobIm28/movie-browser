@@ -6,7 +6,9 @@ import { setupDb } from "./db/db.setup";
 import { userRouter } from "./routers/user";
 import middleware from "./middleware";
 import { movieRouter } from "./routers/movieRouter";
-import { createProxyMiddleware } from 'http-proxy-middleware';
+import { createProxyMiddleware } from "http-proxy-middleware";
+import { reviewRouter } from "./routers/reviewRouter";
+import { favouriteRouter } from "./routers/favouriteRouter";
 
 const port = 3000;
 
@@ -19,6 +21,8 @@ app.use(middleware.authChecker);
 
 app.use("/movies", movieRouter);
 app.use("/users", userRouter);
+app.use("/reviews", reviewRouter);
+app.use("/favourites", favouriteRouter);
 
 setupDb()
   .then(() => {
@@ -27,16 +31,18 @@ setupDb()
   .catch((e) => {
     console.log(e);
   });
-app.use('/users', userRouter);
-app.use('/movies', movieRouter);
-app.use('/api', createProxyMiddleware({ 
-  target: 'http://localhost:8080/', //original url
-  changeOrigin: true, 
-  //secure: false,
-  onProxyRes: function (proxyRes: any, req: any, res: any) {
-     proxyRes.headers['Access-Control-Allow-Origin'] = '*';
-  }
-}));
+  
+app.use(
+  "/api",
+  createProxyMiddleware({
+    target: "http://localhost:8080/", //original url
+    changeOrigin: true,
+    //secure: false,
+    onProxyRes: function (proxyRes: any, req: any, res: any) {
+      proxyRes.headers["Access-Control-Allow-Origin"] = "*";
+    }
+  })
+);
 
 app.listen(port, () => {
   console.log("Server is listening on port " + port);

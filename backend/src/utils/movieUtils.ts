@@ -2,7 +2,6 @@ import axios from "axios";
 import db from "../db/db.config";
 import { FiltersModel } from "cs-348-project-shared";
 import { columnNames } from "../db/models/filter.model";
-import * as types from "../types";
 
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
@@ -137,8 +136,8 @@ export async function getMoviesByUsersComparison(
     revised_movies AS (
           SELECT DISTINCT fm.*, (f.uid IS NOT NULL) AS favourite
           FROM filtered_movies AS fm
-          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
-          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
+          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = ${uid}
+          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = ${uid}
     )
     SELECT * FROM revised_movies ` +
       (filterCondition ? `WHERE ${filterCondition} ` : "") +
@@ -171,12 +170,13 @@ export async function searchMovies(
       Rating: "vote_average"
     };
 
-    const query = `SELECT movies.* ${uid ? `,reviews.uid, reviews.rating, reviews.description` : ''} 
+    const query = `SELECT movies.* ${uid ? `, reviews.rating, reviews.description, favourites.uid` : ''} 
                           FROM ${uid ? `(movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
                                          LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid}` : 
                                         `movies`}
                           WHERE ${filterCondition} ORDER BY movies.${sortByMap[filters.sortBy]} DESC 
                           LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
+                          console.log(query)
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
