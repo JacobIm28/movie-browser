@@ -25,11 +25,11 @@
 		}
 
 		@include responsive.width-is(medium) {
-			width: 60vw;
+			width: 75vw;
 		}
 
 		@include responsive.width-is(large) {
-			width: 50vw;
+			width: 60vw;
 		}
 	}
 }

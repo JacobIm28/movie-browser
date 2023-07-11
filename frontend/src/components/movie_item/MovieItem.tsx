@@ -43,19 +43,23 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			<img
 				className="movie-poster__img"
 				src={movieElement.posterUrl}
-				alt="movie poster"
+				alt={`${movieElement.title} poster`}
 			/>
 			<p className="descriptor__p">Genres:</p>
 			<div className="genres-container__div">
 				{movieElement.genreIds.map(
 					(genreIdElement: number): ReactElement => {
-						return (
-							<div
-								className="genre-id-element__div"
-								key={genreIdElement}>
-								{genreToStringMap.get(genreIdElement)}
-							</div>
-						);
+						if (genreToStringMap.has(genreIdElement)) {
+							return (
+								<div
+									className="genre-id-element__div"
+									key={genreIdElement}>
+									{genreToStringMap.get(genreIdElement)}
+								</div>
+							);
+						} else {
+							return <></>;
+						}
 					}
 				)}
 			</div>
@@ -73,8 +77,10 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					className="movie-rating__input"
 					type="number"
 					value={
-						movieElement.personalRating === null
-							? NaN
+						movieElement.personalRating === null ||
+						movieElement.personalRating < 0 ||
+						movieElement.personalRating > 10
+							? ""
 							: movieElement.personalRating
 					}
 					onChange={(e: ChangeEvent<HTMLInputElement>): void => {

@@ -1,6 +1,7 @@
 import React, {
 	FunctionComponent,
 	ReactElement,
+	createRef,
 	useEffect,
 	useState,
 } from "react";
@@ -13,12 +14,13 @@ import { MovieModel } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { FiltersSection } from "../../components/filters_section/FiltersSection";
 import { MovieItem } from "../../components/movie_item/MovieItem";
-import "./HomePage.scss";
-import axios from "axios";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
 import { useAppSelector } from "../../store/hooks";
+import { axiosInstance } from "../../services/AxiosService";
+import { AxiosError, AxiosResponse } from "axios";
+import "./HomePage.scss";
 
 const HomePage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -51,13 +53,17 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	const [loading, setLoading] = useState<boolean>(false);
 
-	useEffect(() => {
+	const movieItemsContainerDivRef = createRef<HTMLDivElement>();
+
+	useEffect((): void => {
 		setLoading(true);
 		if (userState.uid) {
 			getMovies()
-				.then((movies) => {
-					if (movies) {
-						setMovieList([...movies]);
+				.then((response): void => {
+					const responseData: GetMovieResponse =
+						response.data as GetMovieResponse;
+					if (responseData) {
+						setMovieList(responseData);
 					}
 				})
 				.catch((error) => {
@@ -70,33 +76,34 @@ const HomePage: FunctionComponent = (): ReactElement => {
 	}, [currentPage, userState]);
 
 	const getMovies = async () => {
-		try {
-			setLoading(true);
-			const options = {
-				method: "GET",
-				url: `http://localhost:3000/movies?uid=${
-					userState.uid
-				}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
-					filters
-				)}`,
-				headers: {
-					accept: "application/json",
-				},
-			};
-			const response = await axios(options);
-			return response.data;
-		} catch (error) {
-			throw error;
-		}
+		setLoading(true);
+		const options = {
+			method: "GET",
+			url: `movies?uid=${
+				userState.uid
+			}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
+				filters
+			)}`,
+			headers: {
+				accept: "application/json",
+			},
+		};
+		const response = await axiosInstance(options);
+		return response;
 	};
 
-	const handleSearch = async () => {
-		try {
-			const movies = await getMovies();
-			setMovieList(movies);
-		} catch (error) {
-			throw error;
-		}
+	const handleSearch = (): void => {
+		getMovies()
+			.then((response: AxiosResponse<GetMovieResponse>): void => {
+				const movies: GetMovieResponse =
+					response.data as GetMovieResponse;
+				if (movies !== undefined) {
+					setMovieList(movies);
+				}
+			})
+			.catch((error: AxiosError): void => {
+				console.log(error.message);
+			});
 	};
 
 	return (
@@ -112,7 +119,9 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				onClick={handleSearch}>
 				Apply Filters
 			</button>
-			<div className="movie-items-container__div">
+			<div
+				className="movie-items-container__div"
+				ref={movieItemsContainerDivRef}>
 				{movieList.map((movieElement: MovieModel): ReactElement => {
 					const setMovieElement = (
 						newMovieElement: MovieModel
@@ -144,7 +153,13 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			</div>
 			<PaginationBar
 				numOfPages={10}
-				onIndexChange={setCurrentPage}
+				onIndexChange={(newIndex: number): void => {
+					setCurrentPage(newIndex);
+					movieItemsContainerDivRef.current?.scrollIntoView({
+						behavior: "smooth",
+						block: "start",
+					});
+				}}
 			/>
 		</div>
 	);

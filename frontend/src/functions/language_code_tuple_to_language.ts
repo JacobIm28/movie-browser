@@ -11,8 +11,8 @@ export const languageTupleListToLanguageCodeList = (
 export const languageTupleToLanguageCode = (
 	languageTuple: LanguageTuple
 ): string => {
-  if (languageTuple.value === "alpha2") {
-    return "en";
-  }
+	if (languageTuple.value === "alpha2") {
+		return "en";
+	}
 	return languageTuple.value;
 };
