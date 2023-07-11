@@ -53,20 +53,18 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	useEffect(() => {
 		setLoading(true);
-		if (userState.uid) {
-			getMovies()
-				.then((movies) => {
-					if (movies) {
-						setMovieList([...movies]);
-					}
-				})
-				.catch((error) => {
-					throw error;
-				})
-				.finally(() => {
-					setLoading(false);
-				});
-		}
+		getMovies()
+			.then((movies) => {
+				if (movies) {
+					setMovieList([...movies]);
+				}
+			})
+			.catch((error) => {
+				throw error;
+			})
+			.finally(() => {
+				setLoading(false);
+			});
 	}, [currentPage, userState]);
 
 	const getMovies = async () => {
@@ -77,15 +75,16 @@ const HomePage: FunctionComponent = (): ReactElement => {
 				url: `http://localhost:3000/movies?pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
 					filters
 				)}`,
-        Authorization: `Bearer ${userState.accessToken}}`,
 				headers: {
 					accept: "application/json",
+					Authorization: `Bearer ${userState.accessToken}`,
 				},
 			};
 			const response = await axios(options);
 			return response.data;
 		} catch (error) {
-			throw error;
+			console.log(error);
+			return [];
 		}
 	};
 
