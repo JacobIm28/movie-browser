@@ -34,17 +34,19 @@ const App: FunctionComponent = (): ReactElement => {
 						Authorization: `Bearer ${accessToken}`,
 					},
 				})
-				.then((response: AxiosResponse): void => {
-					const responseData: GetCurrentUserResponse =
-						response.data as GetCurrentUserResponse;
-					dispatch(
-						userSliceActions.setUser({
-							accessToken: accessToken,
-							username: responseData.username,
-							uid: responseData.uid,
-						} as UserSliceState)
-					);
-				})
+				.then(
+					(response: AxiosResponse<GetCurrentUserResponse>): void => {
+						const responseData: GetCurrentUserResponse =
+							response.data as GetCurrentUserResponse;
+						dispatch(
+							userSliceActions.setUser({
+								accessToken: accessToken,
+								username: responseData.username,
+								uid: responseData.uid,
+							} as UserSliceState)
+						);
+					}
+				)
 				.catch((): void => {
 					localStorage.removeItem("accessToken");
 				});

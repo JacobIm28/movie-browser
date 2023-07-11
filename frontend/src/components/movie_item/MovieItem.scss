@@ -4,6 +4,18 @@
 @use "../../styles/mixins/textbox.scss" as textbox;
 @use "../../styles/mixins/button.scss" as button;
 
+@mixin movie-poster__img-common {
+	align-self: center;
+	max-width: 90%;
+}
+
+@mixin genres-container__div-common {
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: center;
+	width: 100%;
+}
+
 .light-mode {
 	.movie-item__div {
 		display: flex;
@@ -47,13 +59,11 @@
 		}
 
 		.movie-poster__img {
-			align-self: center;
-			width: 100%;
+			@include movie-poster__img-common;
 		}
 
 		.genres-container__div {
-			display: flex;
-			flex-direction: row;
+			@include genres-container__div-common;
 
 			.genre-id-element__div {
 				color: light-mode-colors.$primary-text-on-light-color;
@@ -138,13 +148,11 @@
 		}
 
 		.movie-poster__img {
-			align-self: center;
-			width: 100%;
+			@include movie-poster__img-common;
 		}
 
 		.genres-container__div {
-			display: flex;
-			flex-direction: row;
+			@include genres-container__div-common;
 
 			.genre-id-element__div {
 				color: dark-mode-colors.$primary-text-on-light-color;

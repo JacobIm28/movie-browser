@@ -1,15 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
 import {
 	CompareMovieOptionsModel,
 	FiltersModel,
-	GetCompareMoviesResponse,
 	MovieModel,
 	SortType,
 	GetMovieResponse,
 } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
-import { CompareMovieItem } from "../../components/compare_movie_item/CompareMovieItem";
 import "./CompareMoviesPage.scss";
 import { ChooseUsernamesSection } from "../../components/choose_usernames_section/ChooseUsernamesSection";
 import { TempIdStringPair } from "../../types/TempIdStringPair";
@@ -52,27 +50,30 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
-		const handleCompareMovies = async () => {
-			if(!userState.uid || !chosenUsernames || !chosenUsernames[0].value) return;
-			axiosInstance({
-				method: "GET",
-				url: `/movies/compare`,
-				params: {
-					userId: userState.uid,
-					usernames: chosenUsernames.map((username: TempIdStringPair): string => username.value),
-					filters: JSON.stringify(
-						filters
-					),
-				},
-				headers: {
-					Authorization: `Bearer ${userState.accessToken}`,
-				},
-			}).then((response: any): void => {
+	const handleCompareMovies = async () => {
+		if (!userState.uid || !chosenUsernames || !chosenUsernames[0].value)
+			return;
+		axiosInstance({
+			method: "GET",
+			url: "/movies/compare",
+			params: {
+				userId: userState.uid,
+				usernames: chosenUsernames.map(
+					(username: TempIdStringPair): string => username.value
+				),
+				filters: JSON.stringify(filters),
+			},
+			headers: {
+				Authorization: `Bearer ${userState.accessToken}`,
+			},
+		})
+			.then((response: any): void => {
 				setMovieList(response.data);
-			}).catch((error: any): void => {
+			})
+			.catch((error: any): void => {
 				throw error;
 			});
-		};
+	};
 
 	return (
 		<div className="compare-movies-page__div">
@@ -96,7 +97,7 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 				Compare
 			</button>
 			<div className="movie-items-container__div">
-			{movieList.map((movieElement: MovieModel): ReactElement => {
+				{movieList.map((movieElement: MovieModel): ReactElement => {
 					const setMovieElement = (
 						newMovieElement: MovieModel
 					): void => {

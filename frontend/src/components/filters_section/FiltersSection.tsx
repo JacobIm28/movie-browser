@@ -10,10 +10,7 @@ import { SortType } from "cs-348-project-shared";
 import { LanguageTuple } from "../../types/LanguageTuple";
 import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
 import { languageCodeListToLanguageTupleList } from "../../functions/language_code_to_language_tuple";
-import {
-  languageTupleListToLanguageCodeList,
-	languageTupleToLanguageCode,
-} from "../../functions/language_code_tuple_to_language";
+import { languageTupleListToLanguageCodeList } from "../../functions/language_code_tuple_to_language";
 import { FilterNumberParameter } from "./filter_number_parameter/FilterNumberParameter";
 import { SettingsSliceState } from "../../store/settings_slice/settingsSliceTypes";
 import { RootState } from "../../store";
