@@ -8,8 +8,8 @@ const movieRouter = express.Router();
 const parseMovies = (movies: any[]): MovieModel[] => {
   if (movies) {
     movies.forEach((movie: any) => {
-      movie.personalRating = movie?.rating || -1;
-      movie.averageRating = movie?.vote_average || 0;
+      movie.personalRating = movie?.rating;
+      movie.averageRating = movie?.vote_average;
       movie.posterUrl = `https://image.tmdb.org/t/p/original${movie.poster_path}`;
       movie.originalTitle = movie.original_title;
       movie.originalLanguage = movie.original_language;
