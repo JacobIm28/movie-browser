@@ -32,12 +32,12 @@ reviewRouter.post("/new", async (req, res) => {
   }
 });
 
-reviewRouter.post("/edit", async (req, res) => {
+reviewRouter.post("/update", async (req, res) => {
   try {
     if (req?.user?.uid) {
       const uid = req.user.uid;
       const { id, rating } = req.body;
-      const updatedReview = await updateReview(uid, id, rating);
+      const updatedReview = await addReview(uid, id, rating);
       res.status(200).json(updatedReview);
     } else {
       throw new Error("Not authorized");
@@ -47,6 +47,19 @@ reviewRouter.post("/edit", async (req, res) => {
   }
 });
 
-// reviewRouter.post("/delete", async (req, res) => {});
+reviewRouter.delete("/delete", async (req, res) => {
+  try {
+    if (req?.user?.uid && typeof req.query.id == "string") {
+      const uid = req.user.uid;
+      const id = req.query.id;
+      const deletedReview = await deleteReview(uid, parseInt(id));
+      res.status(200).json(deletedReview);
+    } else {
+      throw new Error("Not authorized");
+    }
+  } catch (err) {
+    res.status(500).json({ error: err });
+  }
+});
 
 export { reviewRouter };

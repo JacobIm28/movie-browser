@@ -58,9 +58,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 		try {
 			const options = {
 				method: "POST",
-				url: `/favourites/${
-					isFavourite ? "delete" : "new"
-				}`,
+				url: `/favourites/${isFavourite ? "delete" : "new"}`,
 				data: {
 					id,
 				},
@@ -91,7 +89,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 		try {
 			const options = {
 				method: "POST",
-				url: `/ratings/update`,
+				url: `/reviews/update`,
 				data: {
 					id,
 					rating,
@@ -105,7 +103,6 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			return response.data;
 		} catch (error) {
 			console.log(error);
-			throw error;
 		}
 	};
 
@@ -120,18 +117,15 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				}
 			})
 			.catch((error) => {
-				throw error;
+				console.log(error);
 			});
 	};
 
 	const deleteRating = async (id: number) => {
 		try {
 			const options = {
-				method: "POST",
-				url: `/ratings/update`,
-				data: {
-					id,
-				},
+				method: "DELETE",
+				url: `/reviews/delete?id=${id}`,
 				headers: {
 					accept: "application/json",
 					Authorization: `Bearer ${userState.accessToken}`,
@@ -141,7 +135,6 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 			return response.data;
 		} catch (error) {
 			console.log(error);
-			throw error;
 		}
 	};
 

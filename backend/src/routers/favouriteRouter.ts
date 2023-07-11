@@ -32,7 +32,7 @@ favouriteRouter.post("/new", async (req, res) => {
   }
 });
 
-favouriteRouter.post("/delete", async (req, res) => {
+favouriteRouter.delete("/delete", async (req, res) => {
   try {
     if (req?.user?.uid) {
       const uid = req.user.uid;
