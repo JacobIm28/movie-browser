@@ -3,12 +3,20 @@ import { MovieItemProps } from "./MovieItemProps";
 import { genreToStringMap } from "../../functions/genre_to_string_map";
 import { languageCodeToNameMap } from "../../functions/language_code_to_name_map";
 import { StarSolidYellow } from "../../assets/logos";
+import { UserSliceState } from "../../store/user_slice/userSliceTypes";
+import { useAppSelector } from "../../store/hooks";
+import { RootState } from "../../store";
 import "./MovieItem.scss";
 
 export const MovieItem: FunctionComponent<MovieItemProps> = (
 	props: MovieItemProps
 ): ReactElement => {
 	const { movieElement, setMovieElement, inputtedKey } = props;
+	const userState: UserSliceState = useAppSelector(
+		(storeState: RootState): UserSliceState => {
+			return storeState.user;
+		}
+	);
 	const validRating = (candidateRating: string): boolean => {
 		if (candidateRating === "") {
 			return true;
@@ -76,6 +84,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 				<input
 					className="movie-rating__input"
 					type="number"
+					disabled={userState.accessToken === undefined}
 					value={
 						movieElement.personalRating === null ||
 						movieElement.personalRating < 0 ||
@@ -101,14 +110,24 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					src={StarSolidYellow}></img>
 			</div>
 			<div className="row-container__div">
-				<button className="movie__button">Remove Rating</button>
-				<button className="movie__button">Update Rating</button>
+				<button
+					className="movie__button"
+					disabled={userState.accessToken === undefined}>
+					Remove Rating
+				</button>
+				<button
+					className="movie__button"
+					disabled={userState.accessToken === undefined}>
+					Update Rating
+				</button>
 			</div>
 			<p className="descriptor__p">Popularity:</p>
 			<p className="movie-popularity__p">{movieElement.popularity}</p>
 			<p className="descriptor__p">Overview:</p>
 			<p className="movie-overview__p">{movieElement.overview}</p>
-			<button className="movie__button">
+			<button
+				className="movie__button"
+				disabled={userState.accessToken === undefined}>
 				{movieElement.favourite
 					? "Remove from favourites"
 					: "Add to favourites"}
