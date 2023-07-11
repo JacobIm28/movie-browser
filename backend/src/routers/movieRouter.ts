@@ -1,14 +1,15 @@
 import { MovieModel, FiltersModel, CompareMovieModel } from "cs-348-project-shared";
 import express from "express";
 import { getMoviesByUsersComparison, getRecommendedMovies, searchMovies } from "../utils/movieUtils";
+import { RequestWithUser } from "../middleware";
 
 const movieRouter = express.Router();
 
 const parseMovies = (movies: any[], compare?: boolean): MovieModel[] | CompareMovieModel[] => {
   if (movies && !compare) {
     movies.forEach((movie: any) => {
-      movie.personalRating = movie.rating || -1;
-      movie.averageRating = movie.vote_average || 0;
+      movie.personalRating = movie?.rating;
+      movie.averageRating = movie?.vote_average;
       movie.posterUrl = `https://image.tmdb.org/t/p/original${movie.poster_path}`;
       movie.originalTitle = movie.original_title;
       movie.originalLanguage = movie.original_language;
@@ -79,15 +80,12 @@ movieRouter.get("/", async (req, res) => {
     if (
       typeof req.query.pageNumber == "string" &&
       typeof req.query.pageSize == "string" &&
-      typeof req.query.filters == "string" &&
-      typeof req.query.uid == "string"
+      typeof req.query.filters == "string"
     ) {
-      const uid: number = parseInt(req.query.uid);
       const pageNum: number = parseInt(req.query.pageNumber);
       const pageSize: number = parseInt(req.query.pageSize);
       const filters: FiltersModel = await JSON.parse(req.query.filters);
-
-      const movies = await searchMovies(uid, pageNum, pageSize, filters);
+      const movies = await searchMovies(pageNum, pageSize, filters, req.user?.uid || null);
       const parsedMovies = parseMovies(movies);
 
       res.status(200).send(parsedMovies);

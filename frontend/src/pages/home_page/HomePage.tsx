@@ -57,39 +57,39 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	useEffect((): void => {
 		setLoading(true);
-		if (userState.uid) {
-			getMovies()
-				.then((response): void => {
-					const responseData: GetMovieResponse =
-						response.data as GetMovieResponse;
-					if (responseData) {
-						setMovieList(responseData);
-					}
-				})
-				.catch((error) => {
-					throw error;
-				})
-				.finally(() => {
-					setLoading(false);
-				});
-		}
+		getMovies()
+			.then((movies) => {
+				if (movies) {
+					setMovieList([...movies]);
+				}
+			})
+			.catch((error) => {
+				throw error;
+			})
+			.finally(() => {
+				setLoading(false);
+			});
 	}, [currentPage, userState]);
 
 	const getMovies = async () => {
-		setLoading(true);
-		const options = {
-			method: "GET",
-			url: `movies?uid=${
-				userState.uid
-			}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
-				filters
-			)}`,
-			headers: {
-				accept: "application/json",
-			},
-		};
-		const response = await axiosInstance(options);
-		return response;
+		try {
+			setLoading(true);
+			const options = {
+				method: "GET",
+				url: `http://localhost:3000/movies?pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
+					filters
+				)}`,
+				headers: {
+					accept: "application/json",
+					Authorization: `Bearer ${userState.accessToken}`,
+				},
+			};
+			const response = await axiosInstance(options);
+			return response.data;
+		} catch (error) {
+			console.log(error);
+			return [];
+		}
 	};
 
 	const handleSearch = (): void => {

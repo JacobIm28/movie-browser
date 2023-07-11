@@ -100,18 +100,22 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
   }
 }
 
-export async function getMoviesByUsersComparison(users: string[], filters: FiltersModel, uid: string): Promise<any> {
+export async function getMoviesByUsersComparison(
+  users: string[],
+  filters: FiltersModel,
+  uid: string
+): Promise<any> {
   try {
     let filterCondition = undefined;
-    if(filters !== undefined) {
+    if (filters !== undefined) {
       filterCondition = Object.keys(filters)
         .map((key) => {
           return toQueryString("revised_movies", key, filters[key as keyof typeof filters]);
         })
         .filter((el) => el)
-        .join(' AND ');
+        .join(" AND ");
     }
-    if(users.length < 1) {
+    if (users.length < 1) {
       return [];
     }
     const query = ` 
@@ -136,7 +140,9 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
           LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
           LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
     )
-    SELECT * FROM revised_movies ` + (filterCondition ? `WHERE ${filterCondition} ` : '') + `LIMIT 100;`;
+    SELECT * FROM revised_movies ` +
+      (filterCondition ? `WHERE ${filterCondition} ` : "") +
+      `LIMIT 100;`;
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
@@ -146,10 +152,10 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
 
 //Searches for movies based on filter parameters
 export async function searchMovies(
-  uid: number,
   pageNumber: number,
   pageSize: number,
-  filters: FiltersModel
+  filters: FiltersModel,
+  uid: number | null
 ): Promise<any> {
   try {
     const filterCondition = Object.keys(filters)
@@ -165,11 +171,12 @@ export async function searchMovies(
       Rating: "vote_average"
     };
 
-    const query = `SELECT movies.*, reviews.uid, reviews.rating, reviews.description FROM (movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
-                                 LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid} 
-                            WHERE ${filterCondition} ORDER BY movies.${
-      sortByMap[filters.sortBy]
-    } DESC LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
+    const query = `SELECT movies.* ${uid ? `,reviews.uid, reviews.rating, reviews.description` : ''} 
+                          FROM ${uid ? `(movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
+                                         LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid}` : 
+                                        `movies`}
+                          WHERE ${filterCondition} ORDER BY movies.${sortByMap[filters.sortBy]} DESC 
+                          LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
     const result = await db.query(query);
     return result.rows;
   } catch (err) {

@@ -26,9 +26,6 @@ async function authChecker(req: Request, res: Response, next: NextFunction) {
   if (user) {
     (req as RequestWithUser).user = user;
   }
-  if (err) {
-    res.status(401).send(err);
-  }
   next();
 }
 
