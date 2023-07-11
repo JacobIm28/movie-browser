@@ -1,3 +1,5 @@
+import { GetCompareMoviesCountResponse } from './responses/GetCompareMoviesCountResponse';
+import { GetRecommendedMovieCountResponse } from './responses/GetRecommendedMovieCountResponse';
 import { GetCurrentUserResponse } from './responses/GetCurrentUserResponse';
 import { GetMovieCountResponse } from './responses/GetMovieCountResponse';
 import { GetRecommendedMovieResponse } from './responses/GetRecommendedMovieResponse';
@@ -26,6 +28,8 @@ export type { PostCreateAccountResponse };
 export type { GetMovieCountResponse };
 export type { GetCurrentUserResponse };
 export type { GetCompareMoviesResponse };
+export type { GetCompareMoviesCountResponse };
+export type { GetRecommendedMovieCountResponse };
 
 export type { MovieModel };
 export type { FiltersModel };
