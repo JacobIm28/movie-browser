@@ -32,7 +32,7 @@ const parseMovies = (movies: any[], compare?: boolean, trending?: boolean): Movi
       movie.originalTitle = movie.original_title;
       movie.originalLanguage = movie.original_language;
       movie.genreIds = movie.genre_ids;
-      movie.userRatings = movie.user_ratings.map((rating: any) => { return { username: rating[0], rating: rating[1] } });
+      movie.userRatings = movie.user_ratings;
       delete movie.vote_average;
       delete movie.poster_path;
       delete movie.original_title;
@@ -42,6 +42,7 @@ const parseMovies = (movies: any[], compare?: boolean, trending?: boolean): Movi
       delete movie.release_date;
       delete movie.video;
       delete movie.backdrop_path;
+      delete movie.user_ratings;
     });
     return movies;
   } else if(movies && trending && !compare) {

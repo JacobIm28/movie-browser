@@ -26,7 +26,7 @@ const TrendingPage: FunctionComponent = (): ReactElement => {
 			.catch((error: AxiosError<GetTrendingMovieResponse>): void => {
 				throw error;
 			});
-	}, [currentPage]);
+	}, [movieList]);
 
 	return (
 		<div className="trending-page__div">
