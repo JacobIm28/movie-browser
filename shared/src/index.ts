@@ -1,3 +1,6 @@
+import { GetTrendingMovieResponse } from './responses/GetTrendingMovieResponse';
+import { GetTrendingMovieCountResponse } from './responses/GetTrendingMovieCountResponse';
+import { TrendingMovieModel } from './models/TrendingMovieModel';
 import { GetCompareMoviesCountResponse } from './responses/GetCompareMoviesCountResponse';
 import { GetRecommendedMovieCountResponse } from './responses/GetRecommendedMovieCountResponse';
 import { GetCurrentUserResponse } from './responses/GetCurrentUserResponse';
@@ -30,6 +33,8 @@ export type { GetCurrentUserResponse };
 export type { GetCompareMoviesResponse };
 export type { GetCompareMoviesCountResponse };
 export type { GetRecommendedMovieCountResponse };
+export type { GetTrendingMovieCountResponse };
+export type { GetTrendingMovieResponse };
 
 export type { MovieModel };
 export type { FiltersModel };
@@ -37,5 +42,6 @@ export type { UserDetails };
 export type { CompareMovieModel };
 export type { UserRatingPair };
 export type { CompareMovieOptionsModel };
+export type { TrendingMovieModel };
 
 export { SortType };

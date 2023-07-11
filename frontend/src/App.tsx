@@ -16,6 +16,7 @@ import { GetCurrentUserResponse } from "cs-348-project-shared";
 import { userSliceActions } from "./store/user_slice/userSlice";
 import { UserSliceState } from "./store/user_slice/userSliceTypes";
 import "./App.scss";
+import { TrendingPage } from "./pages/trending_page/TrendingPage";
 
 const App: FunctionComponent = (): ReactElement => {
 	const settingsState: SettingsSliceState = useAppSelector(
@@ -90,6 +91,10 @@ const App: FunctionComponent = (): ReactElement => {
 						<Route
 							path="/compare"
 							element={<CompareMoviesPage />}
+						/>
+						<Route
+							path="/trending"
+							element={<TrendingPage />}
 						/>
 					</Routes>
 				</div>

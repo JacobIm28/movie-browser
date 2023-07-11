@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FunctionComponent, ReactElement } from "react";
-import {
-	GetMovieResponse,
-	GetRecommendedMovieResponse,
-	MovieModel,
-} from "cs-348-project-shared";
+import { GetRecommendedMovieResponse, MovieModel } from "cs-348-project-shared";
 import { MovieItem } from "../../components/movie_item/MovieItem";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
@@ -16,7 +12,7 @@ import { AxiosError, AxiosResponse } from "axios";
 
 const RecommendedPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
-	const [movieList, setMovieList] = useState<GetMovieResponse>([]);
+	const [movieList, setMovieList] = useState<GetRecommendedMovieResponse>([]);
 
 	const userState: UserSliceState = useAppSelector(
 		(storeState: RootState): UserSliceState => {

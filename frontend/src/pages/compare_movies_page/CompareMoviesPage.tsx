@@ -17,6 +17,7 @@ import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
 import { CompareMovieItem } from "../../components/compare_movie_item/CompareMovieItem";
+import { AxiosError, AxiosResponse } from "axios";
 
 const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
@@ -50,26 +51,29 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
-	const handleCompareMovies = async () => {
-		if(!userState.uid || !chosenUsernames || !chosenUsernames[0].value) return;
+	const handleCompareMovies = async (): Promise<void> => {
+		if (!userState.uid || !chosenUsernames || !chosenUsernames[0].value)
+			return;
 		axiosInstance({
 			method: "GET",
-			url: `/movies/compare`,
+			url: "/movies/compare",
 			params: {
 				userId: userState.uid,
-				usernames: chosenUsernames.map((username: TempIdStringPair): string => username.value),
-				filters: JSON.stringify(
-					filters
+				usernames: chosenUsernames.map(
+					(username: TempIdStringPair): string => username.value
 				),
+				filters: JSON.stringify(filters),
 			},
 			headers: {
 				Authorization: `Bearer ${userState.accessToken}`,
 			},
-		}).then((response: any): void => {
-			setMovieList(response.data);
-		}).catch((error: any): void => {
-			throw error;
-		});
+		})
+			.then((response: AxiosResponse<GetCompareMoviesResponse>): void => {
+				setMovieList(response.data);
+			})
+			.catch((error: AxiosError<GetCompareMoviesResponse>): void => {
+				throw error;
+			});
 	};
 
 	return (
@@ -96,7 +100,12 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 			<div className="movie-items-container__div">
 				{movieList.map(
 					(movieElement: CompareMovieModel): ReactElement => {
-						if(compareMovieOptions?.showMoviesWithNoRating && movieElement.userRatings.length === chosenUsernames.length || !compareMovieOptions?.showMoviesWithNoRating){
+						if (
+							(compareMovieOptions?.showMoviesWithNoRating &&
+								movieElement.userRatings.length ===
+									chosenUsernames.length) ||
+							!compareMovieOptions?.showMoviesWithNoRating
+						) {
 							return (
 								<CompareMovieItem
 									movieElement={movieElement}
