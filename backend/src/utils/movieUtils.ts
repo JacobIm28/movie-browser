@@ -177,7 +177,6 @@ export async function searchMovies(
                                         `movies`}
                           WHERE ${filterCondition} ORDER BY movies.${sortByMap[filters.sortBy]} DESC 
                           LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
-                          console.log(query)
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
