@@ -1,12 +1,12 @@
-import { MovieModel, FiltersModel, CompareMovieModel } from "cs-348-project-shared";
+import { MovieModel, FiltersModel, CompareMovieModel, TrendingMovieModel } from "cs-348-project-shared";
 import express from "express";
-import { getMoviesByUsersComparison, getRecommendedMovies, searchMovies } from "../utils/movieUtils";
+import { getMoviesByUsersComparison, getRecommendedMovies, getTrendingMovies, searchMovies } from "../utils/movieUtils";
 import { RequestWithUser } from "../middleware";
 
 const movieRouter = express.Router();
 
-const parseMovies = (movies: any[], compare?: boolean): MovieModel[] | CompareMovieModel[] => {
-  if (movies && !compare) {
+const parseMovies = (movies: any[], compare?: boolean, trending?: boolean): MovieModel[] | CompareMovieModel[] | TrendingMovieModel[] => {
+  if (movies && !compare && !trending) {
     movies.forEach((movie: any) => {
       movie.personalRating = movie?.rating;
       movie.averageRating = movie?.vote_average;
@@ -44,6 +44,26 @@ const parseMovies = (movies: any[], compare?: boolean): MovieModel[] | CompareMo
       delete movie.backdrop_path;
     });
     return movies;
+  } else if(movies && trending && !compare) {
+    movies.forEach((movie: any) => {
+      movie.popularityScore = movie.popularity_score;
+      movie.averageRating = movie?.vote_average;
+      movie.posterUrl = `https://image.tmdb.org/t/p/original${movie.poster_path}`;
+      movie.originalTitle = movie.original_title;
+      movie.originalLanguage = movie.original_language;
+      movie.genreIds = movie.genre_ids;
+      delete movie.vote_average;
+      delete movie.poster_path;
+      delete movie.original_title;
+      delete movie.original_language;
+      delete movie.genre_ids;
+      delete movie.vote_count;
+      delete movie.release_date;
+      delete movie.video;
+      delete movie.backdrop_path;
+      delete movie.popularity_score;
+    });
+    return movies;
   } else {
     return [];
   }
@@ -72,6 +92,15 @@ movieRouter.get("/compare", async (req, res) => {
     }
   } catch (err) {
       res.status(500).json({ error: err });
+  }
+});
+
+movieRouter.get("/trending", async (req, res) => {
+  try {
+    const movies = await getTrendingMovies();
+    res.status(200).json(parseMovies(movies, false, true));
+  } catch (err) {
+    res.status(500).send(err);
   }
 });
 

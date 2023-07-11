@@ -184,6 +184,26 @@ export async function searchMovies(
   }
 }
 
+export async function getTrendingMovies(): Promise<any>{
+  try {
+    let query = `
+    CREATE OR REPLACE VIEW most_popular_movies AS
+    SELECT m.*, COUNT(r.uid) + COUNT(f.uid) AS popularity_score
+    FROM movies m
+    LEFT JOIN reviews r ON m.id = r.id
+    LEFT JOIN favourites f ON m.id = f.id
+    GROUP BY m.id
+    ORDER BY popularity_score DESC;
+    `;
+    await db.query(query);
+    query = `SELECT * FROM most_popular_movies LIMIT 100;`;
+    const result = await db.query(query);
+    return result.rows;
+  } catch (err) {
+    return err;
+  }
+}
+
 const toQueryString = (
   tableName: string,
   filter: string,
@@ -217,5 +237,6 @@ export default {
   getMovieByIdFromDB,
   searchMovies,
   getMoviesByUsersComparison,
-  getRecommendedMovies
+  getRecommendedMovies,
+  getTrendingMovies,
 };

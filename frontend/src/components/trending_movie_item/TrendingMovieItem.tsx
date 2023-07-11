@@ -57,7 +57,7 @@ export const TrendingMovieItem: FunctionComponent<TrendingMovieItemProps> = (
 				)}
 			</div>
 
-			<p className="descriptor__p">Popularity Score:</p>
+			<p className="descriptor__p">Trending Score:</p>
 			<p className="movie-popularity__p">
 				{movieElement.popularityScore}
 			</p>

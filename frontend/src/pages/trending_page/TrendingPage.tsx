@@ -7,79 +7,26 @@ import {
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import "./TrendingPage.scss";
 import { TrendingMovieItem } from "../../components/trending_movie_item/TrendingMovieItem";
+import { axiosInstance } from "../../services/AxiosService";
+import { AxiosError, AxiosResponse } from "axios";
 
 const TrendingPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
 	const [movieList, setMovieList] = useState<GetTrendingMovieResponse>([]);
 
 	useEffect((): void => {
-		setMovieList([
-			{
-				id: 603695,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				favourite: false,
-				popularityScore: 10,
-			},
-			{
-				id: 603696,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				favourite: false,
-				popularityScore: 10,
-			},
-			{
-				id: 603697,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				favourite: false,
-				popularityScore: 10,
-			},
-			{
-				id: 603698,
-				posterUrl:
-					"https://image.tmdb.org/t/p/original/h8gHn0OzBoaefsYseUByqsmEDMY.jpg",
-				originalTitle: "John Wick: Chapter 4",
-				title: "John Wick: Chapter 4",
-				adult: false,
-				genreIds: [28, 53, 80],
-				popularity: 8361.829,
-				overview:
-					"With the price on his head ever increasing, John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe and forces that turn old friends into foes.",
-				originalLanguage: "en",
-				averageRating: 5,
-				favourite: false,
-				popularityScore: 10,
-			},
-		]);
-	}, []);
+		if (movieList && movieList.length > 0) return;
+		axiosInstance({
+			method: "GET",
+			url: `/movies/trending`,
+		}).then((response: AxiosResponse<GetTrendingMovieResponse>): void => {
+					setMovieList(response.data);
+				}
+			)
+			.catch((error: AxiosError<GetTrendingMovieResponse>): void => {
+				throw error;
+			});
+	}, [currentPage]);
 
 	return (
 		<div className="trending-page__div">
