@@ -145,10 +145,10 @@ export async function getMoviesByUsersComparison(users: string[], filters: Filte
 
 //Searches for movies based on filter parameters
 export async function searchMovies(
-  uid: number,
   pageNumber: number,
   pageSize: number,
-  filters: FiltersModel
+  filters: FiltersModel,
+  uid?: number
 ): Promise<any> {
   try {
     const filterCondition = Object.keys(filters)

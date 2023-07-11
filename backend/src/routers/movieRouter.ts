@@ -1,6 +1,7 @@
 import { MovieModel, FiltersModel } from "cs-348-project-shared";
 import express from "express";
 import { getMoviesByUsersComparison, getRecommendedMovies, searchMovies } from "../utils/movieUtils";
+import { RequestWithUser } from "../middleware";
 
 const movieRouter = express.Router();
 
@@ -55,20 +56,21 @@ movieRouter.get("/compare", async (req, res) => {
   }
 });
 
-movieRouter.get("/", async (req, res) => {
+movieRouter.get("/", async (req:RequestWithUser, res) => {
   try {
     if (
       typeof req.query.pageNumber == "string" &&
       typeof req.query.pageSize == "string" &&
-      typeof req.query.filters == "string" &&
-      typeof req.query.uid == "string"
+      typeof req.query.filters == "string"
     ) {
-      const uid: number = parseInt(req.query.uid);
+      // const uid: number = parseInt(req.query.uid);
+      // const { uid:number } = req.user;
+      console.log(req?.user)
       const pageNum: number = parseInt(req.query.pageNumber);
       const pageSize: number = parseInt(req.query.pageSize);
       const filters: FiltersModel = await JSON.parse(req.query.filters);
 
-      const movies = await searchMovies(uid, pageNum, pageSize, filters);
+      const movies = await searchMovies(pageNum, pageSize, filters);
       const parsedMovies = parseMovies(movies);
 
       res.status(200).send(parsedMovies);

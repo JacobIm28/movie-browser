@@ -74,11 +74,10 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			setLoading(true);
 			const options = {
 				method: "GET",
-				url: `http://localhost:3000/movies?uid=${
-					userState.uid
-				}&pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
+				url: `http://localhost:3000/movies?pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
 					filters
 				)}`,
+        Authorization: `Bearer ${userState.accessToken}}`,
 				headers: {
 					accept: "application/json",
 				},
