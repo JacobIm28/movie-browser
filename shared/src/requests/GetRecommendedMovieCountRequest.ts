@@ -1,3 +1,3 @@
 /**
- * GET /movies/recommended/count?pageNumber={number}&pageSize={number}
+ * GET /movies/recommended/count
  */

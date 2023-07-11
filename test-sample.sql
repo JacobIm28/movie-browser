@@ -17,16 +17,18 @@ UPDATE Users
  * Feature 2: Search for movies/shows
  */
 
+-- Filter by vote count and average
 SELECT *
 	FROM movies m
 	WHERE m.vote_count > 100 AND m.vote_average > 8
 	ORDER BY m.vote_average DESC
 	LIMIT 50;
 
+-- Filter by genre ids and overview
 SELECT * 
-FROM Movies m
-WHERE m.genre_ids && ARRAY[28, 10752] AND 
-   'gold' LIKE '%' || LOWER(m.overview) || '%';
+FROM Movies
+WHERE Movies.genre_ids && ARRAY[28, 10752] AND 
+   LOWER(Movies.overview) LIKE '%gold%';
  
 /*
  * Feature 3: Adding favourite movies + Rating
@@ -107,3 +109,17 @@ WITH user_reviews AS (
       )
     )
     SELECT * FROM same_genre_movies;
+
+/*
+ * Feature 6: Find "Trending Movies"
+ */
+ 
+CREATE OR REPLACE VIEW most_popular_movies AS
+	SELECT m.*, 
+       (SELECT COUNT(DISTINCT r.uid) FROM reviews r WHERE m.id = r.id) +
+       (SELECT COUNT(DISTINCT f.uid) FROM favourites f WHERE m.id = f.id) AS popularity_score
+	FROM movies m
+		ORDER BY popularity_score DESC
+		LIMIT 100;
+
+SELECT * FROM most_popular_movies;
