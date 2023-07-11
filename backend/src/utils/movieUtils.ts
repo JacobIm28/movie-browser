@@ -205,18 +205,21 @@ export async function getTrendingMovies(uid: string): Promise<any> {
   try {
     let query = `
     CREATE OR REPLACE VIEW most_popular_movies AS
-    SELECT m.*, (f.uid = ${uid}) as favourite,
-          (SELECT COUNT(DISTINCT r.uid) FROM reviews r WHERE m.id = r.id) +
-          (SELECT COUNT(DISTINCT f.uid) FROM favourites f WHERE m.id = f.id) AS popularity_score
-    FROM movies m
-    ORDER BY popularity_score DESC
-    LIMIT 100;
+    SELECT * FROM 
+    (
+      SELECT DISTINCT ON (m.id) m.*, (f.uid = ${uid}) AS favourite, (COUNT(DISTINCT r.uid) + COUNT(DISTINCT f.uid)) AS popularity_score
+      FROM movies m
+      NATURAL JOIN favourites f
+      LEFT OUTER JOIN reviews r ON m.id = r.id
+      GROUP BY m.id, f.uid
+      ORDER BY m.id, popularity_score DESC
+      LIMIT 100
+    ) AS mpm
+    ORDER BY popularity_score DESC;
     `;
-    console.log(query)
     await db.query(query);
 
     query = `SELECT * FROM most_popular_movies;`;
-    console.log(query)
     const result = await db.query(query);
     return result.rows;
   } catch (err) {

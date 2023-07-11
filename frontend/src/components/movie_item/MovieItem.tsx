@@ -57,7 +57,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 	const toggleFavourite = async (id: number, isFavourite: boolean) => {
 		try {
 			const options = {
-				method: "POST",
+				method: isFavourite ? "DELETE" : "POST",
 				url: `/favourites/${isFavourite ? "delete" : "new"}`,
 				data: {
 					id,
