@@ -101,10 +101,10 @@ const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 				{movieList.map(
 					(movieElement: CompareMovieModel): ReactElement => {
 						if (
-							(compareMovieOptions?.showMoviesWithNoRating &&
+							(!compareMovieOptions?.showMoviesWithNoRating &&
 								movieElement.userRatings.length ===
 									chosenUsernames.length) ||
-							!compareMovieOptions?.showMoviesWithNoRating
+							compareMovieOptions?.showMoviesWithNoRating
 						) {
 							return (
 								<CompareMovieItem
