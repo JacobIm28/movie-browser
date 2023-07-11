@@ -1,11 +1,25 @@
-import { MovieModel, FiltersModel, CompareMovieModel, TrendingMovieModel } from "cs-348-project-shared";
+import {
+  MovieModel,
+  FiltersModel,
+  CompareMovieModel,
+  TrendingMovieModel
+} from "cs-348-project-shared";
 import express from "express";
-import { getMoviesByUsersComparison, getRecommendedMovies, getTrendingMovies, searchMovies } from "../utils/movieUtils";
+import {
+  getMoviesByUsersComparison,
+  getRecommendedMovies,
+  getTrendingMovies,
+  searchMovies
+} from "../utils/movieUtils";
 import { RequestWithUser } from "../middleware";
 
 const movieRouter = express.Router();
 
-const parseMovies = (movies: any[], compare?: boolean, trending?: boolean): MovieModel[] | CompareMovieModel[] | TrendingMovieModel[] => {
+const parseMovies = (
+  movies: any[],
+  compare?: boolean,
+  trending?: boolean
+): MovieModel[] | CompareMovieModel[] | TrendingMovieModel[] => {
   if (movies && !compare && !trending) {
     movies.forEach((movie: any) => {
       movie.personalRating = movie?.rating;
@@ -46,7 +60,7 @@ const parseMovies = (movies: any[], compare?: boolean, trending?: boolean): Movi
       delete movie.user_ratings;
     });
     return movies;
-  } else if(movies && trending && !compare) {
+  } else if (movies && trending && !compare) {
     movies.forEach((movie: any) => {
       movie.popularityScore = movie.popularity_score;
       movie.averageRating = movie?.vote_average;
@@ -101,8 +115,10 @@ movieRouter.get("/compare", async (req, res) => {
 
 movieRouter.get("/trending", async (req, res) => {
   try {
-    const movies = await getTrendingMovies();
-    res.status(200).json(parseMovies(movies, false, true));
+    if (typeof req.query.uid == "string") {
+      const movies = await getTrendingMovies(req.query.uid);
+      res.status(200).json(parseMovies(movies, false, true));
+    }
   } catch (err) {
     res.status(500).send(err);
   }

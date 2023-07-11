@@ -1,4 +1,4 @@
-import { MovieModel } from "cs-348-project-shared";
+import { MovieModel, TrendingMovieModel } from "cs-348-project-shared";
 import { ReactNode } from "react";
 
 export interface MovieItemProps {
@@ -6,4 +6,5 @@ export interface MovieItemProps {
 	setMovieElement: (newMovieElement: MovieModel) => void;
 	inputtedKey: string | number;
 	children?: ReactNode;
+  popularityScore?: number;
 }
