@@ -38,6 +38,11 @@ const TopBar: FunctionComponent = (): ReactElement => {
 					onClick={(): void => navigate("/")}>
 					Home
 				</button>
+				<button
+					className="item-text__button"
+					onClick={(): void => navigate("/trending")}>
+					Trending
+				</button>
 				{userState.accessToken !== undefined && (
 					<button
 						className="item-text__button"

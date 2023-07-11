@@ -40,11 +40,6 @@ const HomePage: FunctionComponent = (): ReactElement => {
 	const [useAdvancedTextSearch, setUseAdvancedTextSearch] =
 		useState<boolean>(false);
 
-	const settingsState: SettingsSliceState = useAppSelector(
-		(storeState: RootState) => {
-			return storeState.settings;
-		}
-	);
 	const userState: UserSliceState = useAppSelector(
 		(storeState: RootState): UserSliceState => {
 			return storeState.user;

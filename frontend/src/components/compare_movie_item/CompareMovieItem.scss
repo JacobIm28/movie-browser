@@ -4,6 +4,13 @@
 @use "../../styles/mixins/textbox.scss" as textbox;
 @use "../../styles/mixins/button.scss" as button;
 
+@mixin genres-container__div-common {
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: center;
+	width: 100%;
+}
+
 .light-mode {
 	.compare-movie-item__div {
 		display: flex;
@@ -52,8 +59,7 @@
 		}
 
 		.genres-container__div {
-			display: flex;
-			flex-direction: row;
+			@include genres-container__div-common;
 
 			.genre-id-element__div {
 				color: light-mode-colors.$primary-text-on-light-color;
@@ -119,8 +125,7 @@
 		}
 
 		.genres-container__div {
-			display: flex;
-			flex-direction: row;
+			@include genres-container__div-common;
 
 			.genre-id-element__div {
 				color: dark-mode-colors.$primary-text-on-light-color;
