@@ -118,27 +118,27 @@ export async function getMoviesByUsersComparison(
     if (users.length < 1) {
       return [];
     }
-    const query =
-      `WITH same_movies AS (
-      SELECT m.*, r.uid
+    const query = ` 
+    WITH same_movies AS (
+      SELECT m.*, r.uid, r.rating, username
       FROM reviews r
       FULL OUTER JOIN users u ON u.uid = r.uid 
       FULL OUTER JOIN movies m ON m.id = r.id 
       WHERE u.username = ANY(ARRAY[${users.map((user) => `'${user}'`)}])
     ),
     filtered_movies AS (
-    SELECT DISTINCT ON (id) id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count
-    FROM same_movies
+    SELECT DISTINCT ON (id) id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count, ARRAY(SELECT DISTINCT ARRAY[username, CAST(rating AS VARCHAR)] FROM same_movies sm WHERE sm.id = m.id GROUP BY username, rating) AS user_ratings
+    FROM same_movies m
     WHERE id IN (
       SELECT id from same_movies 
       GROUP BY id
       HAVING count(*) > 1
     )),
     revised_movies AS (
-          SELECT DISTINCT fm.*, r.rating, (f.uid IS NOT NULL) AS favourite
+          SELECT DISTINCT fm.*, (f.uid IS NOT NULL) AS favourite
           FROM filtered_movies AS fm
-          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = ${uid}
-          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = ${uid}
+          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
+          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
     )
     SELECT * FROM revised_movies ` +
       (filterCondition ? `WHERE ${filterCondition} ` : "") +
@@ -216,5 +216,6 @@ export default {
   getMovies,
   getMovieByIdFromDB,
   searchMovies,
+  getMoviesByUsersComparison,
   getRecommendedMovies
 };
