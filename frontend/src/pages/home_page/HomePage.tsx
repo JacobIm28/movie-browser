@@ -89,9 +89,8 @@ const HomePage: FunctionComponent = (): ReactElement => {
 
 	const handleSearch = (): void => {
 		getMovies()
-			.then((response: AxiosResponse<GetMovieResponse>): void => {
-				const movies: GetMovieResponse =
-					response.data as GetMovieResponse;
+			.then((response): void => {
+				const movies = response;
 				if (movies !== undefined) {
 					setMovieList(movies);
 				}

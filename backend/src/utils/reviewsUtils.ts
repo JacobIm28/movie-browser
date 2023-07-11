@@ -10,7 +10,8 @@ export async function addReview(
   // description: string
 ): Promise<any> {
   try {
-    const query = `INSERT INTO Reviews VALUES(${uid}, ${id}, ${rating}, '')`;
+    const query = `INSERT INTO reviews VALUES(${uid}, ${id}, ${rating}, '') 
+                   ON CONFLICT (uid, id) DO UPDATE SET rating = ${rating};`;
     await db.query(query);
     return { id: id, uid: uid, rating: rating, description: "" } as types.IReview;
   } catch (err) {
@@ -25,7 +26,7 @@ export async function updateReview(
   // description: string
 ): Promise<any> {
   try {
-    const query = `UPDATE Reviews SET rating = ${rating}, WHERE uid = ${uid} AND id = ${id}`;
+    const query = `UPDATE reviews SET rating = ${rating}, WHERE uid = ${uid} AND id = ${id}`;
     await db.query(query);
     return { id: id, uid: uid, rating: rating, description: "" } as types.IReview;
   } catch (err) {
@@ -35,7 +36,7 @@ export async function updateReview(
 
 export async function deleteReview(uid: number, id: number): Promise<any> {
   try {
-    const query = `DELETE FROM Reviews WHERE uid = ${uid} AND id = ${id}`;
+    const query = `DELETE FROM reviews WHERE uid = ${uid} AND id = ${id}`;
     await db.query(query);
     return { id: id, uid: uid } as types.IReview;
   } catch (err) {
@@ -45,7 +46,7 @@ export async function deleteReview(uid: number, id: number): Promise<any> {
 
 export async function getUserReviews(uid: string): Promise<any> {
   try {
-    const query = `SELECT * FROM Reviews WHERE uid = ${uid}`;
+    const query = `SELECT * FROM reviews WHERE uid = ${uid}`;
     const result = await db.query(query);
     return result.rows;
   } catch (err) {

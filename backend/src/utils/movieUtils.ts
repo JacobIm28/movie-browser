@@ -110,7 +110,8 @@ export async function getMoviesByUsersComparison(
     if (users.length < 1) {
       return [];
     }
-    const query = `WITH target_users AS (
+    const query =
+      `WITH target_users AS (
       SELECT uid, username
       FROM users
       WHERE username = ANY(ARRAY[${users.map((user) => `'${user}'`)}])
@@ -177,13 +178,22 @@ export async function searchMovies(
       Rating: "vote_average"
     };
 
-    const query = `SELECT movies.* ${uid ? `, reviews.rating, reviews.description, favourites.uid` : ''} 
-                          FROM ${uid ? `(movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
-                                         LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid}` : 
-                                        `movies`}
-                          WHERE ${filterCondition} ORDER BY movies.${sortByMap[filters.sortBy]} DESC 
+    const query = `SELECT movies.* ${
+      uid
+        ? `, reviews.rating, reviews.description, favourites.uid, (favourites.uid = ${uid}) as favourite`
+        : ""
+    } 
+                          FROM ${
+                            uid
+                              ? `(movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
+                                         LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid}`
+                              : `movies`
+                          }
+                          WHERE ${filterCondition} ORDER BY movies.${
+      sortByMap[filters.sortBy]
+    } DESC 
                           LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
-                          console.log(query)
+    console.log(query);
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
@@ -191,7 +201,7 @@ export async function searchMovies(
   }
 }
 
-export async function getTrendingMovies(): Promise<any>{
+export async function getTrendingMovies(): Promise<any> {
   try {
     let query = `
     CREATE OR REPLACE VIEW most_popular_movies AS
@@ -217,7 +227,7 @@ const toQueryString = (
   value: number | string | boolean | number[] | string[] | undefined
 ): string => {
   if (filter == "searchByTitleText" || filter == "searchByOriginalTitleText") {
-    return `(${columnNames[filter]} = ${value} OR ${columnNames[filter]} = ${value})`;
+    return `(LOWER(${tableName}.${columnNames[filter]}) LIKE '%${value}%' OR LOWER(${tableName}.${columnNames[filter]}) LIKE '%${value}%')`;
   } else if (filter == "searchText" && typeof value == "string" && value.length > 0) {
     return `(LOWER(${tableName}.title) LIKE '%${value.toLowerCase()}%')`;
   } else if (filter == "searchByOverview" && typeof value == "string" && value.length > 0) {
@@ -245,5 +255,5 @@ export default {
   searchMovies,
   getMoviesByUsersComparison,
   getRecommendedMovies,
-  getTrendingMovies,
+  getTrendingMovies
 };
