@@ -6,7 +6,6 @@ import {
 	GetCompareMoviesResponse,
 	SortType,
 	CompareMovieModel,
-	CompareMovieItem
 } from "cs-348-project-shared";
 import { PaginationBar } from "../../components/pagination_bar/PaginationBar";
 import "./CompareMoviesPage.scss";
@@ -17,6 +16,7 @@ import { axiosInstance } from "../../services/AxiosService";
 import { UserSliceState } from "../../store/user_slice/userSliceTypes";
 import { RootState } from "../../store";
 import { useAppSelector } from "../../store/hooks";
+import { CompareMovieItem } from "../../components/compare_movie_item/CompareMovieItem";
 
 const CompareMoviesPage: FunctionComponent = (): ReactElement => {
 	const [currentPage, setCurrentPage] = useState<number>(0);
