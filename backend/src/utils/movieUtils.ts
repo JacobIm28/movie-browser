@@ -177,12 +177,13 @@ export async function searchMovies(
       Rating: "vote_average"
     };
 
-    const query = `SELECT movies.* ${uid ? `,reviews.uid, reviews.rating, reviews.description` : ''} 
+    const query = `SELECT movies.* ${uid ? `, reviews.rating, reviews.description, favourites.uid` : ''} 
                           FROM ${uid ? `(movies LEFT OUTER JOIN favourites ON movies.id = favourites.id AND favourites.uid = ${uid}) 
                                          LEFT OUTER JOIN reviews ON movies.id = reviews.id AND reviews.uid = ${uid}` : 
                                         `movies`}
                           WHERE ${filterCondition} ORDER BY movies.${sortByMap[filters.sortBy]} DESC 
                           LIMIT ${pageSize} OFFSET ${pageNumber * pageSize} ROWS;`;
+                          console.log(query)
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
