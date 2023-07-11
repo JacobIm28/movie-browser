@@ -2,7 +2,6 @@ import axios from "axios";
 import db from "../db/db.config";
 import { FiltersModel } from "cs-348-project-shared";
 import { columnNames } from "../db/models/filter.model";
-import * as types from "../types";
 
 //Returns a list of movies from the movie database
 export async function getMovies(): Promise<any> {
@@ -78,12 +77,6 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
       SELECT DISTINCT m.*
       FROM genre_movie_ids AS gmi
       JOIN Movies AS m ON gmi.genre_id = ANY(m.genre_ids)
-      WHERE NOT EXISTS (
-        SELECT * 
-        FROM user_reviews ur
-        WHERE ur.id = m.id
-        LIMIT 1
-      )
     ),
     revised_movies AS (
       SELECT DISTINCT sm.*, r.rating, (f.uid IS NOT NULL) AS favourite
@@ -91,8 +84,7 @@ export async function getRecommendedMovies(userid: string): Promise<any> {
       LEFT OUTER JOIN Reviews AS r ON sm.id = r.id AND r.uid = ${userid}
       LEFT OUTER JOIN Favourites AS f ON sm.id = f.id AND f.uid = ${userid}
     )
-    SELECT * FROM revised_movies LIMIT 100;
-    `;
+    SELECT * FROM revised_movies LIMIT 100;`;
     const result = await db.query(query);
     return result.rows;
   } catch (err) {
@@ -118,27 +110,41 @@ export async function getMoviesByUsersComparison(
     if (users.length < 1) {
       return [];
     }
-    const query = ` 
-    WITH same_movies AS (
-      SELECT m.*, r.uid, r.rating, username
-      FROM reviews r
-      FULL OUTER JOIN users u ON u.uid = r.uid 
-      FULL OUTER JOIN movies m ON m.id = r.id 
-      WHERE u.username = ANY(ARRAY[${users.map((user) => `'${user}'`)}])
+    const query = `WITH target_users AS (
+      SELECT uid, username
+      FROM users
+      WHERE username = ANY(ARRAY[${users.map((user) => `'${user}'`)}])
     ),
-    filtered_movies AS (
-    SELECT DISTINCT ON (id) id, adult, backdrop_path, genre_ids, original_language, original_title, overview, popularity, poster_path, release_date, title, video, vote_average, vote_count, ARRAY(SELECT DISTINCT ARRAY[username, CAST(rating AS VARCHAR)] FROM same_movies sm WHERE sm.id = m.id GROUP BY username, rating) AS user_ratings
-    FROM same_movies m
-    WHERE id IN (
-      SELECT id from same_movies 
-      GROUP BY id
-      HAVING count(*) > 1
-    )),
+    common_movies AS (
+      SELECT r.id
+      FROM reviews r
+      JOIN target_users u ON u.uid = r.uid
+      GROUP BY r.id
+      HAVING COUNT(*) > 1
+    ),
+    movie_ratings AS (
+      SELECT m.*, r.uid, r.rating, u.username
+      FROM common_movies cm
+      JOIN reviews r ON r.id = cm.id
+      JOIN target_users u ON u.uid = r.uid
+      JOIN movies m ON m.id = cm.id
+    ),
+    aggregated_movies AS (
+      SELECT
+        id, adult, backdrop_path, genre_ids, original_language, original_title,
+        overview, popularity, poster_path, release_date, title, video, vote_average, vote_count,
+        jsonb_agg(jsonb_build_object('username', username, 'rating', rating)) AS user_ratings
+      FROM movie_ratings
+      GROUP BY
+        id, adult, backdrop_path, genre_ids, original_language, original_title,
+        overview, popularity, poster_path, release_date, title, video, vote_average, vote_count
+    ),
     revised_movies AS (
-          SELECT DISTINCT fm.*, (f.uid IS NOT NULL) AS favourite
-          FROM filtered_movies AS fm
-          LEFT OUTER JOIN Reviews AS r ON fm.id = r.id AND r.uid = 62993
-          LEFT OUTER JOIN Favourites AS f ON fm.id = f.id AND f.uid = 62993
+      SELECT DISTINCT ON(am.id)
+        am.*,
+        (f.uid = ${uid}) AS favourite
+      FROM aggregated_movies am
+      LEFT OUTER JOIN favourites f ON am.id = f.id
     )
     SELECT * FROM revised_movies ` +
       (filterCondition ? `WHERE ${filterCondition} ` : "") +
@@ -184,6 +190,26 @@ export async function searchMovies(
   }
 }
 
+export async function getTrendingMovies(): Promise<any>{
+  try {
+    let query = `
+    CREATE OR REPLACE VIEW most_popular_movies AS
+    SELECT m.*, 
+          (SELECT COUNT(DISTINCT r.uid) FROM reviews r WHERE m.id = r.id) +
+          (SELECT COUNT(DISTINCT f.uid) FROM favourites f WHERE m.id = f.id) AS popularity_score
+    FROM movies m
+    ORDER BY popularity_score DESC
+    LIMIT 100;
+    `;
+    await db.query(query);
+    query = `SELECT * FROM most_popular_movies;`;
+    const result = await db.query(query);
+    return result.rows;
+  } catch (err) {
+    return err;
+  }
+}
+
 const toQueryString = (
   tableName: string,
   filter: string,
@@ -217,5 +243,6 @@ export default {
   getMovieByIdFromDB,
   searchMovies,
   getMoviesByUsersComparison,
-  getRecommendedMovies
+  getRecommendedMovies,
+  getTrendingMovies,
 };

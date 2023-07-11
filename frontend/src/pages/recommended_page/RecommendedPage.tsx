@@ -21,27 +21,7 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 	);
 
 	useEffect((): void => {
-		if (!userState.uid) {
-			if (window.localStorage.getItem(`recommended + ${userState.uid}`)) {
-				window.localStorage.removeItem(
-					`recommended + ${userState.uid}`
-				);
-			}
-			return;
-		}
-		if (
-			window.localStorage.getItem(`recommended + ${userState.uid}`) &&
-			movieList.length === 0
-		) {
-			setMovieList(
-				JSON.parse(
-					window.localStorage.getItem(
-						`recommended + ${userState.uid}`
-					) || "[]"
-				)
-			);
-			return;
-		}
+		if (movieList && movieList.length > 0) return;
 		axiosInstance({
 			method: "GET",
 			url: `/movies/recommended?userId=${userState.uid}`,
@@ -49,30 +29,14 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 				Authorization: `Bearer ${userState.accessToken}`,
 			},
 		})
-			.then(
-				(
-					response: AxiosResponse<GetRecommendedMovieResponse>
-				): void => {
-					window.localStorage.setItem(
-						`recommended + ${userState.uid}`,
-						JSON.stringify(response.data)
-					);
+			.then((response: AxiosResponse<GetRecommendedMovieResponse>): void => {
+					setMovieList(response.data);
 				}
 			)
 			.catch((error: AxiosError<GetRecommendedMovieResponse>): void => {
 				throw error;
 			});
-	}, [currentPage]);
-
-	useEffect((): void => {
-		if (movieList && movieList.length > 0) return;
-		setMovieList(
-			JSON.parse(
-				window.localStorage.getItem(`recommended + ${userState.uid}`) ||
-					"[]"
-			)
-		);
-	});
+	}, [movieList]);
 
 	return (
 		<div className="recommended-page__div">
