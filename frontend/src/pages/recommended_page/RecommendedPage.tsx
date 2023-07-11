@@ -29,7 +29,10 @@ const RecommendedPage: FunctionComponent = (): ReactElement => {
 				Authorization: `Bearer ${userState.accessToken}`,
 			},
 		})
-			.then((response: AxiosResponse<GetRecommendedMovieResponse>): void => {
+			.then(
+				(
+					response: AxiosResponse<GetRecommendedMovieResponse>
+				): void => {
 					setMovieList(response.data);
 				}
 			)

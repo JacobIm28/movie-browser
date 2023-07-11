@@ -57,7 +57,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 	const toggleFavourite = async (id: number, isFavourite: boolean) => {
 		try {
 			const options = {
-				method: "POST",
+				method: isFavourite ? "DELETE" : "POST",
 				url: `/favourites/${isFavourite ? "delete" : "new"}`,
 				data: {
 					id,
@@ -176,7 +176,14 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					}
 				)}
 			</div>
-
+			{movieElement?.popularityScore && (
+				<>
+					<p className="descriptor__p">Trending Score:</p>
+					<p className="movie-popularity__p">
+						{movieElement.popularityScore}
+					</p>
+				</>
+			)}
 			<p className="descriptor__p">Average Rating:</p>
 			<div className="row-container__div">
 				<p className="movie-rating__p">{movieElement.averageRating}</p>
@@ -184,50 +191,57 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 					className="icon__img"
 					src={StarSolidYellow}></img>
 			</div>
-			<p className="descriptor__p">Personal Rating:</p>
-			<div className="row-container__div">
-				<input
-					className="movie-rating__input"
-					type="number"
-					disabled={userState.accessToken === undefined}
-					value={
-						movieElement.personalRating === null ||
-						movieElement.personalRating < 0 ||
-						movieElement.personalRating > 10
-							? ""
-							: movieElement.personalRating
-					}
-					onChange={(e: ChangeEvent<HTMLInputElement>): void => {
-						if (validRating(e.target.value)) {
-							setMovieElement({
-								...movieElement,
-								personalRating: Number.isNaN(
-									e.target.valueAsNumber
-								)
-									? 0
-									: e.target.valueAsNumber,
-							});
-						}
-					}}
-				/>
-				<img
-					className="icon__img"
-					src={StarSolidYellow}></img>
-			</div>
-			<div className="row-container__div">
-				<button
-					className="movie__button"
-					disabled={userState.accessToken === undefined}
-					onClick={handleDeleteRating}>
-					Remove Rating
-				</button>
-				<button
-					className="movie__button"
-					disabled={userState.accessToken === undefined}
-					onClick={handleUpdateRating}>
-					Update Rating
-				</button>
-			</div>
+
+			{movieElement?.personalRating && (
+				<>
+					<p className="descriptor__p">Personal Rating:</p>
+					<div className="row-container__div">
+						<input
+							className="movie-rating__input"
+							type="number"
+							disabled={userState.accessToken === undefined}
+							value={
+								movieElement.personalRating === null ||
+								movieElement.personalRating < 0 ||
+								movieElement.personalRating > 10
+									? ""
+									: movieElement.personalRating
+							}
+							onChange={(
+								e: ChangeEvent<HTMLInputElement>
+							): void => {
+								if (validRating(e.target.value)) {
+									setMovieElement({
+										...movieElement,
+										personalRating: Number.isNaN(
+											e.target.valueAsNumber
+										)
+											? 0
+											: e.target.valueAsNumber,
+									});
+								}
+							}}
+						/>
+						<img
+							className="icon__img"
+							src={StarSolidYellow}></img>
+					</div>
+					<div className="row-container__div">
+						<button
+							className="movie__button"
+							disabled={userState.accessToken === undefined}
+							onClick={handleDeleteRating}>
+							Remove Rating
+						</button>
+						<button
+							className="movie__button"
+							disabled={userState.accessToken === undefined}
+							onClick={handleUpdateRating}>
+							Update Rating
+						</button>
+					</div>
+				</>
+			)}
 			<p className="descriptor__p">Popularity:</p>
 			<p className="movie-popularity__p">{movieElement.popularity}</p>
 			<p className="descriptor__p">Overview:</p>
