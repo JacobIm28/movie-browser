@@ -58,7 +58,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 		try {
 			const options = {
 				method: "POST",
-				url: `http://localhost:3000/favourites/${
+				url: `/favourites/${
 					isFavourite ? "delete" : "new"
 				}`,
 				data: {
@@ -91,7 +91,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 		try {
 			const options = {
 				method: "POST",
-				url: `http://localhost:3000/ratings/update`,
+				url: `/ratings/update`,
 				data: {
 					id,
 					rating,
@@ -128,7 +128,7 @@ export const MovieItem: FunctionComponent<MovieItemProps> = (
 		try {
 			const options = {
 				method: "POST",
-				url: `http://localhost:3000/ratings/update`,
+				url: `/ratings/update`,
 				data: {
 					id,
 				},

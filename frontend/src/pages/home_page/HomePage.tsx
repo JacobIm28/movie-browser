@@ -71,7 +71,7 @@ const HomePage: FunctionComponent = (): ReactElement => {
 			setLoading(true);
 			const options = {
 				method: "GET",
-				url: `http://localhost:3000/movies?pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
+				url: `/movies?pageNumber=${currentPage}&pageSize=50&filters=${JSON.stringify(
 					filters
 				)}`,
 				headers: {
